@@ -7,8 +7,9 @@ public class PlayerController : MonoBehaviour {
   // per second
   public float baseSpeed = 1.0f;
   public float HP = 100;
+  public int Score = 0;
 
-  internal void Damage(EnemyController enemy) {
+  internal void Damage(Enemy enemy) {
     HP -= enemy.damage;
   }
 
@@ -31,5 +32,8 @@ public class PlayerController : MonoBehaviour {
 
     var offset = velocity * Time.deltaTime;
     transform.position += new Vector3(offset.x, offset.y, 0);
+
+    var HUDText = GameObject.Find("HUDText").GetComponent<TMPro.TMP_Text>();
+    HUDText.text = $"HP: {HP}\nScore: {Score}";
   }
 }

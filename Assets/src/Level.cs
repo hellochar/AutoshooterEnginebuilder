@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LevelController : MonoBehaviour {
+public class Level : MonoBehaviour {
   public GameObject enemy;
   public float timeStarted;
   public GameObject player;
