@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,12 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour {
   // per second
   public float baseSpeed = 1.0f;
+  public float HP = 100;
+
+  internal void Damage(EnemyController enemy) {
+    HP -= enemy.damage;
+  }
+
   void Start() {
 
   }
