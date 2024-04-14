@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -28,6 +29,13 @@ public class Enemy : MonoBehaviour {
     if (collision.gameObject.name == "Avatar") {
       var player = collision.gameObject.GetComponent<PlayerController>();
       player.Damage(this);
+    }
+  }
+
+  public void Damage(float damage) {
+    HP -= damage;
+    if (HP <= 0) {
+      Destroy(gameObject);
     }
   }
 }
