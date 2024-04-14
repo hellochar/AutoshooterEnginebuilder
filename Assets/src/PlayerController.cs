@@ -1,0 +1,28 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour {
+  // per second
+  public float baseSpeed = 1.0f;
+  void Start() {
+
+  }
+
+  // Update is called once per frame
+  void Update() {
+    // move around
+    var horizontal = Input.GetAxis("Horizontal");
+    var vertical = Input.GetAxis("Vertical");
+
+    var inputRaw = new Vector2(horizontal, vertical);
+    var rawMagnitude = inputRaw.magnitude;
+    var clampedMagnitude = rawMagnitude > 1 ? 1 : rawMagnitude;
+    var inputNormalized = inputRaw.normalized * clampedMagnitude;
+
+    var velocity = inputNormalized * baseSpeed;
+
+    var offset = velocity * Time.deltaTime;
+    transform.position += new Vector3(offset.x, offset.y, 0);
+  }
+}
