@@ -52,6 +52,11 @@ public class PlayerController : MonoBehaviour {
     transform.position += new Vector3(offset.x, offset.y, 0);
 
     var HUDText = GameObject.Find("HUDText").GetComponent<TMPro.TMP_Text>();
-    HUDText.text = $"HP: {HP}\nScore: {Score}";
+
+    var level = GameObject.Find("Level").GetComponent<Level>();
+    var elapsed = level.elapsed;
+    // convert to mm:ss
+    var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
+    HUDText.text = $"{format}\nHP: {HP}\nScore: {Score}";
   }
 }

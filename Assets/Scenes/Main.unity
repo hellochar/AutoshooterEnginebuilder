@@ -858,7 +858,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 8
+  orthographic size: 10
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -1166,6 +1166,7 @@ GameObject:
   - component: {fileID: 1282156744}
   - component: {fileID: 1282156745}
   - component: {fileID: 1282156740}
+  - component: {fileID: 1282156746}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -1324,6 +1325,22 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1282156746
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282156738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22ddf46d77b3e464e893572fc9b6b89a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectile: {fileID: 7028472873536953762, guid: a52f78ef506a11444bfa4c65c9ec95d3, type: 3}
+  damage: 6
+  cooldown: 0.4
+  speed: 12
 --- !u!1 &1511753824
 GameObject:
   m_ObjectHideFlags: 0

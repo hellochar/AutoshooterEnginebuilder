@@ -19,12 +19,11 @@ public class Fireball : MonoBehaviour {
         continue;
       }
       var nearestEnemy = enemies.OrderBy(enemy => Vector3.Distance(transform.position, enemy.transform.position)).First();
-      var direction = nearestEnemy.transform.position - transform.position;
 
-      var fireball = Instantiate(projectile, transform.position, Quaternion.identity);
-      // rotate to face the enemy
+      var direction = nearestEnemy.transform.position - transform.position;
       var angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-      fireball.transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle));
+
+      var fireball = Instantiate(projectile, transform.position, Quaternion.Euler(new Vector3(0, 0, angle)));
       fireball.GetComponent<Rigidbody2D>().velocity = direction.normalized * 5;
     }
   }
