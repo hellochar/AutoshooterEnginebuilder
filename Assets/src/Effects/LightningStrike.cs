@@ -14,10 +14,11 @@ public class LightningStrike : Effect {
     while (true) {
       yield return new WaitForSeconds(cooldown);
       var randomEnemy = this.RandomEnemy();
-
-      // create a lightning SFX at the enemy's position
-      var lightning = Instantiate(sfx, randomEnemy.transform.position, Quaternion.identity);
-      randomEnemy.GetComponent<Enemy>().Damage(damage);
+      if (randomEnemy != null) {
+        // create a lightning SFX at the enemy's position
+        var lightning = Instantiate(sfx, randomEnemy.transform.position, Quaternion.identity);
+        randomEnemy.GetComponent<Enemy>().Damage(damage);
+      }
     }
   }
 }
