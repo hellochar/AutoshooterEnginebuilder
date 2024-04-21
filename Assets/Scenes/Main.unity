@@ -2681,6 +2681,7 @@ GameObject:
   - component: {fileID: 1282156740}
   - component: {fileID: 1282156746}
   - component: {fileID: 1282156747}
+  - component: {fileID: 1282156748}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -2873,6 +2874,25 @@ MonoBehaviour:
   duration: 3
   damagePerSecond: 20
   size: 2
+--- !u!114 &1282156748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282156738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15ce9a5f250ca304fb5c4b578560312a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectile: {fileID: 186779900649580068, guid: 5f07583eb8759de43bf07a8ebc27794a, type: 3}
+  cooldown: 6
+  amount: 20
+  damage: 8
+  speed: 20
+  distance: 6
+  interval: 0.02
 --- !u!1 &1511753824
 GameObject:
   m_ObjectHideFlags: 0

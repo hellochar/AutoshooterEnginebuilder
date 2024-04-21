@@ -30,9 +30,9 @@ public static class EffectsExtensions {
     return _.ShootProjectile(prefab, position, Mathf.Atan2(target.y - position.y, target.x - position.x) * Mathf.Rad2Deg, speed);
   }
 
-  public static GameObject ShootProjectile(this Effect _, GameObject prefab, Vector3 position, float angle, float speed) {
-    var instance = Object.Instantiate(prefab, position, Quaternion.Euler(new Vector3(0, 0, angle)));
-    instance.GetComponent<Rigidbody2D>().velocity = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * speed;
+  public static GameObject ShootProjectile(this Effect _, GameObject prefab, Vector3 position, float degrees, float speed) {
+    var instance = Object.Instantiate(prefab, position, Quaternion.Euler(new Vector3(0, 0, degrees)));
+    instance.GetComponent<Rigidbody2D>().velocity = new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad)) * speed;
     return instance;
   }
 }
