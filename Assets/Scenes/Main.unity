@@ -2682,6 +2682,7 @@ GameObject:
   - component: {fileID: 1282156746}
   - component: {fileID: 1282156747}
   - component: {fileID: 1282156748}
+  - component: {fileID: 1282156749}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -2893,6 +2894,23 @@ MonoBehaviour:
   speed: 20
   distance: 6
   interval: 0.02
+--- !u!114 &1282156749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282156738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68a50ebbd0d0ad34180fc63a5bbf6151, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 7112212023793502656, guid: 0a11b92ff1cf18643999c7e4636149dd, type: 3}
+  distancePerCast: 0.5
+  damagePerSecond: 6
+  size: 0.75
+  duration: 2
 --- !u!1 &1511753824
 GameObject:
   m_ObjectHideFlags: 0
