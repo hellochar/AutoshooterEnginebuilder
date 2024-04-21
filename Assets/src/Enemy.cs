@@ -21,7 +21,15 @@ public class Enemy : MonoBehaviour {
     var velocity = direction * speed;
 
     transform.position += velocity * Time.deltaTime;
+  }
 
+  void LateUpdate() {
+    if (HP <= 0) {
+      Destroy(gameObject);
+      // add to player score
+      var player = GameObject.Find("Avatar").GetComponent<PlayerController>();
+      player.Score += 1;
+    }
   }
 
   // if we collide with the player, damage them
@@ -34,8 +42,5 @@ public class Enemy : MonoBehaviour {
 
   public void Damage(float damage) {
     HP -= damage;
-    if (HP <= 0) {
-      Destroy(gameObject);
-    }
   }
 }

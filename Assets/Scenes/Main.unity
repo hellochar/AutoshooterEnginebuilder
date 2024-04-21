@@ -2680,6 +2680,7 @@ GameObject:
   - component: {fileID: 1282156745}
   - component: {fileID: 1282156740}
   - component: {fileID: 1282156746}
+  - component: {fileID: 1282156747}
   m_Layer: 0
   m_Name: Avatar
   m_TagString: Untagged
@@ -2787,7 +2788,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1282156738}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 338c22656889ff148b11d2144886ff0d, type: 3}
   m_Name: 
@@ -2800,7 +2801,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1282156738}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe724fd4e3e3f1a499b6ed87c4aecbe2, type: 3}
   m_Name: 
@@ -2845,7 +2846,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1282156738}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22ddf46d77b3e464e893572fc9b6b89a, type: 3}
   m_Name: 
@@ -2854,6 +2855,24 @@ MonoBehaviour:
   damage: 6
   cooldown: 0.4
   speed: 12
+--- !u!114 &1282156747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282156738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5685e411017bafa4898a957fde8433f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  prefab: {fileID: 3046483080398069894, guid: ad20f35e0712c32469602ded9d944831, type: 3}
+  cooldown: 6
+  range: 3
+  duration: 3
+  damagePerSecond: 20
+  size: 2
 --- !u!1 &1511753824
 GameObject:
   m_ObjectHideFlags: 0

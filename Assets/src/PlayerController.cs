@@ -23,7 +23,7 @@ public class PlayerController : MonoBehaviour {
   private Vector2 lastMoveInput = Vector2.zero;
   void OnMove(InputValue value) {
     lastMoveInput = value.Get<Vector2>();
-    Debug.Log($"Move: {lastMoveInput}");
+    // Debug.Log($"Move: {lastMoveInput}");
 
     // var inputRaw = new Vector2(horizontal, vertical);
     // var rawMagnitude = inputRaw.magnitude;
