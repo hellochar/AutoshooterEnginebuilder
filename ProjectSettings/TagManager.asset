@@ -48,3 +48,6 @@ TagManager:
   - name: Foreground
     uniqueID: 646407567
     locked: 0
+  - name: Particles
+    uniqueID: 437200505
+    locked: 0
