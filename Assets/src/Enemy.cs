@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour {
@@ -19,6 +20,18 @@ public class Enemy : MonoBehaviour {
     var offset = player.transform.position - transform.position;
     var direction = offset.normalized;
     var velocity = direction * speed;
+
+    // move with physics
+    // TODO make player not have intertia
+    // GetComponent<Rigidbody2D>().velocity = velocity;
+
+    // respect rigidbody constraints
+    if (GetComponent<Rigidbody2D>().constraints.HasFlag(RigidbodyConstraints2D.FreezePositionX)) {
+      velocity.x = 0;
+    }
+    if (GetComponent<Rigidbody2D>().constraints.HasFlag(RigidbodyConstraints2D.FreezePositionY)) {
+      velocity.y = 0;
+    }
 
     transform.position += velocity * Time.deltaTime;
   }
@@ -42,5 +55,9 @@ public class Enemy : MonoBehaviour {
 
   public void Damage(float damage) {
     HP -= damage;
+  }
+
+  internal void Freeze(float debuffDuration) {
+    this.AddComponent<Frozen>().duration = debuffDuration;
   }
 }
