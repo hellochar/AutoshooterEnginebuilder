@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class PoisonCloud : Effect {
+public class PoisonCloud : Spell {
   public GameObject prefab;
   public float cooldown = 6.0f;
   public float range = 5.0f;

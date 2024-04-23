@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class FrostNova : Effect {
+public class FrostNova : Spell {
   public GameObject prefab;
   public float cooldown = 6.0f;
   // public float damage = 6;

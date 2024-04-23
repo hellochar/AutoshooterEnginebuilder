@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class Fireball : Effect {
+public class Fireball : Spell {
   public GameObject projectile;
   // Start is called before the first frame update
   void Start() {

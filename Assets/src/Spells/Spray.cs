@@ -6,7 +6,7 @@ using UnityEngine;
 
 // at regular intervals, spray projectiles in random directions
 // TODO maybe turn into a modifier
-public class Spray : Effect {
+public class Spray : Spell {
   public GameObject projectile;
   public float cooldown = 6.0f;
   public float amount = 20;

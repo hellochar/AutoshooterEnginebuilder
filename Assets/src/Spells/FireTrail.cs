@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class FireTrail : Effect {
+public class FireTrail : Spell {
   public GameObject prefab;
   public float distancePerCast = 0.4f;
   public float damagePerSecond = 6;

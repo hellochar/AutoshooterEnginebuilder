@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class MagicMissile : Effect {
+public class MagicMissile : Spell {
   public GameObject projectile;
   public float damage = 6;
   public float cooldown = 0.4f;

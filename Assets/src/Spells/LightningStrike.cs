@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LightningStrike : Effect {
+public class LightningStrike : Spell {
   public GameObject sfx;
   public float damage = 25;
   public float cooldown = 2.7f;
