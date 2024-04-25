@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Fire Trail
   m_EditorClassIdentifier: 
+  icon: {fileID: 1002301173, guid: e8bda600dbd7306448dc020fc4d523ba, type: 3}
   stats:
     damage: 0
     cooldown: 0

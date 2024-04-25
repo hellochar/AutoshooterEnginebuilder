@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Fireball
   m_EditorClassIdentifier: 
+  icon: {fileID: 261846470, guid: c4d03a9becbc79641a2586eca59fe33f, type: 3}
   stats:
     damage: 20
     cooldown: 1

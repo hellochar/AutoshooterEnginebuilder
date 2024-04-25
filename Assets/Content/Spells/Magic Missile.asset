@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Magic Missile
   m_EditorClassIdentifier: 
+  icon: {fileID: 135288716, guid: 977170b92bab8d84a8fb160a6dbc8c6d, type: 3}
   stats:
     damage: 6
     cooldown: 0.4

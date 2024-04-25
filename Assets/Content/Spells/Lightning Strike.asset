@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Lightning Strike
   m_EditorClassIdentifier: 
+  icon: {fileID: -993781116, guid: f1e9b0a8796b66f4785b804a458e4ff7, type: 3}
   stats:
     damage: 25
     cooldown: 2.7

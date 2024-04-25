@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Poison Cloud
   m_EditorClassIdentifier: 
+  icon: {fileID: -805828190, guid: 47b88b1218e69fd40804bda0bc5897dd, type: 3}
   stats:
     damage: 0
     cooldown: 6

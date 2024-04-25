@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Spray
   m_EditorClassIdentifier: 
+  icon: {fileID: 21300000, guid: 459ab27a8873f2d44b003ae28a9678a3, type: 3}
   stats:
     damage: 11
     cooldown: 4

@@ -5,9 +5,19 @@ using static SpellExtensions;
 
 [CreateAssetMenu(fileName = "New Spell", menuName = "ScriptableObjects/Spell")]
 public class Spell : ScriptableObject {
+  public Sprite icon;
+
   public Stats stats;
+
   [SerializeReference, SubclassSelector]
   public SpellEffect effect;
+
+  private void OnEnable() {
+    if (icon != null) {
+      // Texture2D texture = icon.texture;
+      // UnityEditor.EditorGUIUtility.SetIconForObject(this, texture);
+    }
+  }
 
   public virtual IEnumerator Routine(SpellInstance instance) {
     effect.Begin(instance);
@@ -23,7 +33,7 @@ public class Spell : ScriptableObject {
 }
 
 public interface SpellEffect {
-  public void Begin(SpellInstance instance) {}
+  public void Begin(SpellInstance instance) { }
   public void Cast(SpellInstance instance);
 }
 
@@ -43,9 +53,9 @@ public class ShootAtNearestEnemy : SpellEffect {
 public class SpawnDamageField : SpellEffect {
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
-      var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
-      var cloud = UnityEngine.Object.Instantiate(prefab, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
-      cloud.GetComponent<DamageField>().Initialize(instance.stats.damagePerSecond, instance.stats.duration, instance.stats.size);
+    var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
+    var cloud = UnityEngine.Object.Instantiate(prefab, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
+    cloud.GetComponent<DamageField>().Initialize(instance.stats.damagePerSecond, instance.stats.duration, instance.stats.size);
   }
 }
 

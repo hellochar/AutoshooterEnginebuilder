@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Frost Nova
   m_EditorClassIdentifier: 
+  icon: {fileID: -1902827819, guid: 1ddff4dabf300884997f5643c9594251, type: 3}
   stats:
     damage: 0
     cooldown: 6
