@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,5 +24,10 @@ public class Projectile : MonoBehaviour {
       enemy.Damage(damage);
       Destroy(gameObject);
     }
+  }
+
+  internal void Initialize(Stats stats) {
+    this.damage = stats.damage;
+    this.lifetime = stats.duration;
   }
 }

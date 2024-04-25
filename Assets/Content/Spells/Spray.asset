@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
+  m_Name: Spray
+  m_EditorClassIdentifier: 
+  stats:
+    damage: 11
+    cooldown: 4
+    speed: 12
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0.41666666
+    debuffDuration: 0
+    range: 0
+    amount: 20
+    interval: 0.02
+  effect:
+    rid: 8042654329140412421
+  references:
+    version: 2
+    RefIds:
+    - rid: 8042654329140412421
+      type: {class: SprayEffect, ns: , asm: Assembly-CSharp}
+      data:
+        projectile: {fileID: 186779900649580068, guid: 5f07583eb8759de43bf07a8ebc27794a, type: 3}
