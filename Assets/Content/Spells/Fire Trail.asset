@@ -19,7 +19,7 @@ MonoBehaviour:
     speed: 0
     distancePerCast: 0.4
     damagePerSecond: 6
-    size: 0.5
+    size: 0.8
     duration: 2
     debuffDuration: 0
     range: 0

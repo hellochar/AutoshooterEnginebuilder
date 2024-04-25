@@ -3002,8 +3002,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 3026009841502029327, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
+  itemOnGround: {fileID: 5595256692020570212, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
   timeStarted: 0
-  player: {fileID: 0}
+  player: {fileID: 1282156738}
+  spells:
+  - {fileID: 11400000, guid: b124227b52aad26418d846a0c31c212e, type: 2}
+  - {fileID: 11400000, guid: 9efd56237da58934387d161a2c46e89f, type: 2}
+  - {fileID: 11400000, guid: b508d6d460767c24a92af16425c4df42, type: 2}
+  - {fileID: 11400000, guid: 5f82a5e0c79663c47b9ee708613431a1, type: 2}
+  - {fileID: 11400000, guid: 9984d84d62aaa6b459fb7f4e270305d9, type: 2}
+  - {fileID: 11400000, guid: 4977567dcebab05499281730c7fdde1f, type: 2}
+  - {fileID: 11400000, guid: d064c24934ae3c7448fb58adf3ebd050, type: 2}
 --- !u!1 &795595354
 GameObject:
   m_ObjectHideFlags: 0
@@ -3475,10 +3484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf5eb710d65a4ca438259815ccfbdea4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Spells:
-  - {fileID: 11400000, guid: 4977567dcebab05499281730c7fdde1f, type: 2}
-  - {fileID: 11400000, guid: 5f82a5e0c79663c47b9ee708613431a1, type: 2}
-  - {fileID: 11400000, guid: 9efd56237da58934387d161a2c46e89f, type: 2}
+  Spells: []
 --- !u!1 &1396944324
 GameObject:
   m_ObjectHideFlags: 0
@@ -4304,6 +4310,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
+--- !u!1001 &2360912881608060147
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 635577128612238424, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: spell
+      value: 
+      objectReference: {fileID: 11400000, guid: 9984d84d62aaa6b459fb7f4e270305d9, type: 2}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -4.28
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4527006480945535157, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5595256692020570212, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
+      propertyPath: m_Name
+      value: ItemOnGround
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
 --- !u!224 &4142460917522128694
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4630,3 +4697,4 @@ SceneRoots:
   - {fileID: 1574216367}
   - {fileID: 154100221}
   - {fileID: 1791005232}
+  - {fileID: 2360912881608060147}

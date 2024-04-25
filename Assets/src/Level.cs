@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class Level : MonoBehaviour {
   public GameObject enemy;
+  public GameObject itemOnGround;
   public float timeStarted;
   public GameObject player;
   public float elapsed => Time.time - timeStarted;
+  public List<Spell> spells;
 
   void Start() {
     timeStarted = Time.time;
@@ -14,6 +16,18 @@ public class Level : MonoBehaviour {
     // spawn 5 enemies
     for (int i = 0; i < 5; i++) {
       SpawnEnemy(Random.insideUnitCircle.normalized * 5);
+    }
+    // spawn items on ground
+    // pick 3 random spells
+    var spellPool = new List<Spell>(spells);
+    for (int i = 0; i < 3; i++) {
+      if (spellPool.Count == 0) {
+        break;
+      }
+      var spell = spellPool[Random.Range(0, spellPool.Count)];
+      spellPool.Remove(spell);
+      var item = Instantiate(itemOnGround, Random.insideUnitCircle.normalized * 12, Quaternion.identity);
+      item.GetComponent<AvatarPickup>().spell = spell;
     }
     StartCoroutine(EnemySpawner());
   }
