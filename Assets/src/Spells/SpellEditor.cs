@@ -8,6 +8,8 @@ using Object = UnityEngine.Object;
 
 // copied from https://discussions.unity.com/t/custom-icon-on-scriptableobject/201591/5
 
+#if UNITY_EDITOR
+
 [CustomEditor(typeof(Spell), true)]
 [CanEditMultipleObjects]
 public class SpellEditor : Editor {
@@ -57,3 +59,5 @@ public class SpellEditor : Editor {
   }
 }
 
+
+#endif
