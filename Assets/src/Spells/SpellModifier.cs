@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 
 [CreateAssetMenu]
@@ -8,6 +9,8 @@ public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
   public int priority = 0;
   public Stats statAdd;
   public Stats statScale;
+  [ShowAssetPreview]
+  public Sprite icon;
 
   internal Stats ModifyStats(Stats stats) {
     return stats.Add(statAdd).ScaleIgnoreZeros(statScale);
@@ -22,6 +25,7 @@ public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
   }
 }
 
+[Serializable]
 public class SpellModifierList {
   // private SortedList<int, SpellModifier> modifiers = new SortedList<int, SpellModifier>();
   private List<SpellModifier> modifiers = new ();

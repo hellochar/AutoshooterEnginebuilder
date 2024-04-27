@@ -13,7 +13,8 @@ public class AvatarPickup : MonoBehaviour {
       GetComponent<SpriteRenderer>().sprite = spell.icon;
     }
     if (modifier != null) {
-      GetComponentInChildren<TMPro.TMP_Text>().text = modifier.name;
+      GetComponent<SpriteRenderer>().sprite = modifier.icon;
+      // GetComponentInChildren<TMPro.TMP_Text>().text = modifier.name;
     }
   }
 

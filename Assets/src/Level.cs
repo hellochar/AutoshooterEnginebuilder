@@ -11,51 +11,7 @@ public class Level : MonoBehaviour {
   public List<Spell> spells;
   public List<SpellModifier> modifiers;
 
-  private SpellModifier MakeStatMultModifier(string name, Stats stats) {
-    var modifier = ScriptableObject.CreateInstance<SpellModifier>();
-    modifier.name = name;
-    modifier.statScale = stats;
-    return modifier;
-  }
-  private SpellModifier MakeStatAddModifier(string name, Stats stats) {
-    var modifier = ScriptableObject.CreateInstance<SpellModifier>();
-    modifier.name = name;
-    modifier.statAdd = stats;
-    return modifier;
-  }
-
-
-  void InitializeModifiers() {
-    modifiers = new List<SpellModifier>() {
-      MakeStatMultModifier("+20% damage", new Stats() { damage = 1.2f }),
-      MakeStatMultModifier("-20% cooldown", new Stats() { cooldown = 0.8f }),
-      MakeStatMultModifier("+50% size", new Stats() { size = 1.5f }),
-      MakeStatMultModifier("+50% speed", new Stats() { speed = 1.5f }),
-      MakeStatAddModifier("+1 amount", new Stats() { amount = 1 }),
-    };
-
-    // // for each stat field, create a modifier
-    // var fields = typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-    // foreach (var field in fields) {
-    //   // var modifier = new SpellModifier() {
-    //   //   name = $"+1 {field.Name}",
-    //   // };
-    //   // modifier.statAdd = new Stats();
-    //   // field.SetValue(modifier.statAdd, 1);
-
-    //   var modifier = ScriptableObject.CreateInstance<SpellModifier>();
-    //   modifier.name = $"20% {field.Name}";
-
-    //   object statScale = modifier.statScale;
-    //   field.SetValue(statScale, 1.2f);
-    //   modifier.statScale = (Stats)statScale;
-
-    //   modifiers.Add(modifier);
-    // }
-  }
-
   void Start() {
-    InitializeModifiers();
     timeStarted = Time.time;
     player = GameObject.Find("Avatar");
     // spawn 5 enemies
@@ -75,8 +31,8 @@ public class Level : MonoBehaviour {
       item.GetComponent<AvatarPickup>().spell = spell;
     }
 
-    // spawn 10 different modifiers
-    for (int i = 0; i < 10; i++) {
+    // spawn 5 different modifiers
+    for (int i = 0; i < 5; i++) {
       var modifier = modifiers[Random.Range(0, modifiers.Count)];
       var item = Instantiate(itemOnGround, Random.insideUnitCircle * 25, Quaternion.identity);
       item.GetComponent<AvatarPickup>().modifier = modifier;

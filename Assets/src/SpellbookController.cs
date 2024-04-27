@@ -31,8 +31,10 @@ public class SpellbookController : MonoBehaviour {
 
   void CreateModifier(SpellModifier modifier, GameObject page) {
     var icon = Instantiate(spellIconPrefab, page.transform);
-    icon.GetComponent<Image>().enabled = false;
-    icon.GetComponentInChildren<TMPro.TMP_Text>().text = modifier.name;
+    icon.GetComponent<Image>().sprite = modifier.icon;
+    icon.GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
+    // icon.GetComponent<Image>().enabled = false;
+    // icon.GetComponentInChildren<TMPro.TMP_Text>().text = modifier.name;
     icon.SetActive(true);
   }
 
