@@ -5,7 +5,7 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
-public class DestroyedOnHit : MonoBehaviour {
+public class DestroyedOnHit : SpellMonoBehaviour {
   bool shouldDestroy = false;
   void LateUpdate() {
     if (shouldDestroy) {

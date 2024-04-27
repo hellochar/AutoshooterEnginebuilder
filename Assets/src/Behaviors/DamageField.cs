@@ -5,32 +5,18 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
-public class DamageField : MonoBehaviour {
-  public float damagePerSecond;
-  public float lifetime = 2.0f;
-  public float timeCreated;
-
-  internal void Initialize(Stats stats) {
-    this.damagePerSecond = stats.damagePerSecond;
-    this.lifetime = stats.duration;
-    transform.localScale = new Vector3(stats.size, stats.size, 1);
-  }
-
+public class DamageField : SpellMonoBehaviour {
   [ReadOnly]
   public List<Enemy> enemies = new List<Enemy>();
 
-  void Start() {
-    timeCreated = Time.time;
-  }
-
   void Update() {
-    if (Time.time - timeCreated > lifetime) {
+    if (Time.time - timeCreated > stats.duration) {
       Destroy(gameObject);
     }
 
     // damage all enemies in my trigger
     foreach (var enemy in enemies) {
-      enemy.Damage(damagePerSecond * Time.deltaTime);
+      enemy.Damage(stats.damagePerSecond * Time.deltaTime);
     }
   }
 

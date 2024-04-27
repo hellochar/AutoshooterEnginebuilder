@@ -35,4 +35,13 @@ public class SpellInstance : MonoBehaviour {
       // }
     }
   }
+
+  public GameObject SpellInstantiate(GameObject prefab, Vector3 position, Quaternion rotation) {
+    GameObject go = Instantiate(prefab, position, rotation);
+    // get all spellmonobehaviours and initialize them
+    foreach (var spellMonoBehaviour in go.GetComponentsInChildren<SpellMonoBehaviour>()) {
+      spellMonoBehaviour.Initialize(this);
+    }
+    return go;
+  }
 }

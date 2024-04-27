@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CircleTarget : MonoBehaviour {
+public class CircleTarget : SpellMonoBehaviour {
   public GameObject target;
   public float distance = 2;
   public float angle = 0;

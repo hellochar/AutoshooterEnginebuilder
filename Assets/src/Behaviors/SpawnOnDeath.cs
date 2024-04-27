@@ -5,10 +5,10 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
-public class SpawnOnDeath : MonoBehaviour {
+public class SpawnOnDeath : SpellMonoBehaviour {
   public GameObject prefab;
 
   void OnDestroy() {
-    Instantiate(prefab, transform.position, Quaternion.identity);
+    instance.SpellInstantiate(prefab, transform.position, Quaternion.identity);
   }
 }
