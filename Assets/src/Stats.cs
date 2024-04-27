@@ -1,7 +1,9 @@
 using System;
+using UnityEngine;
 
 [Serializable]
 public struct Stats {
+  public readonly static Stats zero = new Stats();
   // when the ability hits, deal this much damage
   public float damage;
   // for activatable abilities, this is how long between activations
@@ -29,8 +31,70 @@ public struct Stats {
   // when this ability spawns objects, spawn this many (default 1)
   // TODO projectile amounts vs poison cloud amounts is very different balance and experience wise;
   // not sure if we should have a single stat for that
-  public int amount;
+  public float amount;
 
   // more of an internal stat to stagger multiple things (like multiple projectiles)
   public float interval;
+
+  public Stats Clone() {
+    return (Stats) MemberwiseClone();
+  }
+
+  public static bool operator ==(Stats a, Stats b) {
+    return AreStatsEqual(a, b);
+  }
+
+  public static bool operator !=(Stats a, Stats b) {
+    return !AreStatsEqual(a, b);
+  }
+
+  public override bool Equals(object obj) {
+    if (obj is Stats other) {
+      return AreStatsEqual(this, other);
+    }
+    return false;
+  }
+
+  public override int GetHashCode() {
+    return base.GetHashCode();
+  }
+
+  private static bool AreStatsEqual(Stats a, Stats b) {
+    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+      var valueA = field.GetValue(a);
+      var valueB = field.GetValue(b);
+      if (!valueA.Equals(valueB)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  public Stats Add(Stats other) {
+    // must use object for reflection to work, see https://stackoverflow.com/a/9694607
+    object result = new Stats();
+    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+      var thisValue = field.GetValue(this);
+      var otherValue = field.GetValue(other);
+      var resultValue = (float)thisValue + (float)otherValue;
+      field.SetValue(result, resultValue);
+      // Debug.Log($"{field.Name}: {thisValue} + {otherValue} = {resultValue}. Was set to {field.GetValue(result)}.");
+    }
+    return (Stats)result;
+  }
+
+  internal Stats ScaleIgnoreZeros(Stats statScale) {
+    object result = new Stats();
+    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+      var thisValue = field.GetValue(this);
+      var scaleValue = field.GetValue(statScale);
+      if ((float)scaleValue != 0) {
+        var resultValue = (float)thisValue * (float)scaleValue;
+        field.SetValue(result, resultValue);
+      } else {
+        field.SetValue(result, thisValue);
+      }
+    }
+    return (Stats)result;
+  }
 }

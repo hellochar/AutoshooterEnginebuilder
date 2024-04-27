@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 using static SpellExtensions;
 
-[CreateAssetMenu(fileName = "New Spell", menuName = "ScriptableObjects/Spell")]
+[CreateAssetMenu]
 public class Spell : ScriptableObject {
   public Sprite icon;
 
@@ -18,19 +20,9 @@ public class Spell : ScriptableObject {
       // UnityEditor.EditorGUIUtility.SetIconForObject(this, texture);
     }
   }
-
-  public virtual IEnumerator Routine(SpellInstance instance) {
-    effect.Begin(instance);
-    while (true) {
-      if (instance.stats.cooldown > 0) {
-        yield return new WaitForSeconds(instance.stats.cooldown);
-      } else {
-        yield return new WaitForEndOfFrame();
-      }
-      effect.Cast(instance);
-    }
-  }
 }
+
+public delegate void SpellCast(SpellInstance instance);
 
 public interface SpellEffect {
   public void Begin(SpellInstance instance) { }
@@ -41,10 +33,16 @@ public interface SpellEffect {
 public class ShootAtNearestEnemy : SpellEffect {
   public GameObject projectile;
   public void Cast(SpellInstance instance) {
-    var nearestEnemy = NearestEnemy(instance.transform.position);
-    if (nearestEnemy != null) {
-      var missile = ShootProjectile(projectile, instance.transform.position, nearestEnemy.transform.position, instance.stats.speed);
-      missile.GetComponent<Projectile>().Initialize(instance.stats);
+    var enemies = NearestEnemies(instance.transform.position); // .Take((int)instance.stats.amount + 1);
+    // foreach (var enemy in enemies) {
+    for (var i = 0; i < instance.stats.amount + 1; i++) {
+      var enemy = enemies.ElementAtOrDefault(i);
+      if (enemy != null) {
+        ShootProjectile(projectile, instance.transform.position, enemy.transform.position, instance.stats);
+      } else {
+        // shoot in random direction
+        ShootProjectile(projectile, instance.transform.position, UnityEngine.Random.Range(0, 360), instance.stats);
+      }
     }
   }
 }
@@ -53,9 +51,11 @@ public class ShootAtNearestEnemy : SpellEffect {
 public class SpawnDamageField : SpellEffect {
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
-    var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
-    var cloud = UnityEngine.Object.Instantiate(prefab, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
-    cloud.GetComponent<DamageField>().Initialize(instance.stats.damagePerSecond, instance.stats.duration, instance.stats.size);
+    for (int i = 0; i < instance.stats.amount; i++) {
+      var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
+      var cloud = UnityEngine.Object.Instantiate(prefab, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
+      cloud.GetComponent<DamageField>().Initialize(instance.stats);
+    }
   }
 }
 
@@ -95,9 +95,7 @@ public class SprayEffect : SpellEffect {
     IEnumerator SprayRoutine() {
       for (int i = 0; i < instance.stats.amount; i++) {
         var direction = UnityEngine.Random.Range(0, 360);
-        var missile = ShootProjectile(projectile, instance.transform.position, direction, instance.stats.speed);
-        missile.GetComponent<Projectile>().damage = instance.stats.damage;
-        missile.GetComponent<Projectile>().lifetime = instance.stats.duration;
+        var missile = ShootProjectile(projectile, instance.transform.position, direction, instance.stats);
         yield return new WaitForSeconds(instance.stats.interval);
       }
     }
@@ -108,14 +106,16 @@ public class SprayEffect : SpellEffect {
 public class LightningStrikeEffect : SpellEffect {
   public GameObject sfx;
   public void Cast(SpellInstance instance) {
-    var randomEnemy = SpellExtensions.RandomEnemy();
-    if (randomEnemy != null) {
-      // create a lightning SFX at the enemy's position
-      // TODO make this a generic "spawn object at enemy position"
-      // and make the object have a circle trigger and a "deal damage on hit"
-      // and have a lifetime that's synced to an SFX animation
-      var lightning = UnityEngine.Object.Instantiate(sfx, randomEnemy.transform.position, Quaternion.identity);
-      randomEnemy.GetComponent<Enemy>().Damage(instance.stats.damage);
+    for (int i = 0; i < instance.stats.amount; i++) {
+      var randomEnemy = SpellExtensions.RandomEnemy();
+      if (randomEnemy != null) {
+        // create a lightning SFX at the enemy's position
+        // TODO make this a generic "spawn object at enemy position"
+        // and make the object have a circle trigger and a "deal damage on hit"
+        // and have a lifetime that's synced to an SFX animation
+        var lightning = UnityEngine.Object.Instantiate(sfx, randomEnemy.transform.position, Quaternion.identity);
+        randomEnemy.GetComponent<Enemy>().Damage(instance.stats.damage);
+      }
     }
   }
 }

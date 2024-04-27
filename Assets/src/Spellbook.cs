@@ -7,20 +7,35 @@ public class Spellbook : MonoBehaviour {
   public event System.Action<Spell> OnSpellAdded;
   public event System.Action<Spell> OnSpellRemoved;
 
+  public SpellModifierList Modifiers = new ();
+  public event System.Action<SpellModifier> OnModifierAdded;
+  public event System.Action<SpellModifier> OnModifierRemoved;
+
   void Start() {
+    // Modifiers.AddModifier(new SpellModifier { statAdd = new Stats { cooldown = -1 } });
     foreach (var spell in Spells) {
-      this.AddComponent<SpellInstance>().spell = spell;
+      this.AddComponent<SpellInstance>().Configure(this, spell);
     }
   }
 
   public void Add(Spell spell) {
     Spells.Add(spell);
-    this.AddComponent<SpellInstance>().spell = spell;
+    this.AddComponent<SpellInstance>().Configure(this, spell);
     OnSpellAdded?.Invoke(spell);
   }
 
   public void Remove(Spell spell) {
     Spells.Remove(spell);
     OnSpellRemoved?.Invoke(spell);
+  }
+
+  public void AddModifier(SpellModifier modifier) {
+    Modifiers.Add(modifier);
+    OnModifierAdded?.Invoke(modifier);
+  }
+
+  public void RemoveModifier(SpellModifier modifier) {
+    Modifiers.Remove(modifier);
+    OnModifierRemoved?.Invoke(modifier);
   }
 }

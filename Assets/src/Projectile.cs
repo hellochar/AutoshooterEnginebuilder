@@ -7,6 +7,20 @@ public class Projectile : MonoBehaviour {
   public float damage;
   public float lifetime = 2.0f;
   public float timeCreated;
+
+  internal void Initialize(Stats stats) {
+    this.damage = stats.damage;
+    this.lifetime = stats.duration;
+    // set velocity based on facing direction
+    var rb = GetComponent<Rigidbody2D>();
+    rb.velocity = new Vector2(Mathf.Cos(transform.eulerAngles.z * Mathf.Deg2Rad), Mathf.Sin(transform.eulerAngles.z * Mathf.Deg2Rad)) * stats.speed;
+
+    // scale size
+    if (stats.size > 0) {
+      transform.localScale = new Vector3(stats.size, stats.size, 1);
+    }
+  }
+
   void Start() {
     timeCreated = Time.time;
   }
@@ -24,10 +38,5 @@ public class Projectile : MonoBehaviour {
       enemy.Damage(damage);
       Destroy(gameObject);
     }
-  }
-
-  internal void Initialize(Stats stats) {
-    this.damage = stats.damage;
-    this.lifetime = stats.duration;
   }
 }

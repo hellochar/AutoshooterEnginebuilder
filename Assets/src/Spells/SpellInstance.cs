@@ -1,10 +1,38 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
+// Holds runtime state for a Spell
 public class SpellInstance : MonoBehaviour {
   public Spell spell;
-  public Stats stats => spell.stats;
+  public Spellbook? spellbook;
+  public Stats baseStats => spell.stats;
+  public Stats stats => spellbook?.Modifiers.ModifyStats(baseStats) ?? baseStats;
+
+  internal void Configure(Spellbook spellbook, Spell spell) {
+    this.spellbook = spellbook;
+    this.spell = spell;
+  }
 
   void Start() {
-    StartCoroutine(spell.Routine(this));
+    StartCoroutine(Routine());
+  }
+
+  public IEnumerator Routine() {
+    spell.effect.Begin(this);
+    while (true) {
+      if (stats.cooldown > 0) {
+        yield return new WaitForSeconds(stats.cooldown);
+      } else {
+        yield return new WaitForEndOfFrame();
+      }
+
+      // for (int i = 0; i < stats.amount + 1; i++) {
+        SpellCast Cast = spellbook?.Modifiers.ModifyCast(spell.effect.Cast) ?? spell.effect.Cast;
+        Cast.Invoke(this);
+      //   yield return new WaitForSeconds(0.1f);
+      // }
+    }
   }
 }

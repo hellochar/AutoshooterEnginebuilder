@@ -10,10 +10,10 @@ public class DamageField : MonoBehaviour {
   public float lifetime = 2.0f;
   public float timeCreated;
 
-  internal void Initialize(float damagePerSecond, float duration, float size) {
-    this.damagePerSecond = damagePerSecond;
-    this.lifetime = duration;
-    transform.localScale = new Vector3(size, size, 1);
+  internal void Initialize(Stats stats) {
+    this.damagePerSecond = stats.damagePerSecond;
+    this.lifetime = stats.duration;
+    transform.localScale = new Vector3(stats.size, stats.size, 1);
   }
 
   [ReadOnly]
