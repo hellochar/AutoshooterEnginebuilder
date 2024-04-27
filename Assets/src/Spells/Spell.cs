@@ -36,8 +36,8 @@ public class ShootAtNearestEnemy : SpellEffect {
   public void Cast(SpellInstance instance) {
     var here = instance.transform.position;
 
-    var enemies = NearestEnemies(instance.transform.position); // .Take((int)instance.stats.amount + 1);
-    for (var i = 0; i < instance.stats.amount + 1; i++) {
+    var enemies = NearestEnemies(instance.transform.position);
+    for (var i = 0; i < instance.stats.amount; i++) {
       var enemy = enemies.ElementAtOrDefault(i);
       float angle = UnityEngine.Random.Range(0, 360f);
       if (enemy != null) {
@@ -65,12 +65,12 @@ public class SpawnCluster : SpellEffect {
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
     var target = UnityEngine.Random.insideUnitCircle * instance.stats.range;
-    var positions = new Vector3[(int)instance.stats.amount + 1];
+    var positions = new Vector3[(int)instance.stats.amount];
     positions[0] = target;
 
     // fill rest of positions with random points around target
     float startAngle = UnityEngine.Random.Range(0, 360);
-    for (int i = 1; i < instance.stats.amount + 1; i++) {
+    for (int i = 1; i < instance.stats.amount; i++) {
       // make vector of magnitude instance.stats.size and angle startAngle + 60 * i
       var degrees = startAngle + 60 * i;
       var offset = new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad)) * instance.stats.size;

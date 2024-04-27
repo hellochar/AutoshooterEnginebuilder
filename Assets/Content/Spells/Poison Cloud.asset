@@ -23,7 +23,7 @@ MonoBehaviour:
     duration: 3
     debuffDuration: 0
     range: 3
-    amount: 0
+    amount: 1
     interval: 0
   effect:
     rid: 8042654329140412422

@@ -15,7 +15,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: db2b3f2009e5b3844a3976adf920db19, type: 3}
   stats:
     damage: 20
-    cooldown: 4
+    cooldown: 1
     speed: 0
     distancePerCast: 0
     damagePerSecond: 0
@@ -23,7 +23,7 @@ MonoBehaviour:
     duration: 4
     debuffDuration: 0
     range: 3
-    amount: 3
+    amount: 0
     interval: 0.02
   effect:
     rid: 8042654400821067776

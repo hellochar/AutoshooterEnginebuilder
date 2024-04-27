@@ -5,7 +5,7 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
-public class DamageOnHit : SpellMonoBehaviour {
+public class DamageOnCollide : SpellMonoBehaviour {
 
   HashSet<Enemy> damagedEnemies = new ();
 

@@ -5,17 +5,11 @@ using System.Linq;
 using NaughtyAttributes;
 using UnityEngine;
 
-public class DestroyedOnHit : SpellMonoBehaviour {
-  bool shouldDestroy = false;
-  void LateUpdate() {
-    if (shouldDestroy) {
-      Destroy(gameObject);
-    }
-  }
+public class TriggerOnCollide : SpellMonoBehaviour {
   void OnTriggerEnter2D(Collider2D other) {
     var enemy = other.GetComponent<Enemy>();
     if (enemy != null) {
-      shouldDestroy = true;
+      SendMessage("SpellTrigger", this, SendMessageOptions.DontRequireReceiver);
     }
   }
 }

@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 8795057547992811611}
   - component: {fileID: 2358099859320503602}
   - component: {fileID: 1437245860259638846}
-  - component: {fileID: 4577528974840854845}
+  - component: {fileID: 8281301500060190530}
+  - component: {fileID: 9062750776398580717}
   m_Layer: 0
   m_Name: Mine
   m_TagString: Untagged
@@ -162,9 +163,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa6b0a5c795e0e4086051d1fe70a2cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scalar:
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 0
+    interval: 0
   timeCreated: 0
   instance: {fileID: 0}
---- !u!114 &4577528974840854845
+--- !u!114 &8281301500060190530
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -173,9 +186,47 @@ MonoBehaviour:
   m_GameObject: {fileID: 3046483080398069894}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2feb68cd3a0daf340b7f20c6b3092125, type: 3}
+  m_Script: {fileID: 11500000, guid: 26e2ef2281c6d414599a8fd52aa5331e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scalar:
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 0
+    interval: 0
+  timeCreated: 0
+  instance: {fileID: 0}
+--- !u!114 &9062750776398580717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3046483080398069894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bac996b12c7cda48914ca86e7701258, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scalar:
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 0
+    interval: 0
   timeCreated: 0
   instance: {fileID: 0}
   prefab: {fileID: 3046483080398069894, guid: 58358f9adb86677488d6c194581ea05c, type: 3}
