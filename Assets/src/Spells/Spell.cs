@@ -142,3 +142,33 @@ public class LightningStrikeEffect : SpellEffect {
     }
   }
 }
+
+[Serializable]
+public class EchoEffect : SpellEffect {
+  [SerializeReference, SubclassSelector]
+  public SpellEffect spell;
+
+  public void Cast(SpellInstance instance) {
+    instance.StartCoroutine(Routine());
+    IEnumerator Routine() {
+      spell.Cast(instance);
+      yield return new WaitForSeconds(instance.stats.interval);
+      spell.Cast(instance);
+    }
+  }
+}
+
+[Serializable]
+public class TotemEffect : SpellEffect {
+  public Spell spell;
+
+  public GameObject totem;
+
+  public void Cast(SpellInstance instance) {
+    for (int i = 0; i < instance.stats.amount; i++) {
+      var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
+      var go = instance.SpellInstantiate(totem, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
+      go.AddComponent<SpellInstance>().Configure(instance.spellbook, spell);
+    }
+  }
+}
