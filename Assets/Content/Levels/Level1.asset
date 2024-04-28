@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e42829345427b429ae4508e241effc, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: 
+  spawnSchedule:
+  - timeframe: {x: 0, y: 60}
+    timeBetweenSpawns: 1
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: d8d9716836e84cb45916fc0f6ccb85a3, type: 3}
+  - timeframe: {x: 30, y: 120}
+    timeBetweenSpawns: 5
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: 104f76f7f617ae7409f5ce028d882c97, type: 3}
+  - timeframe: {x: 60, y: 120}
+    timeBetweenSpawns: 0.5
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: d8d9716836e84cb45916fc0f6ccb85a3, type: 3}
+  - timeframe: {x: 120, y: 180}
+    timeBetweenSpawns: 1
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: 536af44621eb4054dafad6d29c49316d, type: 3}
+  - timeframe: {x: 120, y: 180}
+    timeBetweenSpawns: 0.5
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: c989a8d902ab3e34580db6f7fdb147a2, type: 3}
+  - timeframe: {x: 120, y: 600}
+    timeBetweenSpawns: 60
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: 0fa3c67a817eab44a94b54dc7f3563d3, type: 3}
+  - timeframe: {x: 180, y: 181}
+    timeBetweenSpawns: 0.05
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: b52df43cf1ad84c41a94d816ed3c9951, type: 3}
+  - timeframe: {x: 0, y: 600}
+    timeBetweenSpawns: 12
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: b5ccb795b9ad4ae4391866b65ae1d196, type: 3}
+  - timeframe: {x: 0, y: 600}
+    timeBetweenSpawns: 45
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: 1b8b0016885c1c847bdb2bd27a303c69, type: 3}
+  - timeframe: {x: 180, y: 360}
+    timeBetweenSpawns: 1
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: a7924de99b0c3ca4e85b9bec5a291608, type: 3}
+  - timeframe: {x: 240, y: 540}
+    timeBetweenSpawns: 5
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: 326b6a82ff942e64fb1cdb3d60bd9dc5, type: 3}
+  - timeframe: {x: 300, y: 600}
+    timeBetweenSpawns: 2
+    spawnList:
+    - weight: 1
+      prefab: {fileID: 7111167177150880802, guid: d698d30622d95bd44bd5afee40884f9a, type: 3}
