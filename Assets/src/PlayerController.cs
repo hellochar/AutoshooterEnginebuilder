@@ -9,15 +9,14 @@ public class PlayerController : MonoBehaviour {
   public float baseSpeed = 1.0f;
   public float HP = 100;
   public int Score = 0;
+  public int XP = 0;
+  public int Ink = 0;
+  public bool isDead => HP <= 0;
 
   // public InputActionReference moveAction;
 
   internal void Damage(Enemy enemy) {
     HP -= enemy.damage;
-  }
-
-  void Start() {
-
   }
 
   private Vector2 lastMoveInput = Vector2.zero;
@@ -41,6 +40,11 @@ public class PlayerController : MonoBehaviour {
 
   // Update is called once per frame
   void Update() {
+    if (isDead) {
+      GetComponent<SpriteRenderer>().color = new Color(1, 1, 1, 0.0f);
+      gameObject.SetActive(false);
+      return;
+    }
     // move around
     // var horizontal = Input.GetAxis("Horizontal");
     // var vertical = Input.GetAxis("Vertical");
@@ -57,6 +61,6 @@ public class PlayerController : MonoBehaviour {
     var elapsed = level.elapsed;
     // convert to mm:ss
     var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
-    HUDText.text = $"{format}\nHP: {HP}\nScore: {Score}";
+    HUDText.text = $"{format}\nHP: {HP}/100\t\tXP: {XP}\t\tInk: {Ink}\nScore: {Score}";
   }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using NaughtyAttributes;
 using UnityEngine;
 
 public class AvatarPickup : MonoBehaviour {
@@ -7,6 +8,10 @@ public class AvatarPickup : MonoBehaviour {
   public float pickupDistance = 1.0f;
   public Spell spell;
   public SpellModifier modifier;
+  public int XP = 0;
+
+  [MinMaxSlider(0, 1000)]
+  public Vector2 InkRange;
   void Start() {
     avatar = GameObject.Find("Avatar");
     if (spell != null) {
@@ -30,14 +35,14 @@ public class AvatarPickup : MonoBehaviour {
 
       if (spell != null) {
         avatar.GetComponent<Spellbook>().Add(spell);
-        Destroy(gameObject);
       }
-
-      else if (modifier != null) {
+      if (modifier != null) {
         avatar.GetComponent<Spellbook>().AddModifier(modifier);
-        Destroy(gameObject);
       }
+      avatar.GetComponent<PlayerController>().XP += XP;
+      avatar.GetComponent<PlayerController>().Ink += Mathf.RoundToInt(Random.Range(InkRange.x, InkRange.y));
 
+      Destroy(gameObject);
     }
   }
 }
