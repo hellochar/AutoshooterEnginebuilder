@@ -23,7 +23,7 @@ MonoBehaviour:
     duration: 0
     debuffDuration: 0
     range: 0
-    amount: 0
+    amount: 1
     interval: 0
   statScale:
     damage: 0
@@ -35,6 +35,6 @@ MonoBehaviour:
     duration: 0
     debuffDuration: 0
     range: 0
-    amount: 1
+    amount: 0
     interval: 0
   icon: {fileID: -136166201, guid: e7408d5e9dc704e4bade71dca6af0f0a, type: 3}
