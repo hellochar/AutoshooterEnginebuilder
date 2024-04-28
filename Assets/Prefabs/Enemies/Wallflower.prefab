@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: HP
-      value: 75
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: speed
