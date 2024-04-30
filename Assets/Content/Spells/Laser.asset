@@ -19,18 +19,18 @@ MonoBehaviour:
     speed: 0
     distancePerCast: 0
     damagePerSecond: 0
-    size: 0.15
-    duration: 1.5
+    size: 0.075
+    duration: 1
     debuffDuration: 0
-    range: 6
-    amount: 3
+    range: 5
+    amount: 2
     interval: 0.25
   effect:
-    rid: 8042654400821067779
+    rid: 8042654400821067780
   references:
     version: 2
     RefIds:
-    - rid: 8042654400821067779
-      type: {class: SprayEffect, ns: , asm: Assembly-CSharp}
+    - rid: 8042654400821067780
+      type: {class: ShootAtNearestEnemy, ns: , asm: Assembly-CSharp}
       data:
         projectile: {fileID: 7028472873536953762, guid: c0699ff3e3b21b149b717d488ec953c8, type: 3}
