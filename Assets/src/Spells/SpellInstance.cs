@@ -10,6 +10,8 @@ public class SpellInstance : MonoBehaviour {
   public Stats baseStats => spell.stats;
   public Stats stats => spellbook?.Modifiers.ModifyStats(baseStats) ?? baseStats;
 
+  public Dictionary<string, GameObject> variables = new Dictionary<string, GameObject>();
+
   internal void Configure(Spellbook spellbook, Spell spell) {
     this.spellbook = spellbook;
     this.spell = spell;

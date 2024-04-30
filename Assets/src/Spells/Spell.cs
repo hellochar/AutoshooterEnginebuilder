@@ -172,3 +172,16 @@ public class TotemEffect : SpellEffect {
     }
   }
 }
+
+[Serializable]
+public class MeleeWeaponEffect : SpellEffect {
+  public GameObject weaponPrefab;
+
+  public void Begin(SpellInstance instance) {
+    instance.variables.Add("weapon", instance.SpellInstantiate(weaponPrefab, instance.transform.position, Quaternion.identity));
+  }
+
+  public void Cast(SpellInstance instance) {
+    instance.variables["weapon"].GetComponent<MeleeWeapon>()?.Attack();
+  }
+}

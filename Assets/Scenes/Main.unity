@@ -4470,7 +4470,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Spells:
-  - {fileID: 11400000, guid: 042b407d92aa3824fb6f4312ce7eeb97, type: 2}
+  - {fileID: 11400000, guid: 04d819401d5921b4e887af448c9b2b4a, type: 2}
 --- !u!1001 &1288018118
 PrefabInstance:
   m_ObjectHideFlags: 0

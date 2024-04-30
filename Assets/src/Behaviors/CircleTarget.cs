@@ -9,6 +9,9 @@ public class CircleTarget : SpellMonoBehaviour {
   public float angle = 0;
   public float timePerRotation = 5;
   void Start() {
+    if (target == null) {
+      target = GameObject.Find("Avatar");
+    }
     UpdatePosition();
   }
 
