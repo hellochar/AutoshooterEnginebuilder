@@ -43,6 +43,13 @@ public class SpellInstance : MonoBehaviour {
     }
   }
 
+  void OnDestroy() {
+    foreach (var variable in variables.Values) {
+      Destroy(variable);
+    }
+    spell.effect.End(this);
+  }
+
   public GameObject SpellInstantiate(GameObject prefab, Vector3 position, Quaternion rotation) {
     GameObject go = Instantiate(prefab, position, rotation);
     // get all spellmonobehaviours and initialize them

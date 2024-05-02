@@ -28,6 +28,7 @@ public delegate void SpellCast(SpellInstance instance);
 public interface SpellEffect {
   public void Begin(SpellInstance instance) { }
   public void Cast(SpellInstance instance);
+  public void End(SpellInstance instance) { }
 }
 
 [Serializable]
@@ -178,10 +179,18 @@ public class MeleeWeaponEffect : SpellEffect {
   public GameObject weaponPrefab;
 
   public void Begin(SpellInstance instance) {
-    instance.variables.Add("weapon", instance.SpellInstantiate(weaponPrefab, instance.transform.position, Quaternion.identity));
+    for (int i = 0; i < instance.stats.amount; i++) {
+      // regular polygon points
+      var angle = 360 / instance.stats.amount * i;
+      var position = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * instance.stats.range;
+      var rotation = Quaternion.Euler(0, 0, angle);
+      instance.variables.Add("weapon" + i, instance.SpellInstantiate(weaponPrefab, instance.transform.position + position, rotation));
+    }
   }
 
   public void Cast(SpellInstance instance) {
-    instance.variables["weapon"].GetComponent<MeleeWeapon>()?.Attack();
+    for (int i = 0; i < instance.stats.amount; i++) {
+      instance.variables["weapon" + i].GetComponent<MeleeWeapon>()?.Attack();
+    }
   }
 }

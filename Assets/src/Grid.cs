@@ -53,6 +53,14 @@ public class Grid {
     return false;
   }
 
+  internal void Move(T entity, Vector2Int newPos) {
+    // remove then add, to trigger events
+    if (Remove(entity)) {
+      entity.position = newPos;
+      Add(entity);
+    }
+  }
+
   public bool Remove(T entity) {
     if (entities.Contains(entity)) {
       this[entity.position] = default;

@@ -40,9 +40,7 @@ public class ScrollController : MonoBehaviour {
   void CreateIcon(Entity entity) {
     var gridSlot = GridSlotFor(entity.position);
     var icon = Instantiate(spellIconPrefab, gridSlot.transform);
-    icon.GetComponent<Image>().sprite = entity.spell?.icon ?? entity.modifier?.icon;
-    icon.GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
-    icon.SetActive(true);
+    icon.GetComponent<SpellIcon>().Initialize(entity);
   }
 
   void RemoveIcon(Entity entity) {
