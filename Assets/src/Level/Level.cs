@@ -14,31 +14,35 @@ public class Level : MonoBehaviour {
   void Start() {
     timeStarted = Time.time;
     player = GameObject.Find("Avatar");
-    SpawnItemsOnGround();
-    SpawnModifiersOnGround();
+    SpawnItemsOnGround(5);
+    SpawnModifiersOnGround(5);
     StartSpawnSchedule();
   }
 
-  private void SpawnModifiersOnGround() {
-    // spawn 5 different modifiers
-    for (int i = 0; i < 3; i++) {
+  private void SpawnModifiersOnGround(int num) {
+    var modifierPool = new List<SpellModifier>(modifiers);
+    for (int i = 0; i < num; i++) {
+      if (modifierPool.Count == 0) {
+        break;
+      }
       var modifier = modifiers[Random.Range(0, modifiers.Count)];
+      modifierPool.Remove(modifier);
+
       var item = Instantiate(itemOnGround, Random.insideUnitCircle * 25, Quaternion.identity);
       item.GetComponent<AvatarPickup>().modifier = modifier;
     }
   }
 
-  private void SpawnItemsOnGround() {
-    // spawn items on ground
-    // pick 3 random spells
+  private void SpawnItemsOnGround(int num) {
     var spellPool = new List<Spell>(spells);
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < num; i++) {
       if (spellPool.Count == 0) {
         break;
       }
       var spell = spellPool[Random.Range(0, spellPool.Count)];
       spellPool.Remove(spell);
-      var item = Instantiate(itemOnGround, Random.insideUnitCircle.normalized * 12, Quaternion.identity);
+
+      var item = Instantiate(itemOnGround, Random.insideUnitCircle * 25, Quaternion.identity);
       item.GetComponent<AvatarPickup>().spell = spell;
     }
   }

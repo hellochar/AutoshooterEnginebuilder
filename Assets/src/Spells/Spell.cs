@@ -168,7 +168,7 @@ public class TotemEffect : SpellEffect {
     for (int i = 0; i < instance.stats.amount; i++) {
       var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
       var go = instance.SpellInstantiate(totem, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
-      go.AddComponent<SpellInstance>().Configure(instance.spellbook, spell);
+      go.AddComponent<SpellInstance>().Configure(instance.context, spell);
     }
   }
 }

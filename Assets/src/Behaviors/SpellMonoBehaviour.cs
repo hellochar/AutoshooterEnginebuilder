@@ -25,7 +25,7 @@ public class SpellMonoBehaviour : MonoBehaviour {
     }
   }
 
-  void Update() {
+  public virtual void Update() {
     if (stats.duration > 0 && Time.time - timeCreated > stats.duration) {
       Destroy(gameObject);
     }

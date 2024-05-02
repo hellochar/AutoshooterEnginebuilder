@@ -3,18 +3,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public interface ISpellContext {
+  SpellModifierList Modifiers { get; }
+}
+
 // Holds runtime state for a Spell
 public class SpellInstance : MonoBehaviour {
   public Spell spell;
-  public Spellbook? spellbook;
+  public ISpellContext context;
   public Stats baseStats => spell.stats;
-  public Stats stats => spellbook?.Modifiers.ModifyStats(baseStats) ?? baseStats;
+  public Stats stats => context.Modifiers.ModifyStats(baseStats);
 
   public Dictionary<string, GameObject> variables = new Dictionary<string, GameObject>();
 
-  internal void Configure(Spellbook spellbook, Spell spell) {
-    this.spellbook = spellbook;
+  internal SpellInstance Configure(ISpellContext context, Spell spell) {
+    this.context = context;
     this.spell = spell;
+    return this;
   }
 
   void Start() {
@@ -31,7 +36,7 @@ public class SpellInstance : MonoBehaviour {
       }
 
       // for (int i = 0; i < stats.amount + 1; i++) {
-        SpellCast Cast = spellbook?.Modifiers.ModifyCast(spell.effect.Cast) ?? spell.effect.Cast;
+        SpellCast Cast = context.Modifiers.ModifyCast(spell.effect.Cast);
         Cast.Invoke(this);
       //   yield return new WaitForSeconds(0.1f);
       // }

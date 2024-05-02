@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class AvatarPickup : MonoBehaviour {
   private GameObject avatar;
@@ -33,12 +34,15 @@ public class AvatarPickup : MonoBehaviour {
     float distance = direction.magnitude;
     if (distance < pickupDistance) {
 
-      if (spell != null) {
-        avatar.GetComponent<Spellbook>().Add(spell);
+      if (spell != null || modifier != null) {
+        var grid = avatar.GetComponent<Scroll>().grid;
+        bool added = false;
+        while (!added) {
+          Vector2Int position = new Vector2Int(Random.Range(0, grid.width), Random.Range(0, grid.height));
+          added = grid.Add(new Entity { spell = spell, modifier = modifier, position = position });
+        }
       }
-      if (modifier != null) {
-        avatar.GetComponent<Spellbook>().AddModifier(modifier);
-      }
+
       avatar.GetComponent<PlayerController>().XP += XP;
       avatar.GetComponent<PlayerController>().Ink += Mathf.RoundToInt(Random.Range(InkRange.x, InkRange.y));
 
