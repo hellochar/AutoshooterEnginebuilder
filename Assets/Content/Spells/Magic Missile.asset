@@ -15,7 +15,7 @@ MonoBehaviour:
   icon: {fileID: 135288716, guid: 977170b92bab8d84a8fb160a6dbc8c6d, type: 3}
   stats:
     damage: 6
-    cooldown: 0.5
+    cooldown: 1
     speed: 12
     distancePerCast: 0
     damagePerSecond: 0

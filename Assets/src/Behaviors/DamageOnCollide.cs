@@ -14,6 +14,12 @@ public class DamageOnCollide : SpellMonoBehaviour {
     if (enemy != null && !damagedEnemies.Contains(enemy)) {
       enemy.Damage(stats.damage);
       damagedEnemies.Add(enemy);
+      StartCoroutine(RemoveEnemy(enemy));
     }
+  }
+
+  private IEnumerator RemoveEnemy(Enemy enemy) {
+    yield return new WaitForSeconds(0.5f);
+    damagedEnemies.Remove(enemy);
   }
 }

@@ -14,7 +14,6 @@ public class Projectile : SpellMonoBehaviour {
   void OnTriggerEnter2D(Collider2D other) {
     if (other.TryGetComponent<Enemy>(out var enemy)) {
       enemy.Damage(stats.damage);
-      Destroy(gameObject);
     }
   }
 }

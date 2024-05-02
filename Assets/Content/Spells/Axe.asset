@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
+  m_Name: Axe
+  m_EditorClassIdentifier: 
+  icon: {fileID: -1768711025, guid: fa8737138487f064fa27b1213518494d, type: 3}
+  stats:
+    damage: 7
+    cooldown: 0
+    speed: 3
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0.75
+    duration: 0
+    debuffDuration: 0
+    range: 1.5
+    amount: 3
+    interval: 0
+  effect:
+    rid: 8042654400821067781
+  references:
+    version: 2
+    RefIds:
+    - rid: 8042654400821067781
+      type: {class: MeleeWeaponEffect, ns: , asm: Assembly-CSharp}
+      data:
+        weaponPrefab: {fileID: 3046483080398069894, guid: 302ef3be4d2bec94d9e219a2e03f3c58, type: 3}

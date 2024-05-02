@@ -20,10 +20,10 @@ MonoBehaviour:
     distancePerCast: 0
     damagePerSecond: 0
     size: 0.075
-    duration: 1
+    duration: 0.6
     debuffDuration: 0
-    range: 5
-    amount: 2
+    range: 4
+    amount: 1
     interval: 0.25
   effect:
     rid: 8042654400821067780
