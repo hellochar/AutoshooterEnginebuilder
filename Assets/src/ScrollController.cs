@@ -47,4 +47,8 @@ public class ScrollController : MonoBehaviour {
     var gridSlot = GridSlotFor(entity.position);
     Destroy(gridSlot.transform.GetChild(0).gameObject);
   }
+
+  public void Toggle() {
+    gameObject.SetActive(!gameObject.activeSelf);
+  }
 }
