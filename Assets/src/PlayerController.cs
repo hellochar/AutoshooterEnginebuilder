@@ -40,6 +40,8 @@ public class PlayerController : MonoBehaviour {
 
   // Update is called once per frame
   void Update() {
+    PlayerInput playerInput = GetComponent<PlayerInput>();
+    // Debug.Log(playerInput.currentControlScheme + ", " + playerInput.defaultControlScheme);
     if (isDead) {
       GetComponentInChildren<SpriteRenderer>().color = new Color(1, 0, 0, 1.0f);
       // gameObject.SetActive(false);
