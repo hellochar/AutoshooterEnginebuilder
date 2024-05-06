@@ -26,8 +26,9 @@ public class Scroll : MonoBehaviour {
   }
 
   private void HandleEntityRemoved(Entity entity) {
-    var instance = spellInstances[entity];
-    Destroy(instance);
-    spellInstances.Remove(entity);
+    if (spellInstances.TryGetValue(entity, out var instance)) {
+      Destroy(instance);
+      spellInstances.Remove(entity);
+    }
   }
 }
