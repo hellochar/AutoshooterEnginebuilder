@@ -179,18 +179,31 @@ public class MeleeWeaponEffect : SpellEffect {
   public GameObject weaponPrefab;
 
   public void Begin(SpellInstance instance) {
-    for (int i = 0; i < instance.stats.amount; i++) {
-      // regular polygon points
-      var angle = 360 / instance.stats.amount * i;
-      var position = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * instance.stats.range;
-      var rotation = Quaternion.Euler(0, 0, angle);
-      instance.variables.Add("weapon" + i, instance.SpellInstantiate(weaponPrefab, instance.transform.position + position, rotation));
-    }
+    // for (int i = 0; i < instance.stats.amount; i++) {
+    //   // regular polygon points
+    //   var angle = 360 / instance.stats.amount * i;
+    //   var position = new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * instance.stats.range;
+    //   var rotation = Quaternion.Euler(0, 0, angle);
+    //   instance.variables.Add("weapon" + i, instance.SpellInstantiate(weaponPrefab, instance.transform.position + position, rotation));
+    // }
+    instance.variables.Add("weapon", instance.SpellInstantiate(weaponPrefab, instance.transform.position, Quaternion.identity));
   }
 
   public void Cast(SpellInstance instance) {
-    for (int i = 0; i < instance.stats.amount; i++) {
-      instance.variables["weapon" + i].GetComponent<MeleeWeapon>()?.Attack();
-    }
+    // for (int i = 0; i < instance.stats.amount; i++) {
+    //   instance.variables["weapon" + i].GetComponent<MeleeWeapon>()?.Attack();
+    // }
+    instance.variables["weapon"].GetComponent<MeleeWeapon>()?.Attack();
+  }
+}
+
+[Serializable]
+public class PersistentSpawn : SpellEffect {
+  public GameObject gameObject;
+  public void Begin(SpellInstance instance) {
+    instance.variables.Add("persistent", instance.SpellInstantiate(gameObject, instance.transform.position, Quaternion.identity));
+  }
+
+  public void Cast(SpellInstance instance) {
   }
 }
