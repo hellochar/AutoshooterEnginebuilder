@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using IngameDebugConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,6 +41,7 @@ public class PlayerController : MonoBehaviour {
 
   // Update is called once per frame
   void Update() {
+    PauseGameIfConsoleOpen();
     PlayerInput playerInput = GetComponent<PlayerInput>();
     // Debug.Log(playerInput.currentControlScheme + ", " + playerInput.defaultControlScheme);
     if (isDead) {
@@ -64,5 +66,16 @@ public class PlayerController : MonoBehaviour {
     // convert to mm:ss
     var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
     HUDText.text = $"{format}\nHP: {HP}/100\t\tXP: {XP}\t\tInk: {Ink}\nScore: {Score}";
+  }
+
+  private void PauseGameIfConsoleOpen() {
+    // detect if console is open
+    DebugLogManager debugLogManager = FindObjectOfType<DebugLogManager>();
+    // debugLogManager.IsLogWindowVisible
+    if (debugLogManager.IsLogWindowVisible) {
+      Time.timeScale = 0;
+    } else {
+      Time.timeScale = 1;
+    }
   }
 }
