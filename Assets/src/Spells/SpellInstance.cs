@@ -46,8 +46,11 @@ public class SpellInstance : MonoBehaviour {
       }
 
       // for (int i = 0; i < stats.amount + 1; i++) {
-        SpellCast Cast = context.Modifiers.ModifyCast(spell.effect.Cast);
-        Cast.Invoke(this);
+        var player = PlayerController.instance;
+        if (player.TryCast(this)) {
+          SpellCast Cast = context.Modifiers.ModifyCast(spell.effect.Cast);
+          Cast.Invoke(this);
+        }
       //   yield return new WaitForSeconds(0.1f);
       // }
     }

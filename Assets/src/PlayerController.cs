@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour {
+  public static PlayerController instance;
   // per second
   public float baseSpeed = 1.0f;
   public float HP = 100;
@@ -13,8 +14,12 @@ public class PlayerController : MonoBehaviour {
   public int XP = 0;
   public int Ink = 0;
   public bool isDead => HP <= 0;
+  public float Mana = 100, MaxMana = 100;
+  public float ManaRegen = 10;
 
-  // public InputActionReference moveAction;
+  void Awake() {
+    instance = this;
+  }
 
   void Start() {
     DebugLogConsole.AddCommandInstance("SetHP", "Set the player's HP", "SetHP", this);
@@ -66,13 +71,30 @@ public class PlayerController : MonoBehaviour {
   // Update is called once per frame
   void Update() {
     PauseGameIfConsoleOpen();
-    PlayerInput playerInput = GetComponent<PlayerInput>();
-    // Debug.Log(playerInput.currentControlScheme + ", " + playerInput.defaultControlScheme);
     if (isDead) {
       GetComponentInChildren<SpriteRenderer>().color = new Color(1, 0, 0, 1.0f);
-      // gameObject.SetActive(false);
       return;
     }
+    RegenMana();
+    Move();
+    UpdateHUD();
+  }
+
+  private void RegenMana() {
+    Mana = Mathf.Clamp(Mana + ManaRegen * Time.deltaTime, 0, MaxMana);
+  }
+
+  private void UpdateHUD() {
+    var HUDText = GameObject.Find("HUDText").GetComponent<TMPro.TMP_Text>();
+
+    var level = GameObject.Find("Level").GetComponent<Level>();
+    var elapsed = level.elapsed;
+    // convert to mm:ss
+    var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
+    HUDText.text = $"{format}\nHP: {HP}/100\nMana: {Mana}/{MaxMana}\nXP: {XP}\t\tInk: {Ink}\t\tScore: {Score}";
+  }
+
+  private void Move() {
     // move around
     // var horizontal = Input.GetAxis("Horizontal");
     // var vertical = Input.GetAxis("Vertical");
@@ -83,13 +105,6 @@ public class PlayerController : MonoBehaviour {
     var offset = velocity * Time.deltaTime;
     transform.position += new Vector3(offset.x, offset.y, 0);
 
-    var HUDText = GameObject.Find("HUDText").GetComponent<TMPro.TMP_Text>();
-
-    var level = GameObject.Find("Level").GetComponent<Level>();
-    var elapsed = level.elapsed;
-    // convert to mm:ss
-    var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
-    HUDText.text = $"{format}\nHP: {HP}/100\t\tXP: {XP}\t\tInk: {Ink}\nScore: {Score}";
   }
 
   private void PauseGameIfConsoleOpen() {
@@ -101,5 +116,15 @@ public class PlayerController : MonoBehaviour {
     } else {
       Time.timeScale = 1;
     }
+  }
+
+  public bool TryCast(SpellInstance instance) {
+    var manaCost = instance.stats.manaCost;
+    if (Mana >= manaCost) {
+      Mana -= manaCost;
+      return true;
+    }
+
+    return false;
   }
 }

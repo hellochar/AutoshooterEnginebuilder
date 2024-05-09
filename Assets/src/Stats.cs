@@ -4,6 +4,7 @@ using UnityEngine;
 [Serializable]
 public struct Stats {
   public readonly static Stats zero = new Stats();
+  public float manaCost;
   // when the ability hits, deal this much damage
   public float damage;
   // for activatable abilities, this is how long between activations
