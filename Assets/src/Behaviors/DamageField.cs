@@ -10,6 +10,7 @@ public class DamageField : SpellMonoBehaviour {
   public List<Enemy> enemies = new List<Enemy>();
 
   public override void Update() {
+    base.Update();
     // damage all enemies in my trigger
     foreach (var enemy in enemies) {
       enemy.Damage(stats.damagePerSecond * Time.deltaTime);
