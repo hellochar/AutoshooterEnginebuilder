@@ -110,15 +110,17 @@ public class SpawnCluster : SpellEffect {
 public class CastPerDistance : SpellEffect {
   [SerializeReference, SubclassSelector]
   public SpellEffect effect;
-  Vector3 lastPos;
+  // Vector3 lastPos;
   public void Begin(SpellInstance instance) {
-    lastPos = instance.transform.position;
+    instance.variables.Add("lastPos", instance.transform.position);
+    // lastPos = instance.transform.position;
   }
 
   public void Cast(SpellInstance instance) {
     var pos = instance.transform.position;
+    var lastPos = (Vector3) instance.variables["lastPos"];
     if ((pos - lastPos).magnitude > instance.stats.distancePerCast) {
-      lastPos = pos;
+      instance.variables["lastPos"] = pos;
       effect.Cast(instance);
     }
   }
@@ -216,7 +218,7 @@ public class MeleeWeaponEffect : SpellEffect {
     // for (int i = 0; i < instance.stats.amount; i++) {
     //   instance.variables["weapon" + i].GetComponent<MeleeWeapon>()?.Attack();
     // }
-    instance.variables["weapon"].GetComponent<MeleeWeapon>()?.Attack();
+    (instance.variables["weapon"] as GameObject).GetComponent<MeleeWeapon>()?.Attack();
   }
 }
 

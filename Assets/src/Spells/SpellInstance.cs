@@ -24,7 +24,7 @@ public class SpellInstance : MonoBehaviour {
   public Stats baseStats => spell.stats;
   public Stats stats => context.Modifiers.ModifyStats(baseStats);
 
-  public Dictionary<string, GameObject> variables = new Dictionary<string, GameObject>();
+  public Dictionary<string, object> variables = new Dictionary<string, object>();
 
   internal SpellInstance Configure(ISpellContext context, Spell spell) {
     this.context = context;
@@ -57,7 +57,7 @@ public class SpellInstance : MonoBehaviour {
   }
 
   void OnDestroy() {
-    foreach (var variable in variables.Values) {
+    foreach (GameObject variable in variables.Values) {
       Destroy(variable);
     }
     spell.effect.End(this);
