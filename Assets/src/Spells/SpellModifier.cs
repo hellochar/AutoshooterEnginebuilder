@@ -20,6 +20,9 @@ public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
     return Cast;
   }
 
+  public virtual void ModifyGameObject(SpellInstance instance, GameObject go) {
+  }
+
   public int CompareTo(SpellModifier other) {
     return priority.CompareTo(other.priority);
   }
@@ -58,5 +61,11 @@ public class SpellModifierList {
 
   public IList<SpellModifier> Values() {
     return modifiers;
+  }
+
+  internal void ModifyGameObject(SpellInstance instance, GameObject go) {
+    foreach (var modifier in modifiers) {
+      modifier.ModifyGameObject(instance, go);
+    }
   }
 }

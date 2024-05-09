@@ -11,6 +11,12 @@ public interface ISpellContext {
   SpellModifierList Modifiers { get; }
 }
 
+public class EmptyContext : ISpellContext {
+  public static EmptyContext Instance = new EmptyContext();
+  public SpellModifierList Modifiers => new SpellModifierList();
+  private EmptyContext() { }
+}
+
 // Holds runtime state for a Spell
 public class SpellInstance : MonoBehaviour {
   public Spell spell;
@@ -56,6 +62,7 @@ public class SpellInstance : MonoBehaviour {
 
   public GameObject SpellInstantiate(GameObject prefab, Vector3 position, Quaternion rotation) {
     GameObject go = Instantiate(prefab, position, rotation);
+    context.Modifiers.ModifyGameObject(this, go);
     // get all spellmonobehaviours and initialize them
     foreach (var spellMonoBehaviour in go.GetComponentsInChildren<SpellMonoBehaviour>()) {
       spellMonoBehaviour.Initialize(this);
