@@ -33,4 +33,4 @@ MonoBehaviour:
     - rid: 8042654400821067781
       type: {class: MeleeWeaponEffect, ns: , asm: Assembly-CSharp}
       data:
-        weaponPrefab: {fileID: 3046483080398069894, guid: 302ef3be4d2bec94d9e219a2e03f3c58, type: 3}
+        weaponPrefab: {fileID: 3675038508071261740, guid: 1b38dba0002badd4d898ed2471d3096a, type: 3}
