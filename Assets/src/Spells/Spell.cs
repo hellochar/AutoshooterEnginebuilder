@@ -152,9 +152,10 @@ public class EchoEffect : SpellEffect {
   public void Cast(SpellInstance instance) {
     instance.StartCoroutine(Routine());
     IEnumerator Routine() {
-      spell.Cast(instance);
-      yield return new WaitForSeconds(instance.stats.interval);
-      spell.Cast(instance);
+      for (int i = 0; i < instance.stats.amount; i++) {
+        spell.Cast(instance);
+        yield return new WaitForSeconds(instance.stats.interval);
+      }
     }
   }
 }
