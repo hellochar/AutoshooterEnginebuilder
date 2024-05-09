@@ -79,5 +79,42 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 617164549042900938}
   m_SourcePrefab: {fileID: 100100000, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+--- !u!1 &7028472873536953762 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+  m_PrefabInstance: {fileID: 5462143897759055140}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &617164549042900938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7028472873536953762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ffc867b7b7bef94bb403bedfb2bad28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scalar:
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 0
+    interval: 0
+  timeCreated: 0
+  instance: {fileID: 0}
+  recomputeTime: 0.1
+  desiredRotation: {x: 0, y: 0, z: 0, w: 0}
+  turnSpeed: 1080
