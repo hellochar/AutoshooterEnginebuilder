@@ -8,6 +8,8 @@ public class Enemy : MonoBehaviour {
   public float damage = 1.0f;
   public float HP = 10;
   public int XPGain = 5;
+  public GameObject damageDink;
+  public GameObject blood;
   public List<WeightedPrefab> dropTable = new ();
 
   void Start() {
@@ -28,6 +30,9 @@ public class Enemy : MonoBehaviour {
   private void OnDeath() {
     // add to player score
     var player = GameObject.Find("Avatar").GetComponent<PlayerController>();
+    if (blood != null) {
+      Instantiate(blood, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
+    }
 
     player.XP += XPGain;
     player.Score += 1;
@@ -48,6 +53,10 @@ public class Enemy : MonoBehaviour {
 
   public void Damage(float damage) {
     HP -= damage;
+    // add damage dink
+    if (damageDink != null) {
+      Instantiate(damageDink, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
+    }
   }
 
   internal void Freeze(float debuffDuration) {
