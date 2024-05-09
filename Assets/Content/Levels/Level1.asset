@@ -13,28 +13,28 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: 
   spawnSchedule:
-  - timeframe: {x: 0, y: 60}
+  - timeframe: {x: 0, y: 600}
     timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: d8d9716836e84cb45916fc0f6ccb85a3, type: 3}
-  - timeframe: {x: 30, y: 120}
+  - timeframe: {x: 60, y: 600}
     timeBetweenSpawns: 5
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: 104f76f7f617ae7409f5ce028d882c97, type: 3}
-  - timeframe: {x: 60, y: 120}
+  - timeframe: {x: 180, y: 600}
     timeBetweenSpawns: 0.5
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: d8d9716836e84cb45916fc0f6ccb85a3, type: 3}
-  - timeframe: {x: 120, y: 180}
+  - timeframe: {x: 240, y: 600}
     timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: 536af44621eb4054dafad6d29c49316d, type: 3}
   - timeframe: {x: 120, y: 180}
-    timeBetweenSpawns: 0.5
+    timeBetweenSpawns: 0.33
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: c989a8d902ab3e34580db6f7fdb147a2, type: 3}
@@ -58,18 +58,18 @@ MonoBehaviour:
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: 1b8b0016885c1c847bdb2bd27a303c69, type: 3}
-  - timeframe: {x: 180, y: 360}
+  - timeframe: {x: 240, y: 600}
     timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: a7924de99b0c3ca4e85b9bec5a291608, type: 3}
-  - timeframe: {x: 240, y: 540}
+  - timeframe: {x: 240, y: 600}
     timeBetweenSpawns: 5
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: 326b6a82ff942e64fb1cdb3d60bd9dc5, type: 3}
   - timeframe: {x: 300, y: 600}
-    timeBetweenSpawns: 2
+    timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: d698d30622d95bd44bd5afee40884f9a, type: 3}
