@@ -9,6 +9,7 @@ public class SpellMonoBehaviour : MonoBehaviour {
   public Stats scalar;
 
   public float timeCreated;
+  // oh fuck, this doesn't work if the owning game object dies (e.g. a totem despawns)
   public SpellInstance instance;
   public Stats stats => instance.stats.ScaleIgnoreZeros(scalar);
   public virtual void Initialize(SpellInstance instance) {
