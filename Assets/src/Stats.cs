@@ -36,6 +36,16 @@ public struct Stats {
 
   // more of an internal stat to stagger multiple things (like multiple projectiles)
   public float interval;
+  public override string ToString() {
+    string result = "[Stats]\n";
+    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+      var value = (float) field.GetValue(this);
+      if (value != 0) {
+        result += $"{field.Name}: {value}\n";
+      }
+    }
+    return result;
+  }
 
   public Stats Clone() {
     return (Stats) MemberwiseClone();
