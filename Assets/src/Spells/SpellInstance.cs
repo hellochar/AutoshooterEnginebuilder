@@ -21,7 +21,7 @@ public class EmptyContext : ISpellContext {
 public class SpellInstance : MonoBehaviour {
   public Spell spell;
   public ISpellContext context;
-  public Stats baseStats => spell.stats;
+  public Stats baseStats => spell.stats.ScaleIgnoreZeros(GlobalModifiers.instance.statsMultiplier);
   public Stats stats => context.Modifiers.ModifyStats(baseStats);
 
   public Dictionary<string, object> variables = new Dictionary<string, object>();
