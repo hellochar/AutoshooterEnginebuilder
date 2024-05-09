@@ -230,3 +230,39 @@ public class PersistentSpawn : SpellEffect {
   public void Cast(SpellInstance instance) {
   }
 }
+
+
+[Serializable]
+public class ChainLightning : SpellEffect {
+  public GameObject lightning;
+  public void Cast(SpellInstance instance) {
+    instance.StartCoroutine(Routine(instance));
+  }
+
+  IEnumerator Routine(SpellInstance instance) {
+    var oldPos = instance.transform.position;
+    var target = NearestEnemies(oldPos)
+      .Where(enemy => (enemy.transform.position - oldPos).magnitude < instance.stats.range)
+      .FirstOrDefault();
+
+    for (int i = 0; i < instance.stats.amount && target != null; i++) {
+      var sfx = instance.SpellInstantiate(lightning, oldPos, Quaternion.identity);
+      sfx.GetComponent<TargetBounce>().target = target;
+      target.GetComponent<Enemy>().Damage(instance.stats.damage);
+
+      var targetPosition = target.transform.position;
+      var now = Time.time;
+      while (Time.time - now < instance.stats.interval) {
+        if (target != null) {
+          targetPosition = target.transform.position;
+        }
+        yield return new WaitForEndOfFrame();
+      }
+
+      oldPos = targetPosition;
+      target = NearestEnemies(targetPosition)
+        .Where(enemy => (enemy.transform.position - targetPosition).magnitude < instance.stats.range)
+        .FirstOrDefault();
+    }
+  }
+}
