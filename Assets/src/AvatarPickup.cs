@@ -19,7 +19,7 @@ public class AvatarPickup : MonoBehaviour {
     if (icon != null) {
       GetComponent<SpriteRenderer>().enabled = true;
       GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
-      GetComponent<SpriteRenderer>().sprite = spell.icon;
+      GetComponent<SpriteRenderer>().sprite = icon;
     } else {
       var name = spell?.name ?? modifier?.name;
 
