@@ -65,6 +65,10 @@ public class SpawnDamageField : SpellEffect {
 public class SpawnCluster : SpellEffect {
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
+    instance.StartCoroutine(Routine(instance));
+  }
+
+  IEnumerator Routine(SpellInstance instance) {
     var target = UnityEngine.Random.insideUnitCircle * instance.stats.range;
     var positions = new Vector3[(int)instance.stats.amount];
     positions[0] = target;
@@ -79,7 +83,8 @@ public class SpawnCluster : SpellEffect {
     }
 
     foreach (var position in positions) {
-      instance.SpellInstantiate(prefab, instance.transform.position + position, Quaternion.identity);
+      instance.SpellInstantiate(prefab, instance.transform.position + position, prefab.transform.rotation);
+      yield return new WaitForSeconds(instance.stats.interval);
     }
   }
 }
