@@ -13,6 +13,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: ddbd78635f7b7384c98615feb994332e, type: 3}
     - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -62,11 +70,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3026009841502029327, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: m_Name
-      value: Watcher
+      value: ThirdEye
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: HP
-      value: 35
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: speed
