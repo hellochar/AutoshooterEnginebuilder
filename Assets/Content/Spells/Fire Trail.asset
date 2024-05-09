@@ -30,12 +30,13 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 1264164737006436357
+      type: {class: SpawnAt, ns: , asm: Assembly-CSharp}
+      data:
+        targetSelector: 3
+        prefab: {fileID: 7112212023793502656, guid: 0a11b92ff1cf18643999c7e4636149dd, type: 3}
     - rid: 8042654329140412417
       type: {class: CastPerDistance, ns: , asm: Assembly-CSharp}
       data:
         effect:
-          rid: 8042654329140412418
-    - rid: 8042654329140412418
-      type: {class: SpawnDamageField, ns: , asm: Assembly-CSharp}
-      data:
-        prefab: {fileID: 7112212023793502656, guid: 0a11b92ff1cf18643999c7e4636149dd, type: 3}
+          rid: 1264164737006436357
