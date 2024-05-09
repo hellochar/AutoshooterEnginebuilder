@@ -14,8 +14,8 @@ public class Level : MonoBehaviour {
   void Start() {
     timeStarted = Time.time;
     player = GameObject.Find("Avatar");
-    SpawnItemsOnGround(5);
-    SpawnModifiersOnGround(5);
+    SpawnItemsOnGround(10);
+    SpawnModifiersOnGround(10);
     StartSpawnSchedule();
   }
 
@@ -26,9 +26,9 @@ public class Level : MonoBehaviour {
         break;
       }
       var modifier = modifiers[Random.Range(0, modifiers.Count)];
-      modifierPool.Remove(modifier);
+      // modifierPool.Remove(modifier);
 
-      var item = Instantiate(itemOnGround, Random.insideUnitCircle * 25, Quaternion.identity);
+      var item = Instantiate(itemOnGround, Random.insideUnitCircle * 50, Quaternion.identity);
       item.GetComponent<AvatarPickup>().modifier = modifier;
     }
   }
@@ -40,9 +40,9 @@ public class Level : MonoBehaviour {
         break;
       }
       var spell = spellPool[Random.Range(0, spellPool.Count)];
-      spellPool.Remove(spell);
+      // spellPool.Remove(spell);
 
-      var item = Instantiate(itemOnGround, Random.insideUnitCircle * 25, Quaternion.identity);
+      var item = Instantiate(itemOnGround, Random.insideUnitCircle * 50, Quaternion.identity);
       item.GetComponent<AvatarPickup>().spell = spell;
     }
   }
