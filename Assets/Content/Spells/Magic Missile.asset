@@ -22,7 +22,7 @@ MonoBehaviour:
     size: 0.5
     duration: 2
     debuffDuration: 0
-    range: 0
+    range: 5
     amount: 1
     interval: 0
   effect:
@@ -31,6 +31,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 8042654329140412416
-      type: {class: ShootAtNearestEnemy, ns: , asm: Assembly-CSharp}
+      type: {class: ShootAt, ns: , asm: Assembly-CSharp}
       data:
+        targetSelector: 3
         projectile: {fileID: 7028472873536953762, guid: a52f78ef506a11444bfa4c65c9ec95d3, type: 3}

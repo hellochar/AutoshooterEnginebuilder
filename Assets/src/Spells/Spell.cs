@@ -1,9 +1,8 @@
 using System;
 using System.Collections;
 using System.Linq;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Serialization;
+using UnityEngine.Scripting.APIUpdating;
 using static SpellExtensions;
 
 [CreateAssetMenu]
@@ -32,31 +31,49 @@ public interface SpellEffect {
 }
 
 [Serializable]
-public class ShootAtNearestEnemy : SpellEffect {
-  public GameObject projectile;
-  public void Cast(SpellInstance instance) {
-    var here = instance.transform.position;
+public enum ETargetSelector {
+  NearestEnemy,
+  RandomEnemy,
+  RandomOnRangeEdge,
+  RandomInRange,
+  EvenAngles,
+}
 
-    var enemies = NearestEnemies(instance.transform.position);
-    for (var i = 0; i < instance.stats.amount; i++) {
-      var enemy = enemies.ElementAtOrDefault(i);
-      float angle = UnityEngine.Random.Range(0, 360f);
-      if (enemy != null) {
-        var target = enemy.transform.position;
-        angle = Mathf.Atan2(target.y - here.y, target.x - here.x) * Mathf.Rad2Deg;
+[Serializable]
+[MovedFrom(false, null, null, "ShootAtNearestEnemy")]
+public class ShootAt : SpellEffect {
+  public ETargetSelector targetSelector;
+  public GameObject projectile;
+
+  public void Cast(SpellInstance instance) {
+    instance.StartCoroutine(Routine());
+    IEnumerator Routine() {
+      var start = instance.transform.position;
+
+      var enemies = instance.GetTargets(targetSelector, start, (int) instance.stats.amount);
+      for (var i = 0; i < instance.stats.amount; i++) {
+        var target = enemies.ElementAtOrDefault(i);
+        float angle = UnityEngine.Random.Range(0, 360f);
+
+        var here = instance.transform.position;
+        if (target != default) {
+          angle = Mathf.Atan2(target.y - here.y, target.x - here.x) * Mathf.Rad2Deg;
+        }
+        instance.SpellInstantiate(projectile, here, Quaternion.Euler(new Vector3(0, 0, angle)));
+        yield return new WaitForSeconds(instance.stats.interval);
       }
-      instance.SpellInstantiate(projectile, here, Quaternion.Euler(new Vector3(0, 0, angle)));
     }
   }
 }
 
 [Serializable]
-public class SpawnDamageField : SpellEffect {
+[MovedFrom(false, null, null, "SpawnDamageField")]
+public class SpawnAt : SpellEffect {
+  public ETargetSelector targetSelector;
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
-    for (int i = 0; i < instance.stats.amount; i++) {
-      var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
-      instance.SpellInstantiate(prefab, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
+    foreach (var target in instance.GetTargets(targetSelector, instance.transform.position, (int) instance.stats.amount)) {
+      instance.SpellInstantiate(prefab, target, Quaternion.identity);
     }
   }
 }
@@ -136,7 +153,7 @@ public class LightningStrikeEffect : SpellEffect {
   public GameObject sfx;
   public void Cast(SpellInstance instance) {
     for (int i = 0; i < instance.stats.amount; i++) {
-      var randomEnemy = SpellExtensions.RandomEnemy();
+      var randomEnemy = SpellExtensions.RandomEnemy(instance.transform.position);
       if (randomEnemy != null) {
         // create a lightning SFX at the enemy's position
         // TODO make this a generic "spawn object at enemy position"

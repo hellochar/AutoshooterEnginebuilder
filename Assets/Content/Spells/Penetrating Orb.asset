@@ -19,10 +19,10 @@ MonoBehaviour:
     speed: 1.4
     distancePerCast: 0
     damagePerSecond: 0
-    size: 1.4
+    size: 1.2
     duration: 5
     debuffDuration: 0
-    range: 0
+    range: 7
     amount: 1
     interval: 0
   effect:
@@ -31,6 +31,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 1264164648896954368
-      type: {class: ShootAtNearestEnemy, ns: , asm: Assembly-CSharp}
+      type: {class: ShootAt, ns: , asm: Assembly-CSharp}
       data:
+        targetSelector: 0
         projectile: {fileID: 7878441831917775881, guid: e6d58a3ed0bf4ed4ebcec048a68ffdba, type: 3}

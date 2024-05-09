@@ -18,19 +18,19 @@ MonoBehaviour:
     cooldown: 0
     speed: 0
     distancePerCast: 0
-    damagePerSecond: 7
-    size: 2.4
+    damagePerSecond: 12
+    size: 3
     duration: 0
     debuffDuration: 0
     range: 0
     amount: 1
     interval: 0
   effect:
-    rid: 8042654400821067781
+    rid: 1264164737006436353
   references:
     version: 2
     RefIds:
-    - rid: 8042654400821067781
-      type: {class: MeleeWeaponEffect, ns: , asm: Assembly-CSharp}
+    - rid: 1264164737006436353
+      type: {class: PersistentSpawn, ns: , asm: Assembly-CSharp}
       data:
-        weaponPrefab: {fileID: 4407470966693446062, guid: 976eddc8df70f314fa1bd21faa1bcac2, type: 3}
+        gameObject: {fileID: 4407470966693446062, guid: 976eddc8df70f314fa1bd21faa1bcac2, type: 3}

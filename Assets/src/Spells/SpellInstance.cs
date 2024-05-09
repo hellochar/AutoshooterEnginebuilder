@@ -1,7 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
+
+using static SpellExtensions;
 
 public interface ISpellContext {
   SpellModifierList Modifiers { get; }
@@ -58,4 +62,34 @@ public class SpellInstance : MonoBehaviour {
     }
     return go;
   }
+
+  public IEnumerable<Vector3> GetTargets(ETargetSelector selector, Vector3 position, int amount) {
+    switch (selector) {
+      case ETargetSelector.NearestEnemy:
+        return NearestEnemies(position, stats.range)
+          .Take(amount)
+          .Select(e => e.transform.position);
+      case ETargetSelector.RandomEnemy:
+        return Enumerable.Range(0, amount)
+          .Select(_ => RandomEnemy(position, stats.range))
+          .NotNull()
+          .Select(e => e.transform.position);
+      case ETargetSelector.EvenAngles:
+        var randomOffset = UnityEngine.Random.Range(0, 360);
+        return Enumerable.Range(0, amount)
+          .Select(i => 360 / amount * i + randomOffset)
+          .Select(angle => new Vector3(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad)) * stats.range)
+          .Select(v => position + new Vector3(v.x, v.y, 0));
+      case ETargetSelector.RandomOnRangeEdge:
+        return Enumerable.Range(0, amount)
+          .Select(_ => UnityEngine.Random.insideUnitCircle.normalized * stats.range)
+          .Select(v => position + new Vector3(v.x, v.y, 0));
+      default:
+      case ETargetSelector.RandomInRange:
+        return Enumerable.Range(0, amount)
+          .Select(_ => UnityEngine.Random.insideUnitCircle * stats.range)
+          .Select(v => position + new Vector3(v.x, v.y, 0));
+    }
+  }
+
 }

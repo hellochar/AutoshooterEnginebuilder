@@ -7,8 +7,8 @@ public static class SpellExtensions {
     return GameObject.FindGameObjectsWithTag("Enemy");
   }
 
-  public static GameObject RandomEnemy() {
-    var enemies = Enemies();
+  public static GameObject RandomEnemy(Vector3 position, float range = 11) {
+    var enemies = Enemies().Where(enemy => Vector3.Distance(enemy.transform.position, position) <= range).ToArray();
     if (enemies.Length == 0) {
       return null;
     }
@@ -17,8 +17,9 @@ public static class SpellExtensions {
     return randomEnemy;
   }
 
-  public static IEnumerable<GameObject> NearestEnemies(Vector3 position) {
-    var enemies = Enemies();
-    return enemies.OrderBy(enemy => Vector3.Distance(position, enemy.transform.position));
+  public static IEnumerable<GameObject> NearestEnemies(Vector3 position, float range = 11) {
+    return Enemies()
+      .OrderBy(enemy => Vector3.Distance(position, enemy.transform.position))
+      .TakeWhile(enemy => Vector3.Distance(position, enemy.transform.position) <= range);
   }
 }

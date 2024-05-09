@@ -22,7 +22,7 @@ MonoBehaviour:
     size: 0
     duration: 0
     debuffDuration: 0
-    range: 0
+    range: 10
     amount: 1
     interval: 0
   effect:
