@@ -10,8 +10,14 @@ public class SpellIcon : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
   public Entity entity;
   public void Initialize(Entity entity) {
     this.entity = entity;
-    GetComponent<Image>().sprite = entity.spell?.icon ?? entity.modifier?.icon;
-    GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
+    var icon = entity.spell?.icon ?? entity.modifier?.icon;
+    GetComponent<Image>().sprite = icon;
+    if (icon == null) {
+      GetComponent<Image>().enabled = false;
+      GetComponentInChildren<TMPro.TMP_Text>().text = entity.spell?.name ?? entity.modifier?.name;
+    } else {
+      GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
+    }
     gameObject.SetActive(true);
   }
 

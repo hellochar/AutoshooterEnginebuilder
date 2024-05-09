@@ -15,12 +15,17 @@ public class AvatarPickup : MonoBehaviour {
   public Vector2 InkRange;
   void Start() {
     avatar = GameObject.Find("Avatar");
-    if (spell != null) {
+    var icon = spell?.icon ?? modifier?.icon;
+    if (icon != null) {
+      GetComponent<SpriteRenderer>().enabled = true;
+      GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
       GetComponent<SpriteRenderer>().sprite = spell.icon;
-    }
-    if (modifier != null) {
-      GetComponent<SpriteRenderer>().sprite = modifier.icon;
-      // GetComponentInChildren<TMPro.TMP_Text>().text = modifier.name;
+    } else {
+      var name = spell?.name ?? modifier?.name;
+
+      GetComponent<SpriteRenderer>().enabled = false;
+      GetComponentInChildren<TMPro.TMP_Text>().enabled = true;
+      GetComponentInChildren<TMPro.TMP_Text>().text = name;
     }
   }
 
