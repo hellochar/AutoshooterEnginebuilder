@@ -20,17 +20,18 @@ MonoBehaviour:
     distancePerCast: 0
     damagePerSecond: 0
     size: 0.075
-    duration: 0.6
+    duration: 1
     debuffDuration: 0
     range: 4
-    amount: 1
-    interval: 0.25
+    amount: 3
+    interval: 0.1
   effect:
     rid: 8042654400821067780
   references:
     version: 2
     RefIds:
     - rid: 8042654400821067780
-      type: {class: ShootAtNearestEnemy, ns: , asm: Assembly-CSharp}
+      type: {class: ShootAt, ns: , asm: Assembly-CSharp}
       data:
+        targetSelector: 4
         projectile: {fileID: 7028472873536953762, guid: c0699ff3e3b21b149b717d488ec953c8, type: 3}

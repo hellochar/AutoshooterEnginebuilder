@@ -12,7 +12,11 @@ public class Laser : SpellMonoBehaviour {
     transform.localScale = new Vector3(stats.range, stats.size, 1);
   }
 
+  void Start() {
+    transform.localScale = new Vector3(stats.range, stats.size, 1);
+  }
+
   void Update() {
-    transform.position = instance.transform.position;
+    // transform.position = instance.transform.position;
   }
 }

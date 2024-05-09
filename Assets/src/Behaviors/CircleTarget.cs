@@ -8,9 +8,14 @@ public class CircleTarget : SpellMonoBehaviour {
   public float distance = 2;
   public float angle = 0;
   public float timePerRotation = 5;
+  public bool matchRotation = true;
   void Start() {
     if (target == null) {
       target = GameObject.Find("Avatar");
+    }
+    if (angle == 0) {
+      // extract from existing rotation
+      angle = transform.rotation.eulerAngles.z * Mathf.Deg2Rad;
     }
     UpdatePosition();
   }
@@ -27,6 +32,9 @@ public class CircleTarget : SpellMonoBehaviour {
       distance * Mathf.Sin(angle),
       0
     );
+    if (matchRotation) {
+      transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
+    }
   }
 
 }
