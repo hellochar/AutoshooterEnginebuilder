@@ -24,7 +24,7 @@ public class AttractedToAvatar : MonoBehaviour {
       transform.position = Vector3.MoveTowards(transform.position, avatar.transform.position, t * attractionForce * Time.deltaTime);
     } else {
       // bobble up and down; technically this is imperfect integration and we should make the sprite bobble a separate gameobject
-      transform.position += new Vector3(0, Mathf.Sin(2 * Mathf.PI * Time.time * bobbleSpeed) * bobbleHeight, 0);
+      transform.position += new Vector3(0, Mathf.Sin(2 * Mathf.PI * Time.unscaledTime * bobbleSpeed) * bobbleHeight, 0);
     }
   }
 }

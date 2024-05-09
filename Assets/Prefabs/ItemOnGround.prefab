@@ -48,9 +48,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attractionForce: 50
-  distanceThreshold: 3
+  distanceThreshold: 1
   bobbleSpeed: 0.5
-  bobbleHeight: 0.02
+  bobbleHeight: 0.01
 --- !u!114 &635577128612238424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,6 +66,8 @@ MonoBehaviour:
   pickupDistance: 1
   spell: {fileID: 0}
   modifier: {fileID: 0}
+  XP: 0
+  InkRange: {x: 0, y: 0}
 --- !u!212 &3028507764696414028
 SpriteRenderer:
   m_ObjectHideFlags: 0
