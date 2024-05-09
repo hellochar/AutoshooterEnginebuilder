@@ -10,6 +10,14 @@ public class Enemy : MonoBehaviour {
   public int XPGain = 5;
   public List<WeightedPrefab> dropTable = new ();
 
+  void Start() {
+    var globalModifiers = GlobalModifiers.instance;
+    speed *= globalModifiers.enemySpeedMultiplier;
+    HP *= globalModifiers.enemyHPMultiplier;
+    damage *= globalModifiers.enemyDamageMultiplier;
+    transform.localScale *= globalModifiers.enemySizeMultiplier;
+  }
+
   void LateUpdate() {
     if (HP <= 0) {
       OnDeath();

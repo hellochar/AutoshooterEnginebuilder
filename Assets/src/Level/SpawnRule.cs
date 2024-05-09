@@ -24,7 +24,8 @@ public class SpawnRule {
       Vector3 position = new Vector3(offset.x, offset.y, 0);
       UnityEngine.Object.Instantiate(draw.prefab, avatar.transform.position + position, Quaternion.identity);
 
-      yield return new WaitForSeconds(timeBetweenSpawns);
+      var multipliedTimeBetweenSpawns = timeBetweenSpawns / GlobalModifiers.instance.enemySpawnRateMultiplier;
+      yield return new WaitForSeconds(multipliedTimeBetweenSpawns);
     }
   }
 }

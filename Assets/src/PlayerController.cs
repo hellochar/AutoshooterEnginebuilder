@@ -16,6 +16,30 @@ public class PlayerController : MonoBehaviour {
 
   // public InputActionReference moveAction;
 
+  void Start() {
+    DebugLogConsole.AddCommandInstance("SetHP", "Set the player's HP", "SetHP", this);
+    DebugLogConsole.AddCommandInstance("SetSpeed", "Set the player's speed", "SetSpeed", this);
+    DebugLogConsole.AddCommandInstance("SetSize", "Set the player's size", "SetSize", this);
+    DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
+  }
+
+  private void SetHP(float HP) {
+    this.HP = HP;
+  }
+
+  private void SetSpeed(float speed) {
+    baseSpeed = speed;
+  }
+
+  private void SetSize(float size) {
+    transform.localScale = new Vector3(size, size, 1);
+  }
+
+  private void ZoomCamera(float size) {
+    Camera.main.orthographicSize = size;
+    Camera.main.GetComponent<CameraController>().initialOffset = new Vector3(0, -size / 3, -10);
+  }
+
   internal void Damage(Enemy enemy) {
     HP -= enemy.damage;
   }
