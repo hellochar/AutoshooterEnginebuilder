@@ -20,6 +20,12 @@ public class GlobalModifiers : MonoBehaviour {
     instance = this;
   }
 
+  [ConsoleMethod("MS", "Modify stats")]
+  public static void ModifyStats(string name, float multiplier) {
+    instance.statsMultiplier = instance.statsMultiplier.With(name, multiplier);
+    Debug.Log(instance.statsMultiplier);
+  }
+
   [ConsoleMethod("SetEnemyHPMultiplier", "Set the enemy HP multiplier")]
   public static void SetEnemyHPMultiplier(float multiplier) {
     instance.enemyHPMultiplier = multiplier;

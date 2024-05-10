@@ -36,15 +36,39 @@ public struct Stats {
 
   // more of an internal stat to stagger multiple things (like multiple projectiles)
   public float interval;
+
+  public float this[string name] {
+    get {
+      var field = typeof(Stats).GetField(name);
+      if (field != null) {
+        return (float)field.GetValue(this);
+      }
+
+      throw new Exception("cannot find stat " + name);
+    }
+
+  }
+
+  public Stats With(string name, float value) {
+    var result = (object) Clone();
+    var field = typeof(Stats).GetField(name);
+    if (field != null) {
+      field.SetValue(result, value);
+      return (Stats) result;
+    }
+
+    throw new Exception("cannot find stat " + name);
+  }
+
   public override string ToString() {
-    string result = "[Stats]\n";
+    string result = "[Stats] ";
     foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
       var value = (float) field.GetValue(this);
       if (value != 0) {
-        result += $"{field.Name}: {value}\n";
+        result += $"{field.Name}: {value} ";
       }
     }
-    return result;
+    return result.Trim();
   }
 
   public Stats Clone() {
