@@ -9,6 +9,7 @@ public class SpellMonoBehaviour : MonoBehaviour {
   public Stats scalar;
 
   public float timeCreated;
+  public float timeAlive => Time.time - timeCreated;
   // oh fuck, this doesn't work if the owning game object dies (e.g. a totem despawns)
   public SpellInstance instance;
   public Stats stats => instance.stats.ScaleIgnoreZeros(scalar);
@@ -27,7 +28,7 @@ public class SpellMonoBehaviour : MonoBehaviour {
   }
 
   public virtual void Update() {
-    if (stats.duration > 0 && Time.time - timeCreated > stats.duration) {
+    if (stats.duration > 0 && timeAlive > stats.duration) {
       Destroy(gameObject);
     }
   }

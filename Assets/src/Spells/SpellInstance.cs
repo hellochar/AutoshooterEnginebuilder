@@ -57,8 +57,10 @@ public class SpellInstance : MonoBehaviour {
   }
 
   void OnDestroy() {
-    foreach (GameObject variable in variables.Values) {
-      Destroy(variable);
+    foreach (object variable in variables.Values) {
+      if (variable is GameObject go) {
+        Destroy(go);
+      }
     }
     spell.effect.End(this);
   }
