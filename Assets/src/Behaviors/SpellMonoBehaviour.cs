@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class SpellMonoBehaviour : MonoBehaviour {
@@ -13,7 +14,11 @@ public class SpellMonoBehaviour : MonoBehaviour {
   // oh fuck, this doesn't work if the owning game object dies (e.g. a totem despawns)
   public SpellInstance instance;
   public Stats stats => instance.stats.ScaleIgnoreZeros(scalar);
+
+  private bool initialized = false;
+
   public virtual void Initialize(SpellInstance instance) {
+    initialized = true;
     this.instance = instance;
     timeCreated = Time.time;
     if (stats.size > 0) {
@@ -22,7 +27,8 @@ public class SpellMonoBehaviour : MonoBehaviour {
   }
 
   void Start() {
-    if (instance == null) {
+    // cannot use instance == null because instance may have been assigned but then Destroyed() since
+    if (!initialized) {
       throw new Exception("Initialize was not called on " + this);
     }
   }
