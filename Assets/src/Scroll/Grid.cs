@@ -118,6 +118,7 @@ public class Grid {
 [System.Serializable]
 public class Entity {
   public Vector2Int position;
+  public int level = 1;
   [NonSerialized]
   Grid grid;
   public Spell spell;

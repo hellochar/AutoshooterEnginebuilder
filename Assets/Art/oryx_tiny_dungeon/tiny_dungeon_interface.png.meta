@@ -257,7 +257,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -265,6 +265,27 @@ TextureImporter:
       bones: []
       spriteID: fa18b39aa1854444cbe3109cd4a050c9
       internalID: 804293000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tiny_dungeon_interface_manafilled
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 74
+        width: 44
+        height: 2
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 2, y: 0, z: 2, w: 2}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef3625a0383cd05409edb9ef7151fd8a
+      internalID: -475569686
       vertices: []
       indices: 
       edges: []
@@ -283,6 +304,7 @@ TextureImporter:
       tiny_dungeon_interface_clock: 804293000
       tiny_dungeon_interface_hpempty: -892569057
       tiny_dungeon_interface_hpfilled: 638344009
+      tiny_dungeon_interface_manafilled: -475569686
       tiny_dungeon_interface_panel-1: -1191019625
       tiny_dungeon_interface_panel-2: 311504407
       tiny_dungeon_interface_squarebutton-down: -217781349
