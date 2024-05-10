@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   icon: {fileID: -1423531594, guid: 2982828558a5b414a9055b52a29415c8, type: 3}
   stats:
+    manaCost: 5
     damage: 5
     cooldown: 3
     speed: 15
@@ -36,6 +37,7 @@ MonoBehaviour:
         spell:
           rid: 1264164737006436355
     - rid: 1264164737006436355
-      type: {class: ShootAtNearestEnemy, ns: , asm: Assembly-CSharp}
+      type: {class: ShootAt, ns: , asm: Assembly-CSharp}
       data:
+        targetSelector: 0
         projectile: {fileID: 7028472873536953762, guid: 006e982d446218d4abe0e9260f9d1ca9, type: 3}

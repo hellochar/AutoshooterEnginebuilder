@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   icon: {fileID: 1002301173, guid: e8bda600dbd7306448dc020fc4d523ba, type: 3}
   stats:
+    manaCost: 5
     damage: 0
     cooldown: 0
     speed: 0
