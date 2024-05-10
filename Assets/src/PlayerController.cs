@@ -91,7 +91,7 @@ public class PlayerController : MonoBehaviour {
     var elapsed = level.elapsed;
     // convert to mm:ss
     var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
-    HUDText.text = $"{format}\nHP: {HP}/100\nMana: {Mana}/{MaxMana}\nXP: {XP}\t\tInk: {Ink}\t\tScore: {Score}";
+    HUDText.text = $"{format}\nHP: {HP}/100\nMana: {Mana.ToString(".0")}/{MaxMana}\nXP: {XP}\t\tInk: {Ink}\t\tScore: {Score}";
   }
 
   private void Move() {
