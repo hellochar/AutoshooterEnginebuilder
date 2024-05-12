@@ -48,8 +48,8 @@ public class PlayerController : MonoBehaviour {
   }
 
   private void ZoomCamera(float size) {
-    Camera.main.orthographicSize = size;
-    Camera.main.GetComponent<CameraController>().initialOffset = new Vector3(0, -size / 3, -10);
+    CameraController.instance.GetComponent<Camera>().orthographicSize = size;
+    CameraController.instance.initialOffset = new Vector3(0, -size / 3, -10);
   }
 
   internal void Damage(Enemy enemy) {

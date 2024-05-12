@@ -4,6 +4,7 @@ using System.ComponentModel;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour {
+  public static CameraController instance;
   public GameObject target;
   [ReadOnly(true)]
   public Vector2 initialOffset;
@@ -11,6 +12,10 @@ public class CameraController : MonoBehaviour {
   public float lerpSpeed = 1f;
   public float moveTowardsSpeed = 1f;
   public GameObject scroll;
+
+  void Awake() {
+    instance = this;
+  }
 
   // update initialOffset in editor on change
   public void OnValidate() {
