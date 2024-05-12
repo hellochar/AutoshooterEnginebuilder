@@ -116,9 +116,7 @@ public class PlayerController : MonoBehaviour {
 
   private void PauseGameIfConsoleOpen() {
     // detect if console is open
-    DebugLogManager debugLogManager = FindObjectOfType<DebugLogManager>();
-    // debugLogManager.IsLogWindowVisible
-    if (debugLogManager.IsLogWindowVisible) {
+    if (DebugLogManager.Instance.IsLogWindowVisible) {
       Time.timeScale = 0;
     } else {
       Time.timeScale = 1;

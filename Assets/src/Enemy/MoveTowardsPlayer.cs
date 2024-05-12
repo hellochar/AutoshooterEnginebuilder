@@ -2,18 +2,16 @@ using UnityEngine;
 
 [RequireComponent(typeof(Enemy))]
 public class MoveTowardsPlayer : MonoBehaviour {
-  GameObject player;
   Enemy enemy;
   Rigidbody2D rb;
 
   void Start() {
-    player = GameObject.Find("Avatar");
     enemy = GetComponent<Enemy>();
     rb = GetComponent<Rigidbody2D>();
   }
 
   void Update() {
-    var offset = player.transform.position - transform.position;
+    var offset = PlayerController.instance.transform.position - transform.position;
     var direction = offset.normalized;
     var velocity = direction * enemy.speed;
 
