@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +20,10 @@ public class EmptyContext : ISpellContext {
 public class SpellInstance : MonoBehaviour {
   public Spell spell;
   public ISpellContext context;
+  // private StatsCache baseStatsCache = new StatsCache((Stats spellStats, Stats globalModifier) => {
+  //   return spellStats.ScaleIgnoreZeros(globalModifier);
+  // });
+  // public Stats baseStats => baseStatsCache.Get(spell.stats, GlobalModifiers.instance.statsMultiplier);
   public Stats baseStats => spell.stats.ScaleIgnoreZeros(GlobalModifiers.instance.statsMultiplier);
   public Stats stats => context.Modifiers.ModifyStats(baseStats);
 

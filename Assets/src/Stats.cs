@@ -76,34 +76,42 @@ public struct Stats {
   }
 
   public static bool operator ==(Stats a, Stats b) {
-    return AreStatsEqual(a, b);
+    return a.Equals(b);
   }
 
   public static bool operator !=(Stats a, Stats b) {
-    return !AreStatsEqual(a, b);
+    return !a.Equals(b);
   }
 
-  public override bool Equals(object obj) {
-    if (obj is Stats other) {
-      return AreStatsEqual(this, other);
-    }
-    return false;
-  }
+  // public static bool operator ==(Stats a, Stats b) {
+  //   return AreStatsEqual(a, b);
+  // }
 
-  public override int GetHashCode() {
-    return base.GetHashCode();
-  }
+  // public static bool operator !=(Stats a, Stats b) {
+  //   return !AreStatsEqual(a, b);
+  // }
 
-  private static bool AreStatsEqual(Stats a, Stats b) {
-    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
-      var valueA = field.GetValue(a);
-      var valueB = field.GetValue(b);
-      if (!valueA.Equals(valueB)) {
-        return false;
-      }
-    }
-    return true;
-  }
+  // public override bool Equals(object obj) {
+  //   if (obj is Stats other) {
+  //     return AreStatsEqual(this, other);
+  //   }
+  //   return false;
+  // }
+
+  // public override int GetHashCode() {
+  //   return base.GetHashCode();
+  // }
+
+  // private static bool AreStatsEqual(Stats a, Stats b) {
+  //   foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+  //     var valueA = field.GetValue(a);
+  //     var valueB = field.GetValue(b);
+  //     if (!valueA.Equals(valueB)) {
+  //       return false;
+  //     }
+  //   }
+  //   return true;
+  // }
 
   public Stats Add(Stats other) {
     // must use object for reflection to work, see https://stackoverflow.com/a/9694607
