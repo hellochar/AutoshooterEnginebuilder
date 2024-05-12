@@ -9,6 +9,10 @@ public class SpawnOnDeath : SpellMonoBehaviour {
   public GameObject prefab;
 
   void OnDestroy() {
+    if(!gameObject.scene.isLoaded) {
+      return;
+    }
+
     instance.SpellInstantiate(prefab, transform.position, Quaternion.identity);
   }
 }
