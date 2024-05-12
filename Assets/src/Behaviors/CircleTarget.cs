@@ -11,7 +11,7 @@ public class CircleTarget : SpellMonoBehaviour {
   public bool matchRotation = true;
   void Start() {
     if (target == null) {
-      target = GameObject.Find("Avatar");
+      target = PlayerController.instance.gameObject;
     }
     if (angle == 0) {
       // extract from existing rotation

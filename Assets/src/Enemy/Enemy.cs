@@ -29,7 +29,7 @@ public class Enemy : MonoBehaviour {
 
   private void OnDeath() {
     // add to player score
-    var player = GameObject.Find("Avatar").GetComponent<PlayerController>();
+    var player = PlayerController.instance;
     if (blood != null) {
       Instantiate(blood, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
     }
