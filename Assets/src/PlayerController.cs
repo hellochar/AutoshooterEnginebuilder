@@ -14,6 +14,13 @@ public class PlayerController : MonoBehaviour {
   public int XP = 0;
   public int Ink = 0;
   public bool isDead => HP <= 0;
+
+  // TODO scale xp per level
+  public int Level0 => Mathf.FloorToInt(XP / 200);
+  public int Level1 => Level0 + 1;
+  public int XPInLevel => XP - Level0 * 200;
+  public float XPPercent => XPInLevel / 200.0f;
+
   public float Mana = 100, MaxMana = 100;
   public float ManaRegen = 10;
 

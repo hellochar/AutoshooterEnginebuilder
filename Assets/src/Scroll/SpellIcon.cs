@@ -6,24 +6,31 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class SpellIcon : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
-
   public Entity entity;
+  public Image image;
+  public TMPro.TMP_Text text;
+  public TMPro.TMP_Text levelText;
   public void Initialize(Entity entity) {
     this.entity = entity;
     var icon = entity.spell?.icon ?? entity.modifier?.icon;
-    GetComponent<Image>().sprite = icon;
+    image.sprite = icon;
     if (icon == null) {
-      GetComponent<Image>().enabled = false;
-      GetComponentInChildren<TMPro.TMP_Text>().text = entity.spell?.name ?? entity.modifier?.name;
+      image.enabled = false;
+      text.text = entity.spell?.name ?? entity.modifier?.name;
     } else {
-      GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
+      text.enabled = false;
     }
+    levelText.text = entity.level.ToString();
     gameObject.SetActive(true);
   }
 
   RectTransform rt;
   void Start() {
     rt = GetComponent<RectTransform>();
+  }
+
+  void Update() {
+    levelText.text = entity.level.ToString();
   }
 
   Vector2 initialAnchoredPosition;
