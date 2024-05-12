@@ -9,6 +9,7 @@ public class Enemy : MonoBehaviour {
   public float damage = 1.0f;
   public float HP = 10;
   public int XPGain = 5;
+  public bool boss = false;
   public GameObject damageDink;
   public GameObject blood;
   public List<WeightedPrefab> dropTable = new ();
@@ -27,8 +28,18 @@ public class Enemy : MonoBehaviour {
   }
 
   void LateUpdate() {
+    bool destroy = false;
     if (HP <= 0) {
       OnDeath();
+      destroy = true;
+    }
+
+    if (!boss && !IsRelevant()) {
+      Debug.Log("Destroying enemy from irrelevance " + this, this);
+      destroy = true;
+    }
+
+    if (destroy) {
       Destroy(gameObject);
     }
   }
@@ -63,6 +74,21 @@ public class Enemy : MonoBehaviour {
     if (damageDink != null) {
       Instantiate(damageDink, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
     }
+  }
+
+  // detect if the enemy is too far away from the player as to not
+  // be relevant, and Destroy if so
+  public bool IsRelevant() {
+    var player = PlayerController.instance;
+    var offset = transform.position - player.transform.position;
+    var distance2 = offset.sqrMagnitude;
+    var threshold = 20;
+    return distance2 < threshold * threshold;
+    // var camera = CameraController.instance.camera;
+    // Vector3 viewPos = camera.WorldToViewportPoint(transform.position);
+
+    // const float buffer = 0.1f;
+    // return viewPos.x >= -buffer && viewPos.x <= 1 + buffer && viewPos.y >= -buffer && viewPos.y <= 1 + buffer;
   }
 
   internal void Freeze(float debuffDuration) {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,14 +9,12 @@ public class CameraController : MonoBehaviour {
   public GameObject target;
   [ReadOnly(true)]
   public Vector2 initialOffset;
+  [NonSerialized]
+  public new Camera camera;
 
   public float lerpSpeed = 1f;
   public float moveTowardsSpeed = 1f;
   public GameObject scroll;
-
-  void Awake() {
-    instance = this;
-  }
 
   // update initialOffset in editor on change
   public void OnValidate() {
@@ -24,8 +23,13 @@ public class CameraController : MonoBehaviour {
     }
   }
 
+  void Awake() {
+    instance = this;
+  }
+
   void Start() {
     // todo replace with cinemachine
+    camera = GetComponent<Camera>();
   }
 
   void Update() {
