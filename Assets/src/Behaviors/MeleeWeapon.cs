@@ -25,7 +25,7 @@ public class MeleeWeapon : SpellMonoBehaviour {
         yield return new WaitForEndOfFrame();
       }
 
-      target = SpellExtensions.NearestEnemies(instance.transform.position).FirstOrDefault();
+      target = SpellExtensions.NearestEnemies(instance.transform.position).FirstOrDefault()?.gameObject;
       if (target != null) {
         var offset = target.transform.position - instance.transform.position;
 

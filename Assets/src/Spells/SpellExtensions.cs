@@ -3,12 +3,8 @@ using System.Linq;
 using UnityEngine;
 
 public static class SpellExtensions {
-  public static GameObject[] Enemies() {
-    return GameObject.FindGameObjectsWithTag("Enemy");
-  }
-
-  public static GameObject RandomEnemy(Vector3 position, float range = 11) {
-    var enemies = Enemies().Where(enemy => Vector3.Distance(enemy.transform.position, position) <= range).ToArray();
+  public static Enemy RandomEnemy(Vector3 position, float range = 11) {
+    var enemies = Enemy.all.Where(enemy => Vector3.Distance(enemy.transform.position, position) <= range).ToArray();
     if (enemies.Length == 0) {
       return null;
     }
@@ -17,8 +13,8 @@ public static class SpellExtensions {
     return randomEnemy;
   }
 
-  public static IEnumerable<GameObject> NearestEnemies(Vector3 position, float range = 11) {
-    return Enemies()
+  public static IEnumerable<Enemy> NearestEnemies(Vector3 position, float range = 11) {
+    return Enemy.all
       .OrderBy(enemy => Vector3.Distance(position, enemy.transform.position))
       .TakeWhile(enemy => Vector3.Distance(position, enemy.transform.position) <= range);
   }

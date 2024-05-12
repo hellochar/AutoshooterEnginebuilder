@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour {
+  public static HashSet<Enemy> all = new ();
   public float speed = 1.0f;
   public float damage = 1.0f;
   public float HP = 10;
@@ -18,6 +19,11 @@ public class Enemy : MonoBehaviour {
     HP *= globalModifiers.enemyHPMultiplier;
     damage *= globalModifiers.enemyDamageMultiplier;
     transform.localScale *= globalModifiers.enemySizeMultiplier;
+    all.Add(this);
+  }
+
+  void OnDestroy() {
+    all.Remove(this);
   }
 
   void LateUpdate() {

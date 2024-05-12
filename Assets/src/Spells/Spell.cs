@@ -249,7 +249,7 @@ public class ChainLightning : SpellEffect {
 
     for (int i = 0; i < instance.stats.amount && target != null; i++) {
       var sfx = instance.SpellInstantiate(lightning, oldPos, Quaternion.identity);
-      sfx.GetComponent<TargetBounce>().target = target;
+      sfx.GetComponent<TargetBounce>().target = target.gameObject;
       target.GetComponent<Enemy>().Damage(instance.stats.damage);
 
       var targetPosition = target.transform.position;
