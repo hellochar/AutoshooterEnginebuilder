@@ -84,21 +84,10 @@ public class PlayerController : MonoBehaviour {
     }
     RegenMana();
     Move();
-    UpdateHUD();
   }
 
   private void RegenMana() {
     Mana = Mathf.Clamp(Mana + ManaRegen * Time.deltaTime, 0, MaxMana);
-  }
-
-  private void UpdateHUD() {
-    var HUDText = GameObject.Find("HUDText").GetComponent<TMPro.TMP_Text>();
-
-    var level = GameObject.Find("Level").GetComponent<Level>();
-    var elapsed = level.elapsed;
-    // convert to mm:ss
-    var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
-    HUDText.text = $"{format}\nHP: {HP}/100\nXP: {XP}\t\tInk: {Ink}\t\tScore: {Score}";
   }
 
   private void Move() {
