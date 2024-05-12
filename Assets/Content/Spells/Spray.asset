@@ -34,4 +34,4 @@ MonoBehaviour:
     - rid: 8042654329140412421
       type: {class: SprayEffect, ns: , asm: Assembly-CSharp}
       data:
-        projectile: {fileID: 186779900649580068, guid: 5f07583eb8759de43bf07a8ebc27794a, type: 3}
+        projectile: {fileID: 5285816092484721408, guid: 5f07583eb8759de43bf07a8ebc27794a, type: 3}
