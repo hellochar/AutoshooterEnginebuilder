@@ -32874,9 +32874,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 1282156738}
-  initialOffset: {x: 0, y: -5, z: -10}
-  lerpSpeed: 5
-  moveTowardsSpeed: 1
+  initialOffset: {x: 0, y: -5}
+  lerpSpeed: 40
+  moveTowardsSpeed: 25
+  scroll: {fileID: 1635871200}
 --- !u!1001 &519611993
 PrefabInstance:
   m_ObjectHideFlags: 0

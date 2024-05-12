@@ -6,10 +6,11 @@ using UnityEngine;
 public class CameraController : MonoBehaviour {
   public GameObject target;
   [ReadOnly(true)]
-  public Vector3 initialOffset;
+  public Vector2 initialOffset;
 
   public float lerpSpeed = 1f;
   public float moveTowardsSpeed = 1f;
+  public GameObject scroll;
 
   // update initialOffset in editor on change
   public void OnValidate() {
@@ -25,7 +26,13 @@ public class CameraController : MonoBehaviour {
   void Update() {
     if (target != null) {
       // lerp towards target
-      var targetPosition = target.transform.position + initialOffset;
+      Vector2 targetXY =
+        scroll.activeInHierarchy ?
+        target.transform.position.xy() + initialOffset :
+        target.transform.position;
+
+      Vector3 targetPosition = targetXY.z(transform.position.z);
+
       transform.position = Vector3.Lerp(transform.position, targetPosition, lerpSpeed * Time.deltaTime);
       transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveTowardsSpeed * Time.deltaTime);
       // transform.position = target.transform.position + initialOffset;
