@@ -50,11 +50,11 @@ public struct Stats {
   }
 
   public Stats With(string name, float value) {
-    var result = (object) Clone();
+    var result = (object)Clone();
     var field = typeof(Stats).GetField(name);
     if (field != null) {
       field.SetValue(result, value);
-      return (Stats) result;
+      return (Stats)result;
     }
 
     throw new Exception("cannot find stat " + name);
@@ -63,7 +63,7 @@ public struct Stats {
   public override string ToString() {
     string result = "[Stats] ";
     foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
-      var value = (float) field.GetValue(this);
+      var value = (float)field.GetValue(this);
       if (value != 0) {
         result += $"{field.Name}: {value} ";
       }
@@ -72,7 +72,7 @@ public struct Stats {
   }
 
   public Stats Clone() {
-    return (Stats) MemberwiseClone();
+    return (Stats)MemberwiseClone();
   }
 
   public static bool operator ==(Stats a, Stats b) {
@@ -114,30 +114,64 @@ public struct Stats {
   // }
 
   public Stats Add(Stats other) {
-    // must use object for reflection to work, see https://stackoverflow.com/a/9694607
-    object result = new Stats();
-    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
-      var thisValue = field.GetValue(this);
-      var otherValue = field.GetValue(other);
-      var resultValue = (float)thisValue + (float)otherValue;
-      field.SetValue(result, resultValue);
-      // Debug.Log($"{field.Name}: {thisValue} + {otherValue} = {resultValue}. Was set to {field.GetValue(result)}.");
-    }
-    return (Stats)result;
+    // // must use object for reflection to work, see https://stackoverflow.com/a/9694607
+    // object result = new Stats();
+    // foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+    //   var thisValue = field.GetValue(this);
+    //   var otherValue = field.GetValue(other);
+    //   var resultValue = (float)thisValue + (float)otherValue;
+    //   field.SetValue(result, resultValue);
+    //   // Debug.Log($"{field.Name}: {thisValue} + {otherValue} = {resultValue}. Was set to {field.GetValue(result)}.");
+    // }
+    // return (Stats)result;
+    Stats result = new Stats {
+      manaCost = manaCost + other.manaCost,
+      damage = damage + other.damage,
+      cooldown = cooldown + other.cooldown,
+      speed = speed + other.speed,
+      distancePerCast = distancePerCast + other.distancePerCast,
+      damagePerSecond = damagePerSecond + other.damagePerSecond,
+      size = size + other.size,
+      duration = duration + other.duration,
+      debuffDuration = debuffDuration + other.debuffDuration,
+      range = range + other.range,
+      amount = amount + other.amount,
+      interval = interval + other.interval
+    };
+    return result;
+  }
+
+  private float ScaleIgnoreZero(float value, float scalar) {
+    return scalar != 0 ? value * scalar : value;
   }
 
   internal Stats ScaleIgnoreZeros(Stats statScale) {
-    object result = new Stats();
-    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
-      var thisValue = field.GetValue(this);
-      var scaleValue = field.GetValue(statScale);
-      if ((float)scaleValue != 0) {
-        var resultValue = (float)thisValue * (float)scaleValue;
-        field.SetValue(result, resultValue);
-      } else {
-        field.SetValue(result, thisValue);
-      }
-    }
-    return (Stats)result;
+    // object result = new Stats();
+    // foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
+    //   var thisValue = field.GetValue(this);
+    //   var scaleValue = field.GetValue(statScale);
+    //   if ((float)scaleValue != 0) {
+    //     var resultValue = (float)thisValue * (float)scaleValue;
+    //     field.SetValue(result, resultValue);
+    //   } else {
+    //     field.SetValue(result, thisValue);
+    //   }
+    // }
+    // return (Stats)result;
+    Stats result = new Stats {
+      manaCost = ScaleIgnoreZero(manaCost, statScale.manaCost),
+      damage = ScaleIgnoreZero(damage, statScale.damage),
+      cooldown = ScaleIgnoreZero(cooldown, statScale.cooldown),
+      speed = ScaleIgnoreZero(speed, statScale.speed),
+      distancePerCast = ScaleIgnoreZero(distancePerCast, statScale.distancePerCast),
+      damagePerSecond = ScaleIgnoreZero(damagePerSecond, statScale.damagePerSecond),
+      size = ScaleIgnoreZero(size, statScale.size),
+      duration = ScaleIgnoreZero(duration, statScale.duration),
+      debuffDuration = ScaleIgnoreZero(debuffDuration, statScale.debuffDuration),
+      range = ScaleIgnoreZero(range, statScale.range),
+      amount = ScaleIgnoreZero(amount, statScale.amount),
+      interval = ScaleIgnoreZero(interval, statScale.interval)
+    };
+    return result;
   }
 }
