@@ -8,7 +8,7 @@ using UnityEngine;
 public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
   public int priority = 0;
   public Stats statAdd;
-  public Stats statScale;
+  public Stats statScale = Stats.one;
   [ShowAssetPreview]
   public Sprite icon;
 
@@ -25,6 +25,26 @@ public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
 
   public int CompareTo(SpellModifier other) {
     return priority.CompareTo(other.priority);
+  }
+
+  internal void Merge(SpellModifier reward) {
+    statAdd = statAdd.Add(reward.statAdd);
+    statScale = statScale.ScaleIgnoreZeros(reward.statScale);
+  }
+
+  public string Description {
+    get {
+      // format stats like "+1 amount, +1 cooldown"
+      var addDescription = statAdd.Describe((key, value) => $"+{value} {key}", ", ", 0);
+      var scaleDescription = statScale.Describe((key, value) => {
+        var percentDifference = (value - 1) * 100;
+        var sign = percentDifference > 0 ? "+" : "";
+        return $"{sign}{percentDifference:0}% {key}";
+      },
+      ", ",
+      1);
+      return $"{addDescription}\n{scaleDescription}".Trim();
+    }
   }
 }
 

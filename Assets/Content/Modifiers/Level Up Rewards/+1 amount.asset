@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3365051629ac714ba5113cccf32d134, type: 3}
+  m_Name: +1 amount
+  m_EditorClassIdentifier: 
+  priority: 0
+  statAdd:
+    manaCost: 0
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 1
+    interval: 0
+  statScale:
+    manaCost: 1
+    damage: 1
+    cooldown: 1
+    speed: 1
+    distancePerCast: 1
+    damagePerSecond: 1
+    size: 1
+    duration: 1
+    debuffDuration: 1
+    range: 1
+    amount: 1
+    interval: 1
+  icon: {fileID: 0}

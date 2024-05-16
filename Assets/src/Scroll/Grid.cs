@@ -7,6 +7,19 @@ using T = Entity;
 
 [System.Serializable]
 public class Grid {
+  private static readonly Vector2Int[] FOUR_CONNECTED = new Vector2Int[] {
+    Vector2Int.up,
+    Vector2Int.left,
+    Vector2Int.right,
+    Vector2Int.down,
+  };
+  private static readonly Vector2Int[] FOUR_CONNECTED_WITH_SELF = new Vector2Int[] {
+    Vector2Int.up,
+    Vector2Int.left,
+    Vector2Int.zero,
+    Vector2Int.right,
+    Vector2Int.down,
+  };
   public int width;
   public int height;
   // pos -> entity
@@ -73,17 +86,32 @@ public class Grid {
 
   public IEnumerable<T> AdjacentEntities(Vector2Int pos) {
     // only 4 directions and self
-    var directions = new Vector2Int[] {
-      Vector2Int.up,
-      Vector2Int.down,
-      Vector2Int.zero,
-      Vector2Int.left,
-      Vector2Int.right,
-    };
-    foreach (var direction in directions) {
+    foreach (var direction in FOUR_CONNECTED_WITH_SELF) {
       var newPos = pos + direction;
       if (InBounds(newPos) && IsOccupied(newPos)) {
         yield return this[newPos];
+      }
+    }
+  }
+
+  public IEnumerable<Vector2Int> BreadthFirstSearch(Vector2Int start, Func<Vector2Int, bool> predicate) {
+    var visited = new HashSet<Vector2Int>();
+    var queue = new Queue<Vector2Int>();
+    queue.Enqueue(start);
+    while (queue.Count > 0) {
+      var pos = queue.Dequeue();
+      if (visited.Contains(pos)) {
+        continue;
+      }
+      visited.Add(pos);
+      if (predicate(pos)) {
+        yield return pos;
+        foreach (var direction in FOUR_CONNECTED) {
+          var newPos = pos + direction;
+          if (InBounds(newPos)) {
+            queue.Enqueue(newPos);
+          }
+        }
       }
     }
   }
@@ -123,4 +151,13 @@ public class Entity {
   Grid grid;
   public Spell spell;
   public SpellModifier modifier;
+
+  internal void ApplyReward(SpellModifier reward) {
+    level += 1;
+    if (modifier == null) {
+      modifier = reward;
+    } else {
+      modifier.Merge(reward);
+    }
+  }
 }

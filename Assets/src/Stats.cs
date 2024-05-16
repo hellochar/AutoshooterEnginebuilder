@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using UnityEngine;
 
 [Serializable]
@@ -36,6 +39,20 @@ public struct Stats {
 
   // more of an internal stat to stagger multiple things (like multiple projectiles)
   public float interval;
+  public static readonly Stats one = new Stats {
+    manaCost = 1,
+    damage = 1,
+    cooldown = 1,
+    speed = 1,
+    distancePerCast = 1,
+    damagePerSecond = 1,
+    size = 1,
+    duration = 1,
+    debuffDuration = 1,
+    range = 1,
+    amount = 1,
+    interval = 1
+  };
 
   public float this[string name] {
     get {
@@ -60,15 +77,23 @@ public struct Stats {
     throw new Exception("cannot find stat " + name);
   }
 
+  public static readonly FieldInfo[] FIELDS = typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
   public override string ToString() {
-    string result = "[Stats] ";
-    foreach (var field in typeof(Stats).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance)) {
-      var value = (float)field.GetValue(this);
-      if (value != 0) {
-        result += $"{field.Name}: {value} ";
-      }
+    return $"[Stats] { Describe((name, value) => $"{name}: {value}", " ") }";
+  }
+
+  public IEnumerable<(string, float)> GetValues() {
+    foreach (var field in FIELDS) {
+      yield return (field.Name, (float)field.GetValue(this));
     }
-    return result.Trim();
+  }
+
+  public string Describe(Func<string, float, string> formatter, string separator = " ", float? ignoreValue = null) {
+    return String.Join(
+      separator,
+      GetValues()
+      .Where((tuple) => ignoreValue == null ? true : tuple.Item2 != ignoreValue)
+      .Select((tuple) => formatter(tuple.Item1, tuple.Item2)));
   }
 
   public Stats Clone() {
