@@ -126,6 +126,7 @@ public class LevelGenerator : MonoBehaviour {
 
   [Serializable]
   public class Room {
+    [SerializeReference]
     public LevelGenerator generator;
 
     public TerrainDescription terrain => generator.terrain;
