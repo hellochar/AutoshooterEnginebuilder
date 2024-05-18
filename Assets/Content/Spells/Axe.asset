@@ -11,12 +11,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Axe
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   icon: {fileID: -1768711025, guid: fa8737138487f064fa27b1213518494d, type: 3}
   stats:
     manaCost: 5
     damage: 7
-    cooldown: 0
+    cooldown: 3
     speed: 3
     distancePerCast: 0
     damagePerSecond: 0
