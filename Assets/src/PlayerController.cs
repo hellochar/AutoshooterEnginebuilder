@@ -78,7 +78,7 @@ public class PlayerController : MonoBehaviour {
     DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
     DebugLogConsole.AddCommandInstance("LevelUp", "Level up", "DebugLevelUp", this);
 
-    ActiveReward = RewardChoice.Random(3, LevelUpRewards);
+    // ActiveReward = RewardChoice.Random(3, LevelUpRewards);
   }
 
   void DebugLevelUp() {
