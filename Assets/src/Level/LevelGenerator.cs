@@ -38,8 +38,9 @@ public class LevelGenerator : MonoBehaviour {
   public void Clear() {
     tilemap.ClearAllTiles();
     foreach (var obj in spawnedObjects) {
-      Destroy(obj);
+      DestroyImmediate(obj);
     }
+    spawnedObjects.Clear();
   }
 
   TileBase[,] tiles;
@@ -135,8 +136,8 @@ public class LevelGenerator : MonoBehaviour {
 
     public Vector2Int Center => position + size / 2;
     public Vector2Int Max => position + size;
-
     public Vector2Int CenterLocal => size / 2;
+    public RectInt bounds => new RectInt(position, size);
 
     public List<Room> children = new ();
 
@@ -213,12 +214,30 @@ public class LevelGenerator : MonoBehaviour {
     }
 
     public void PlaceRandomSubrooms(int numRooms) {
-      int minSize = 3;
+      int minSize = generator.terrain.minRoomSize;
+      int maxSize = generator.terrain.maxRoomSize;
       for (int i = 0; i < numRooms; i++) {
-        Vector2Int position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
-        Vector2Int size = new Vector2Int(Random.Range(3, 10), Random.Range(3, 10));
-        children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
+      bool overlap = false;
+      Vector2Int position;
+      Vector2Int size;
+      do {
+        overlap = false;
+        position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
+        size = new Vector2Int(Random.Range(minSize, maxSize), Random.Range(minSize, maxSize));
+        var newRoom = new Room { generator = generator, position = position, size = size }.Clamp();
+        foreach (var room in children) {
+        if (newRoom.Intersects(room)) {
+          overlap = true;
+          break;
+        }
+        }
+      } while (overlap);
+      children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
       }
+    }
+
+    private bool Intersects(Room room) {
+      return bounds.Overlaps(room.bounds);
     }
   }
 

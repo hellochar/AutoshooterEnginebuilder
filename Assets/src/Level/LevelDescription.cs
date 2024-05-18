@@ -15,4 +15,6 @@ public class TerrainDescription {
   public int width;
   public int height;
   public int numRooms;
+  public int minRoomSize;
+  public int maxRoomSize;
 }

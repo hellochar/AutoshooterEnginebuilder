@@ -117,4 +117,6 @@ MonoBehaviour:
       data:
         width: 50
         height: 50
-        numRooms: 5
+        numRooms: 10
+        minRoomSize: 5
+        maxRoomSize: 10
