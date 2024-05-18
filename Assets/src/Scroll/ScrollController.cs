@@ -4,10 +4,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using NaughtyAttributes;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class ScrollController : MonoBehaviour {
-  public GameObject spellIconPrefab;
+  [FormerlySerializedAs("spellIconPrefab")]
+  public GameObject entityPrefab;
   public GameObject page;
   public Scroll scroll;
   public GameObject[] gridSlots;
@@ -44,8 +46,8 @@ public class ScrollController : MonoBehaviour {
 
   void CreateIcon(Entity entity) {
     var gridSlot = GridSlotFor(entity.position);
-    var icon = Instantiate(spellIconPrefab, gridSlot.transform);
-    icon.GetComponent<SpellIcon>().Initialize(entity);
+    var entityGO = Instantiate(entityPrefab, gridSlot.transform);
+    entityGO.GetComponent<EntityController>().Initialize(entity);
   }
 
   void RemoveIcon(Entity entity) {

@@ -15,7 +15,7 @@ public class GridSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler {
     var myIndex = transform.GetSiblingIndex();
     var myPos = new Vector2Int(myIndex % scrollController.scroll.grid.width, myIndex / scrollController.scroll.grid.width);
 
-    var entity = pointerDrag.GetComponent<SpellIcon>()?.entity;
+    var entity = pointerDrag.GetComponent<EntityController>()?.entity;
     if (entity != null) {
       scrollController.scroll.grid.Move(entity, myPos);
     }

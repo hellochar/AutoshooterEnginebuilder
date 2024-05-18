@@ -5,18 +5,18 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SpellIcon : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
+public class EntityController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler {
+  [SerializeReference]
   public Entity entity;
   public Image image;
   public TMPro.TMP_Text text;
   public TMPro.TMP_Text levelText;
   public void Initialize(Entity entity) {
     this.entity = entity;
-    var icon = entity.spell?.icon ?? entity.modifier?.icon;
-    image.sprite = icon;
-    if (icon == null) {
+    image.sprite = entity.Icon;
+    if (entity.Icon == null) {
       image.enabled = false;
-      text.text = entity.spell?.name ?? entity.modifier?.name;
+      text.text = entity.Name;
     } else {
       text.enabled = false;
     }
@@ -41,9 +41,7 @@ public class SpellIcon : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
 
   public void OnDrag(PointerEventData eventData) {
     // Debug.Log(eventData);
-    // set recttransform to eventData.delta
     rt.position += (Vector3) eventData.delta;
-    // rt.anchoredPosition += eventData.delta;
   }
 
   public void OnEndDrag(PointerEventData eventData) {

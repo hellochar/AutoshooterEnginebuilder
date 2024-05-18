@@ -28,16 +28,16 @@ public class RewardOption : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
     transform.position = eventData.position;
   }
 
-  SpellIcon HoveredSpell(PointerEventData ped) => ped.pointerCurrentRaycast.gameObject?.GetComponent<SpellIcon>();
+  EntityController HoveredEntity(PointerEventData ped) => ped.pointerCurrentRaycast.gameObject?.GetComponent<EntityController>();
 
   public void OnEndDrag(PointerEventData eventData) {
     // Apply the reward to the target entity
-    var spell = HoveredSpell(eventData);
+    var entityController = HoveredEntity(eventData);
     // Debug.Log(eventData);
     // Debug.Log(eventData.pointerCurrentRaycast.gameObject);
     // Debug.Log($"Dropped {reward} on {spell}");
-    if (spell != null && spell.entity.spell != null) {
-      PlayerController.instance.ApplyReward(spell.entity, reward);
+    if (entityController != null && entityController.entity.spell != null) {
+      PlayerController.instance.ApplyReward(entityController.entity, reward);
     }
 
     // Reset the position of the reward option
