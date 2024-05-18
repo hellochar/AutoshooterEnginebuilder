@@ -7068,11 +7068,11 @@ MonoBehaviour:
     range: 0
     amount: 0
     interval: 0
-  enemyHPMultiplier: 1
-  enemySpeedMultiplier: 1
-  enemySizeMultiplier: 1
+  enemyHPMultiplier: 2
+  enemySpeedMultiplier: 0.75
+  enemySizeMultiplier: 2
   enemyDamageMultiplier: 1
-  enemySpawnRateMultiplier: 1
+  enemySpawnRateMultiplier: 1.33
 --- !u!4 &1104795337
 Transform:
   m_ObjectHideFlags: 0
@@ -8231,7 +8231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26904cefb455df04aa210998fbc0f6f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseSpeed: 3
+  baseSpeed: 2.7
   HP: 100
   Score: 0
   Ink: 0
