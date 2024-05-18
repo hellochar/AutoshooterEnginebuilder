@@ -11,7 +11,11 @@ public class RewardUIController : MonoBehaviour {
   }
 
   void SetActive() {
-    gameObject.SetActive(PlayerController.instance.ActiveReward != null);
+    var active = PlayerController.instance.ActiveReward != null;
+    gameObject.SetActive(active);
+    if (active) {
+      ScrollController.instance.gameObject.SetActive(true);
+    }
   }
 
   private void HandleRewardChoice(PlayerController.RewardChoice choice) {

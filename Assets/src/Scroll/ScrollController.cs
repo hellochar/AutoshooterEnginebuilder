@@ -11,6 +11,11 @@ public class ScrollController : MonoBehaviour {
   public GameObject page;
   public Scroll scroll;
   public GameObject[] gridSlots;
+  public static ScrollController instance;
+
+  void Awake() {
+    instance = this;
+  }
 
   GameObject GridSlotFor(Vector2Int pos) {
     return gridSlots[pos.y * scroll.grid.width + pos.x];

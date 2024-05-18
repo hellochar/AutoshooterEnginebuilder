@@ -8370,7 +8370,7 @@ MonoBehaviour:
   initialEntities:
   - position: {x: 2, y: 3}
     level: 1
-    spell: {fileID: 11400000, guid: 6a5f016fa634bb245a8e8be8dd2f05f3, type: 2}
+    spell: {fileID: 11400000, guid: 9984d84d62aaa6b459fb7f4e270305d9, type: 2}
     modifier: {fileID: 0}
   grid:
     width: 0
