@@ -20,7 +20,13 @@ public class LevelGenerator : MonoBehaviour {
   public Room root;
 
   void Start() {
+    #if UNITY_EDITOR
+    if (root == null) {
+      Generate();
+    }
+    #else
     Generate();
+    #endif
     // put player at start position
     var startPos = new Vector3(2, 2, 0);
     PlayerController.instance.transform.position = startPos;
@@ -41,6 +47,7 @@ public class LevelGenerator : MonoBehaviour {
       DestroyImmediate(obj);
     }
     spawnedObjects.Clear();
+    root = null;
   }
 
   TileBase[,] tiles;
