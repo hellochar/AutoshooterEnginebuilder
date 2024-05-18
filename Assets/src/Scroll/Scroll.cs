@@ -31,4 +31,14 @@ public class Scroll : MonoBehaviour {
       spellInstances.Remove(entity);
     }
   }
+
+  public void AddEntity(Entity entity) {
+    // TODO show add UI to let user pick a position
+    bool added = false;
+    while (!added) {
+      Vector2Int position = new Vector2Int(UnityEngine.Random.Range(0, grid.width), UnityEngine.Random.Range(0, grid.height));
+      entity.position = position;
+      added = grid.Add(entity);
+    }
+  }
 }

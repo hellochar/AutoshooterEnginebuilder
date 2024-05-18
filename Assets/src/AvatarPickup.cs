@@ -36,15 +36,12 @@ public class AvatarPickup : MonoBehaviour {
     if (distance < pickupDistance) {
 
       if (spell != null || modifier != null) {
-        var grid = avatar.GetComponent<Scroll>().grid;
-        bool added = false;
-        while (!added) {
-          Vector2Int position = new Vector2Int(Random.Range(0, grid.width), Random.Range(0, grid.height));
-          if (modifier == null) {
-            modifier = ScriptableObject.CreateInstance<SpellModifier>();
-          }
-          added = grid.Add(new Entity { spell = spell, modifier = modifier, position = position });
+        if (modifier == null) {
+          modifier = ScriptableObject.CreateInstance<SpellModifier>();
         }
+        var entity = new Entity { spell = spell, modifier = modifier };
+
+        avatar.GetComponent<Scroll>().AddEntity(entity);
       }
 
       avatar.GetComponent<PlayerController>().XP += XP;
