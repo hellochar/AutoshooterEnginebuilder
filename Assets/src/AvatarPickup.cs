@@ -6,26 +6,32 @@ using UnityEngine.UIElements;
 
 public class AvatarPickup : MonoBehaviour {
   public float pickupDistance = 1.0f;
+  [SerializeReference, SubclassSelector]
   public Entity entity;
   public int XP = 0;
 
   [MinMaxSlider(0, 1000)]
   public Vector2 InkRange;
 
+#if UNITY_EDITOR
   void OnValidate() {
-    if (entity != null) {
-      SetIconAndName();
-    }
+    Debug.Log("OnValidate " + entity?.Name ?? "");
+    UnityEditor.EditorApplication.delayCall += () => {
+      if (entity != null) {
+        SetIconAndName();
+      }
+    };
   }
+#endif
 
   void SetIconAndName() {
-    var icon = entity.Icon;
+    var icon = entity?.Icon;
     if (icon != null) {
       GetComponent<SpriteRenderer>().enabled = true;
       GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
       GetComponent<SpriteRenderer>().sprite = icon;
     } else {
-      var name = entity.Name;
+      var name = entity?.Name;
 
       GetComponent<SpriteRenderer>().enabled = false;
       GetComponentInChildren<TMPro.TMP_Text>().enabled = true;
