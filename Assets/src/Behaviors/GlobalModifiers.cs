@@ -15,6 +15,7 @@ public class GlobalModifiers : MonoBehaviour {
   public float enemySizeMultiplier = 1;
   public float enemyDamageMultiplier = 1;
   public float enemySpawnRateMultiplier = 1;
+  public float XPMultiplier = 1;
 
   void Awake() {
     instance = this;
@@ -49,5 +50,10 @@ public class GlobalModifiers : MonoBehaviour {
   [ConsoleMethod("SetEnemySpawnRateMultiplier", "Set enemy spawn rate multiplier")]
   public static void SetEnemySpawnRateMultiplier(float multiplier) {
     instance.enemySpawnRateMultiplier = multiplier;
+  }
+
+  [ConsoleMethod("SetXPMultiplier", "Set XP multiplier")]
+  public static void SetXPMultiplier(float multiplier) {
+    instance.XPMultiplier = multiplier;
   }
 }

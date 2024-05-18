@@ -15,18 +15,16 @@ public class PlayerController : MonoBehaviour {
   public int Ink = 0;
   public bool isDead => HP <= 0;
 
-  // TODO scale xp per level
-  public int XP {
-    get => m_XP;
-    set {
-      var oldLevel = Level0;
-      m_XP = value;
-      var newLevel = Level0;
-      if (oldLevel != newLevel) {
-        ActiveReward = RewardChoice.Random(3, LevelUpRewards);
-      }
+  public int XP => m_XP;
+  public void GainXP(int amount) {
+    var oldLevel = Level0;
+    m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMultiplier);
+    var newLevel = Level0;
+    if (oldLevel != newLevel) {
+      ActiveReward = RewardChoice.Random(3, LevelUpRewards);
     }
   }
+  // TODO scale xp per level
   public int Level0 => Mathf.FloorToInt(XP / 200);
   public int Level1 => Level0 + 1;
   public int XPInLevel => XP - Level0 * 200;
@@ -78,8 +76,13 @@ public class PlayerController : MonoBehaviour {
     DebugLogConsole.AddCommandInstance("SetSpeed", "Set the player's speed", "SetSpeed", this);
     DebugLogConsole.AddCommandInstance("SetSize", "Set the player's size", "SetSize", this);
     DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
+    DebugLogConsole.AddCommandInstance("LevelUp", "Level up", "DebugLevelUp", this);
 
     ActiveReward = RewardChoice.Random(3, LevelUpRewards);
+  }
+
+  void DebugLevelUp() {
+    GainXP(200);
   }
 
   private void SetHP(float HP) {

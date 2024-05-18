@@ -7073,6 +7073,7 @@ MonoBehaviour:
   enemySizeMultiplier: 2
   enemyDamageMultiplier: 1
   enemySpawnRateMultiplier: 1.33
+  XPMultiplier: 1
 --- !u!4 &1104795337
 Transform:
   m_ObjectHideFlags: 0

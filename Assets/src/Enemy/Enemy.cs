@@ -51,7 +51,7 @@ public class Enemy : MonoBehaviour {
       Instantiate(blood, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
     }
 
-    player.XP += XPGain;
+    player.GainXP(XPGain);
     player.Score += 1;
 
     var entry = WeightedPrefab.WeightedDraw(dropTable);
