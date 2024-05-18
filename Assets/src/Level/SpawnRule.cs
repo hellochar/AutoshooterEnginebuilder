@@ -12,20 +12,39 @@ public class SpawnRule {
   public float timeBetweenSpawns;
   public List<WeightedPrefab> spawnList;
 
-  public IEnumerator SpawnCoroutine(GameObject avatar) {
+  public IEnumerator SpawnCoroutine() {
     yield return new WaitForSeconds(timeframe.x);
     var duration = timeframe.y - timeframe.x;
     var startTime = Time.time;
     while (Time.time - startTime < duration) {
-      var draw = WeightedPrefab.WeightedDraw(spawnList);
+      var selectedPrefab = WeightedPrefab.WeightedDraw(spawnList);
 
-      // spawn outside the camera
-      Vector2 offset = Random.insideUnitCircle.normalized * 12;
-      Vector3 position = new Vector3(offset.x, offset.y, 0);
-      UnityEngine.Object.Instantiate(draw.prefab, avatar.transform.position + position, Quaternion.identity);
+      var position = FindSpawnPosition();
+      UnityEngine.Object.Instantiate(selectedPrefab.prefab, position, Quaternion.identity, Level.activeLevel.transform);
 
       var multipliedTimeBetweenSpawns = timeBetweenSpawns / GlobalModifiers.instance.enemySpawnRateMultiplier;
       yield return new WaitForSeconds(multipliedTimeBetweenSpawns);
     }
+  }
+
+  Vector2 FindSpawnPosition() {
+    Rect bounds = Level.activeLevel.GetBoundsInner();
+    Vector2 playerPosition = PlayerController.instance.transform.position;
+
+    for (int guard = 0; guard < 15; guard++) {
+      // spawn outside the camera
+      Vector2 offset = Random.insideUnitCircle.normalized * 8;
+      Vector2 position = playerPosition + offset;
+
+      // we may spawn inside the level collider, but it doesn't matter because
+      // physics should push it immediately
+
+      // don't spawn if outside level bounds
+      if (bounds.Contains(position)) {
+        return position;
+      }
+    }
+
+    return playerPosition + Random.insideUnitCircle.normalized * 8;
   }
 }

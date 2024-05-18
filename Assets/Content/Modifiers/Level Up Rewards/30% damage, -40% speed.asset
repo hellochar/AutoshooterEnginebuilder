@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3365051629ac714ba5113cccf32d134, type: 3}
-  m_Name: -50% damage, 2x amount
+  m_Name: 30% damage, -40% speed
   m_EditorClassIdentifier: 
   priority: 0
   statAdd:
@@ -28,15 +28,15 @@ MonoBehaviour:
     interval: 0
   statScale:
     manaCost: 1
-    damage: 0.5
+    damage: 1.3
     cooldown: 1
-    speed: 1
+    speed: 0.6
     distancePerCast: 1
-    damagePerSecond: 0.5
+    damagePerSecond: 1.3
     size: 1
     duration: 1
     debuffDuration: 1
     range: 1
-    amount: 2
+    amount: 1
     interval: 1
   icon: {fileID: 0}

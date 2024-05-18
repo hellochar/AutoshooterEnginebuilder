@@ -152,12 +152,14 @@ public class Entity {
   public Spell spell;
   public SpellModifier modifier;
 
+  public Sprite Icon => spell?.icon ?? modifier?.icon;
+  public string Name => spell?.name ?? modifier?.name;
+
   internal void ApplyReward(SpellModifier reward) {
     level += 1;
     if (modifier == null) {
-      modifier = reward;
-    } else {
-      modifier.Merge(reward);
+      modifier = ScriptableObject.CreateInstance<SpellModifier>();
     }
+    modifier.Merge(reward);
   }
 }

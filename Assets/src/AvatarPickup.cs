@@ -6,25 +6,35 @@ using UnityEngine.UIElements;
 
 public class AvatarPickup : MonoBehaviour {
   public float pickupDistance = 1.0f;
-  public Spell spell;
-  public SpellModifier modifier;
+  public Entity entity;
   public int XP = 0;
 
   [MinMaxSlider(0, 1000)]
   public Vector2 InkRange;
-  void Start() {
-    var icon = spell?.icon ?? modifier?.icon;
+
+  void OnValidate() {
+    if (entity != null) {
+      SetIconAndName();
+    }
+  }
+
+  void SetIconAndName() {
+    var icon = entity.Icon;
     if (icon != null) {
       GetComponent<SpriteRenderer>().enabled = true;
       GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
       GetComponent<SpriteRenderer>().sprite = icon;
     } else {
-      var name = spell?.name ?? modifier?.name;
+      var name = entity.Name;
 
       GetComponent<SpriteRenderer>().enabled = false;
       GetComponentInChildren<TMPro.TMP_Text>().enabled = true;
       GetComponentInChildren<TMPro.TMP_Text>().text = name;
     }
+  }
+
+  void Start() {
+    SetIconAndName();
   }
 
   void Update() {
@@ -35,11 +45,10 @@ public class AvatarPickup : MonoBehaviour {
     float distance = direction.magnitude;
     if (distance < pickupDistance) {
 
-      if (spell != null || modifier != null) {
-        if (modifier == null) {
-          modifier = ScriptableObject.CreateInstance<SpellModifier>();
+      if (entity != null) {
+        if (entity.modifier == null) {
+          entity.modifier = ScriptableObject.CreateInstance<SpellModifier>();
         }
-        var entity = new Entity { spell = spell, modifier = modifier };
 
         avatar.GetComponent<Scroll>().AddEntity(entity);
       }

@@ -12,6 +12,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42e42829345427b429ae4508e241effc, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: 
+  spells:
+  - {fileID: 11400000, guid: 6a5f016fa634bb245a8e8be8dd2f05f3, type: 2}
+  - {fileID: 11400000, guid: 6ab449e86163f414e8be289167f71824, type: 2}
+  - {fileID: 11400000, guid: 744e280753eef66408f0dbda60c7acb7, type: 2}
+  - {fileID: 11400000, guid: 266211df473c93548af7f8a10a2ac65a, type: 2}
+  - {fileID: 11400000, guid: 90ae89663caae984fb94a6888bc31a4e, type: 2}
+  - {fileID: 11400000, guid: 04d819401d5921b4e887af448c9b2b4a, type: 2}
+  - {fileID: 11400000, guid: 0be0efe3cd4752e4fab103239f174ef8, type: 2}
+  - {fileID: 11400000, guid: b124227b52aad26418d846a0c31c212e, type: 2}
+  - {fileID: 11400000, guid: 9efd56237da58934387d161a2c46e89f, type: 2}
+  - {fileID: 11400000, guid: b508d6d460767c24a92af16425c4df42, type: 2}
+  - {fileID: 11400000, guid: e06a57f27abf5d64bab03e333b48ec18, type: 2}
+  - {fileID: 11400000, guid: 042b407d92aa3824fb6f4312ce7eeb97, type: 2}
+  - {fileID: 11400000, guid: 5f82a5e0c79663c47b9ee708613431a1, type: 2}
+  - {fileID: 11400000, guid: 3c292a8522bb9314892fe76e3aa1b4e2, type: 2}
+  - {fileID: 11400000, guid: 9984d84d62aaa6b459fb7f4e270305d9, type: 2}
+  - {fileID: 11400000, guid: ad210a636a712ef458e0ceac95411fdf, type: 2}
+  - {fileID: 11400000, guid: 57e7d899a6f85fc4c944ed0a8feca688, type: 2}
+  - {fileID: 11400000, guid: 4977567dcebab05499281730c7fdde1f, type: 2}
+  - {fileID: 11400000, guid: 24403a1c5a698534e9f9b2d84a8f6366, type: 2}
+  - {fileID: 11400000, guid: d064c24934ae3c7448fb58adf3ebd050, type: 2}
+  - {fileID: 11400000, guid: ddfa9b5f083b443498435484c6999850, type: 2}
+  modifiers:
+  - {fileID: 11400000, guid: 8c2d8ab8e38bfcb44921998c7fcc033c, type: 2}
+  - {fileID: 11400000, guid: c0cfd575550d4bf4f8db0beb6b108945, type: 2}
+  - {fileID: 11400000, guid: d01e050976efe1f4a9859ffa5a766adf, type: 2}
+  - {fileID: 11400000, guid: 453099549891c0b4584755c13fe10d4d, type: 2}
+  - {fileID: 11400000, guid: 723f51dee0a0e284ba81901528ce05db, type: 2}
+  - {fileID: 11400000, guid: 7c63d25b3626a4941901e006b995bedc, type: 2}
+  - {fileID: 11400000, guid: c1352e23ed4f0ad4cb53969a4aaf6008, type: 2}
+  - {fileID: 11400000, guid: 10f8ecefb6ee3a5458f26800a78a5551, type: 2}
+  - {fileID: 11400000, guid: 9185f3dd689c353498e958479ea51df9, type: 2}
+  - {fileID: 11400000, guid: ec57272907455ab44978074420f2149b, type: 2}
+  - {fileID: 11400000, guid: b44c44026e7738143a06dcf4ae6dd481, type: 2}
+  terrain:
+    rid: 1264164959297732608
   spawnSchedule:
   - timeframe: {x: 0, y: 600}
     timeBetweenSpawns: 1
@@ -73,3 +109,12 @@ MonoBehaviour:
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: d698d30622d95bd44bd5afee40884f9a, type: 3}
+  references:
+    version: 2
+    RefIds:
+    - rid: 1264164959297732608
+      type: {class: TerrainDescription, ns: , asm: Assembly-CSharp}
+      data:
+        width: 50
+        height: 50
+        numRooms: 5
