@@ -88,3 +88,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6361bd0d4aa7dbf48af03a537deb8937, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  entityPrefab: {fileID: 7458470540262060086, guid: d19dfb5d92f1713488a3521033548a21, type: 3}
+  pos: {x: 0, y: 0}
+  scrollController: {fileID: 0}

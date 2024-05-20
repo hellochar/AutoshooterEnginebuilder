@@ -8,51 +8,49 @@ using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class ScrollController : MonoBehaviour {
-  [FormerlySerializedAs("spellIconPrefab")]
-  public GameObject entityPrefab;
   public GameObject page;
   public Scroll scroll;
-  public GameObject[] gridSlots;
+  [NaughtyAttributes.ReadOnly]
+  public GridSlot[] gridSlots;
   public static ScrollController instance;
+
+  void OnValidate() {
+    // fill gridslots from transform children
+    gridSlots = new GridSlot[page.transform.childCount];
+    for (int i = 0; i < page.transform.childCount; i++) {
+      gridSlots[i] = page.transform.GetChild(i).GetComponent<GridSlot>();
+    }
+    if (gridSlots.Length != Scroll.WIDTH * Scroll.HEIGHT) {
+      Debug.LogError("Grid slots count does not match grid size: " + gridSlots.Length + " != " + scroll.grid.width * scroll.grid.height);
+    }
+  }
 
   void Awake() {
     instance = this;
   }
 
-  GameObject GridSlotFor(Vector2Int pos) {
+  GridSlot GridSlotFor(Vector2Int pos) {
     return gridSlots[pos.y * scroll.grid.width + pos.x];
   }
 
   void Start() {
-    // fill gridslots from transform children
-    gridSlots = new GameObject[page.transform.childCount];
-    for (int i = 0; i < page.transform.childCount; i++) {
-      gridSlots[i] = page.transform.GetChild(i).gameObject;
-    }
-    if (gridSlots.Length != scroll.grid.width * scroll.grid.height) {
-      Debug.LogError("Grid slots count does not match grid size: " + gridSlots.Length + " != " + scroll.grid.width * scroll.grid.height);
-    }
-
     foreach (var entity in scroll.grid.Entities) {
-      CreateIcon(entity);
+      CreateEntityController(entity);
     }
     scroll.grid.OnAdded += (entity) => {
-      CreateIcon(entity);
+      CreateEntityController(entity);
     };
     scroll.grid.OnRemoved += (entity) => {
-      RemoveIcon(entity);
+      HandleEntityRemoved(entity);
     };
   }
 
-  void CreateIcon(Entity entity) {
-    var gridSlot = GridSlotFor(entity.position);
-    var entityGO = Instantiate(entityPrefab, gridSlot.transform);
-    entityGO.GetComponent<EntityController>().Initialize(entity);
+  void CreateEntityController(Entity entity) {
+    GridSlotFor(entity.position).HandleEntityAdded(entity);
   }
 
-  void RemoveIcon(Entity entity) {
-    var gridSlot = GridSlotFor(entity.position);
-    Destroy(gridSlot.transform.GetChild(0).gameObject);
+  void HandleEntityRemoved(Entity entity) {
+    GridSlotFor(entity.position).HandleEntityRemoved(entity);
   }
 
   public void Toggle() {

@@ -4,11 +4,14 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 public class Scroll : MonoBehaviour {
+  public static int WIDTH = 5;
+  public static int HEIGHT = 7;
   // TODO UI that handles drag and drop
   public List<Entity> initialEntities = new List<Entity>();
+  [NonSerialized]
   public Grid grid;
   void Awake() {
-    grid = new Grid(5, 7);
+    grid = new Grid(WIDTH, HEIGHT);
     grid.OnAdded += HandleEntityAdded;
     grid.OnRemoved += HandleEntityRemoved;
 

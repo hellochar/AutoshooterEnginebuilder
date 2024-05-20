@@ -20,6 +20,27 @@ public class Grid {
     Vector2Int.right,
     Vector2Int.down,
   };
+  public static readonly Vector2Int[] EIGHT_CONNECTED = new Vector2Int[] {
+    Vector2Int.up,
+    Vector2Int.left,
+    Vector2Int.right,
+    Vector2Int.down,
+    Vector2Int.up + Vector2Int.left,
+    Vector2Int.up + Vector2Int.right,
+    Vector2Int.down + Vector2Int.left,
+    Vector2Int.down + Vector2Int.right,
+  };
+  public static readonly Vector2Int[] EIGHT_CONNECTED_WITH_SELF = new Vector2Int[] {
+    Vector2Int.up,
+    Vector2Int.left,
+    Vector2Int.zero,
+    Vector2Int.right,
+    Vector2Int.down,
+    Vector2Int.up + Vector2Int.left,
+    Vector2Int.up + Vector2Int.right,
+    Vector2Int.down + Vector2Int.left,
+    Vector2Int.down + Vector2Int.right,
+  };
   public int width;
   public int height;
   // pos -> entity
@@ -49,15 +70,52 @@ public class Grid {
     return pos.x >= 0 && pos.x < width && pos.y >= 0 && pos.y < height;
   }
 
-  public bool IsOccupied(Vector2Int pos) {
-    return this[pos] != null;
-  }
-
   public event System.Action<T> OnAdded;
   public event System.Action<T> OnRemoved;
 
+  public bool CanAddAt(T entity, Vector2Int pos) {
+    try {
+      CheckAddAt(entity, pos);
+      return true;
+    } catch (PlayerFacingException) {
+      return false;
+    }
+  }
+
+  public void CheckAddAt(T entity, Vector2Int pos) {
+    if (this[pos] != null) {
+      throw new PlayerFacingException("Position already occupied");
+    }
+
+    if (!InBounds(pos)) {
+      throw new PlayerFacingException("Out of bounds");
+    }
+
+    CheckPositionHarmonious(entity, pos);
+  }
+
+  public void CheckPositionHarmonious(T entity, Vector2Int pos) {
+    // if the entity is a spell, disallow placement if 8-way adjacent to a different spell type
+    if (entity.spell != null) {
+      foreach (var direction in EIGHT_CONNECTED) {
+        var newPos = pos + direction;
+        if (!InBounds(newPos)) {
+          continue;
+        }
+        var adjacentSpell = this[newPos]?.spell;
+        if (adjacentSpell == null) {
+          continue;
+        }
+
+        if (adjacentSpell != entity.spell) {
+          throw new PlayerFacingException("Only spells of the same type can touch");
+        }
+      }
+    }
+  }
+
   public bool Add(T entity) {
-    if (InBounds(entity.position) && !IsOccupied(entity.position)) {
+    if (CanAddAt(entity, entity.position)) {
       this[entity.position] = entity;
       entities.Add(entity);
       OnAdded?.Invoke(entity);
@@ -66,11 +124,14 @@ public class Grid {
     return false;
   }
 
-  internal void Move(T entity, Vector2Int newPos) {
+  public void Move(T entity, Vector2Int newPos) {
     // remove then add, to trigger events
+    CheckAddAt(entity, newPos);
     if (Remove(entity)) {
+      Debug.Log($"Moving {entity} to {newPos}, Remove successful");
       entity.position = newPos;
-      Add(entity);
+      var add = Add(entity);
+      Debug.Log($"Moving {entity} to {newPos}, Add successful: {add}");
     }
   }
 
@@ -88,7 +149,7 @@ public class Grid {
     // only 4 directions and self
     foreach (var direction in FOUR_CONNECTED_WITH_SELF) {
       var newPos = pos + direction;
-      if (InBounds(newPos) && IsOccupied(newPos)) {
+      if (InBounds(newPos) && this[newPos] != null) {
         yield return this[newPos];
       }
     }
