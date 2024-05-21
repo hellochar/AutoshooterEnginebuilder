@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   icon: {fileID: -122540830, guid: 427ae72780e134f45981122e5634df5e, type: 3}
   stats:
-    manaCost: 5
+    manaCost: 1
     damage: 0
-    cooldown: 0
+    cooldown: 1
     speed: 0
     distancePerCast: 0
     damagePerSecond: 12
@@ -28,6 +28,8 @@ MonoBehaviour:
     interval: 0
   effect:
     rid: 1264164737006436353
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:

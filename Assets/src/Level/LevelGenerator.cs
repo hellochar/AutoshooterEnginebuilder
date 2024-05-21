@@ -18,6 +18,8 @@ public class LevelGenerator : MonoBehaviour {
   public Tilemap tilemap => tilemapObject.GetComponent<Tilemap>();
   [NaughtyAttributes.ReadOnly]
   public Room root;
+  [NaughtyAttributes.ReadOnly]
+  List<GameObject> spawnedObjects = new ();
 
   void Start() {
     #if UNITY_EDITOR
@@ -39,7 +41,6 @@ public class LevelGenerator : MonoBehaviour {
     ProcgenTerrain();
   }
 
-  List<GameObject> spawnedObjects = new ();
   [NaughtyAttributes.Button]
   public void Clear() {
     tilemap.ClearAllTiles();

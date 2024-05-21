@@ -6,14 +6,15 @@ public class Entity {
   public Vector2Int position;
   public int level = 1;
   [NonSerialized]
-  Grid grid;
+  public Grid grid;
+  public bool InGrid => grid != null;
   public Spell spell;
   public SpellModifier modifier;
 
   public Sprite Icon => spell?.icon ?? modifier?.icon;
   public string Name => spell?.name ?? modifier?.name;
 
-  internal void ApplyReward(SpellModifier reward) {
+  internal void ApplyMergeReward(SpellModifier reward) {
     level += 1;
     if (modifier == null) {
       modifier = ScriptableObject.CreateInstance<SpellModifier>();

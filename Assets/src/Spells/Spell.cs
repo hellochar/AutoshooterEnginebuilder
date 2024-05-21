@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 using static SpellExtensions;
@@ -13,6 +14,29 @@ public class Spell : ScriptableObject {
 
   [SerializeReference, SubclassSelector]
   public SpellEffect effect;
+
+  // a multiline string of progression modifiers, each one in the form of "amount: 1,1,2,2,3,3,4"
+  [Multiline]
+  public string progressString;
+
+  [NaughtyAttributes.ReadOnly]
+  public SpellModifier[] levelStats;
+
+  // take a string like "amount: 1,1,2,2,3,3,4" and parse it
+  private static readonly Regex PROGRESS_REGEX = new Regex(@"(\w+): (.+)", RegexOptions.Compiled);
+  private static (string, float[]) ParseProgressString(string line) {
+    var match = PROGRESS_REGEX.Match(line);
+    var statName = match.Groups[1].Value;
+    var valueStrings = match.Groups[2].Value.Split(',');
+    var values = valueStrings.Select(float.Parse).ToArray();
+    return (statName, values);
+  }
+
+  void OnValidate() {
+    // convert each line into an array of numbers
+    // var progressString.Split('\n').Select(ParseProgressString)
+    // levelStats = progressString.Split('\n').Select(line => SpellModifier.FromString(line)).ToArray();
+  }
 
   private void OnEnable() {
     if (icon != null) {

@@ -116,6 +116,7 @@ public class Grid {
 
   public bool Add(T entity) {
     if (CanAddAt(entity, entity.position)) {
+      entity.grid = this;
       this[entity.position] = entity;
       entities.Add(entity);
       OnAdded?.Invoke(entity);
@@ -137,6 +138,7 @@ public class Grid {
 
   public bool Remove(T entity) {
     if (entities.Contains(entity)) {
+      entity.grid = null;
       this[entity.position] = default;
       entities.Remove(entity);
       OnRemoved?.Invoke(entity);

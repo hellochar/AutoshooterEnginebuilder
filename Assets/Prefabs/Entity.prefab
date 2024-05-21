@@ -193,7 +193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -359,10 +359,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   entity:
-    position: {x: 0, y: 0}
-    level: 1
-    spell: {fileID: 0}
-    modifier: {fileID: 0}
+    rid: -2
   image: {fileID: 1442311457832171339}
   text: {fileID: 903179845746318255}
   levelText: {fileID: 1280155997539264874}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -46,6 +46,34 @@ public class EntityController : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
   public void OnEndDrag(PointerEventData eventData) {
     GetComponent<Image>().raycastTarget = true;
-    rt.anchoredPosition = initialAnchoredPosition;
+
+    // in case of a failed drop, return to initial position
+    if (entity.InGrid) {
+      rt.anchoredPosition = initialAnchoredPosition;
+    } else {
+      // we're a free-floating entity and should let the user drag us around
+      // if we're partially offscreen, move us back onscreen
+      var rect = rt.rect;
+      var pos = rt.anchoredPosition;
+      var buffer = 10;
+      if (pos.x < buffer + rect.width) {
+        pos.x = buffer + rect.width;
+      } else if (pos.x > Screen.width - buffer - rect.width) {
+        pos.x = Screen.width - buffer - rect.width;
+      } else if (pos.y < buffer + rect.height) {
+        pos.y = buffer + rect.height;
+      } else if (pos.y > Screen.height - buffer - rect.height) {
+        pos.y = Screen.height - buffer - rect.height;
+      }
+      // if (pos.x < -rect.width + buffer) {
+      //   pos.x = -rect.width + buffer;
+      // } else if (pos.x > Screen.width - buffer) {
+      //   pos.x = Screen.width - buffer;
+      // } else if (pos.y < -rect.height + buffer) {
+      //   pos.y = -rect.height + buffer;
+      // } else if (pos.y > Screen.height - buffer) {
+      //   pos.y = Screen.height - buffer;
+      // }
+    }
   }
 }

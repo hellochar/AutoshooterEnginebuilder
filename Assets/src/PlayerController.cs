@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using IngameDebugConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,7 +22,12 @@ public class PlayerController : MonoBehaviour {
     m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMultiplier);
     var newLevel = Level0;
     if (oldLevel != newLevel) {
-      ActiveReward = RewardChoice.Random(3, LevelUpRewards);
+      // ActiveReward = RewardChoice.CreateRandomMergeRewards(3, LevelUpRewards);
+      if (newLevel % 2 == 0) {
+        ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
+      } else {
+        ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewards.Select(s => new Entity { spell = s }).ToList());
+      }
     }
   }
   // TODO scale xp per level
@@ -35,22 +41,22 @@ public class PlayerController : MonoBehaviour {
 
   [Serializable]
   public class RewardChoice {
-    public List<SpellModifier> rewards = new ();
+    // rewards that the user drags onto an existing spell and we Merge() the modifiers
+    public List<SpellModifier> mergeRewards = new ();
+    // Entities that the user drags onto the grid
+    public List<Entity> gridRewards = new ();
 
-    public static RewardChoice Random(int num, List<SpellModifier> poolOriginal) {
-      List<SpellModifier> rewards = new ();
-      // pick num random rewards, without replacement
-      List<SpellModifier> pool = new (poolOriginal);
-      for (int i = 0; i < num; i++) {
-        var index = UnityEngine.Random.Range(0, pool.Count);
-        rewards.Add(pool[index]);
-        pool.RemoveAt(index);
-      }
-      return new RewardChoice { rewards = rewards };
+    public static RewardChoice CreateRandomMergeRewards(int num, List<SpellModifier> poolOriginal) {
+      return new RewardChoice { mergeRewards = poolOriginal.Shuffle().Take(num).ToList() };
+    }
+
+    public static RewardChoice CreateRandomGridRewards(int num, List<Entity> poolOriginal) {
+      return new RewardChoice { gridRewards = poolOriginal.Shuffle().Take(num).ToList() };
     }
   }
 
   public List<SpellModifier> LevelUpRewards;
+  public List<Spell> GridRewards => Level.activeLevel.description.spells;
 
   private RewardChoice m_activeReward;
   public RewardChoice ActiveReward {
@@ -62,9 +68,17 @@ public class PlayerController : MonoBehaviour {
   }
   public event Action<RewardChoice> OnRewardChoice;
 
-  public void ApplyReward(Entity entity, SpellModifier reward) {
-    entity.ApplyReward(reward);
+  public void ApplyMergeReward(Entity entity, SpellModifier reward) {
+    entity.ApplyMergeReward(reward);
     ActiveReward = null;
+  }
+
+  internal void ApplyGridReward(GridSlot slot, Entity gridReward) {
+    var scroll = GetComponent<Scroll>();
+    gridReward.position = slot.pos;
+    if (scroll.grid.Add(gridReward)) {
+      ActiveReward = null;
+    }
   }
 
   void Awake() {
@@ -78,7 +92,7 @@ public class PlayerController : MonoBehaviour {
     DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
     DebugLogConsole.AddCommandInstance("LevelUp", "Level up", "DebugLevelUp", this);
 
-    // ActiveReward = RewardChoice.Random(3, LevelUpRewards);
+    ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewards.Select(s => new Entity { spell = s }).ToList());
   }
 
   void DebugLevelUp() {

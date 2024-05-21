@@ -8,7 +8,7 @@ using UnityEngine;
 public class SpellModifier : ScriptableObject, IComparable<SpellModifier> {
   public int priority = 0;
   public Stats statAdd;
-  public Stats statScale = Stats.one;
+  public Stats statScale;
   [ShowAssetPreview]
   public Sprite icon;
 

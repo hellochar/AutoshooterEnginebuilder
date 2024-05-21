@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class RewardUIController : MonoBehaviour {
@@ -22,9 +23,14 @@ public class RewardUIController : MonoBehaviour {
     SetActive();
     for (int i = 0; i < RewardOptions.Length; i++) {
       var option = RewardOptions[i];
-      if (i < (choice?.rewards?.Count ?? 0)) {
+      var mergeReward = choice?.mergeRewards.ElementAtOrDefault(i);
+      var gridReward = choice?.gridRewards.ElementAtOrDefault(i);
+      if (mergeReward != null) {
         option.SetActive(true);
-        option.GetComponent<RewardOption>().SetReward(choice.rewards[i]);
+        option.GetComponent<RewardOption>().SetRewardMerge(mergeReward);
+      } else if (gridReward != null) {
+        option.SetActive(true);
+        option.GetComponent<RewardOption>().SetRewardGrid(gridReward);
       } else {
         option.SetActive(false);
       }

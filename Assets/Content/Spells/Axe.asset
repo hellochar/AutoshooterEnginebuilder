@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08e0848352a41e489449f79a1fb9c58, type: 3}
   m_Name: Axe
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   icon: {fileID: -1768711025, guid: fa8737138487f064fa27b1213518494d, type: 3}
   stats:
     manaCost: 5
@@ -28,6 +28,11 @@ MonoBehaviour:
     interval: 0
   effect:
     rid: 8042654400821067781
+  progressString: 'range: 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3
+
+    size: 0.75, 0.9,
+    1.05, 1.2, 1.35, 1.5'
+  levelStats: []
   references:
     version: 2
     RefIds:
