@@ -25,18 +25,21 @@ public class AvatarPickup : MonoBehaviour {
 #endif
 
   void SetIconAndName() {
-    var icon = entity?.Icon;
-    if (icon != null) {
-      GetComponent<SpriteRenderer>().enabled = true;
-      GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
-      GetComponent<SpriteRenderer>().sprite = icon;
-    } else {
-      var name = entity?.Name;
+    if (entity != null) {
+      var icon = entity?.Icon;
+      if (icon != null) {
+        GetComponent<SpriteRenderer>().enabled = true;
+        GetComponentInChildren<TMPro.TMP_Text>().enabled = false;
+        GetComponent<SpriteRenderer>().sprite = icon;
+      } else {
+        var name = entity?.Name;
 
-      GetComponent<SpriteRenderer>().enabled = false;
-      GetComponentInChildren<TMPro.TMP_Text>().enabled = true;
-      GetComponentInChildren<TMPro.TMP_Text>().text = name;
+        GetComponent<SpriteRenderer>().enabled = false;
+        GetComponentInChildren<TMPro.TMP_Text>().enabled = true;
+        GetComponentInChildren<TMPro.TMP_Text>().text = name;
+      }
     }
+    // else we assume the prefab has already set the properties for xp and ink drops
   }
 
   void Start() {

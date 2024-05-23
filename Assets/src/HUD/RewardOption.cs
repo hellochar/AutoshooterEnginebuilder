@@ -15,7 +15,7 @@ public class RewardOption : MonoBehaviour, IBeginDragHandler, IDragHandler, IEnd
   public Entity gridReward;
   public int index => transform.GetSiblingIndex();
 
-  void OnValidate() {
+  void Awake() {
     background = GetComponent<Image>();
   }
 

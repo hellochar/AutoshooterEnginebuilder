@@ -18,11 +18,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5520925605833430364, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5520925605833430364, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5520925605833430364, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
       propertyPath: m_LocalPosition.x
@@ -63,18 +63,6 @@ PrefabInstance:
     - target: {fileID: 5520925605833430364, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6361905372484401829, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
-      propertyPath: m_Color.b
-      value: 0.3405063
-      objectReference: {fileID: 0}
-    - target: {fileID: 6361905372484401829, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
-      propertyPath: m_Color.g
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6361905372484401829, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
-      propertyPath: m_Color.r
-      value: 0.17610055
       objectReference: {fileID: 0}
     - target: {fileID: 8835898613312952753, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
       propertyPath: InkRange.x

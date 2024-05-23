@@ -166,8 +166,10 @@ MonoBehaviour:
   damage: 1
   HP: 10
   XPGain: 5
+  boss: 0
   damageDink: {fileID: 4977142353336598317, guid: efbd6952471845441ad189eba4bdc8d4, type: 3}
   blood: {fileID: 4977142353336598317, guid: 4a75c69f50bf56149b79e94c6ba9895b, type: 3}
+  XPDrop: {fileID: 4605832972634580365, guid: 046431bc0653d6e49bab203552f68435, type: 3}
   dropTable:
   - weight: 100
     prefab: {fileID: 0}

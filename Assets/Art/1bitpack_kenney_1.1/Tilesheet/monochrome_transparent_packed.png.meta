@@ -452,7 +452,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -473,7 +473,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -481,6 +481,48 @@ TextureImporter:
       bones: []
       spriteID: 57d2741d5f55c48d0800000000000000
       internalID: -2860817149020656267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monochrome_transparent_packed_coin
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e78e209fcae37c94eb66e2398e0ccebe
+      internalID: -812490204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: monochrome_transparent_packed_gem
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27d93b0c6188f57469ddbfb6eda76e12
+      internalID: -232224340
       vertices: []
       indices: 
       edges: []
@@ -508,6 +550,8 @@ TextureImporter:
       monochrome-up-empty: -8106958686382220732
       monochrome-up-filled: -6703305794410399575
       monochrome_transparent_packed_11: 2754235656897080690
+      monochrome_transparent_packed_coin: -812490204
+      monochrome_transparent_packed_gem: -232224340
       softgrass: -1563979499396834108
       tumorous-growth: 6733317360203888005
       vines: -5258339883686333690
