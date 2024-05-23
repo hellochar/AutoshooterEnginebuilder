@@ -17,4 +17,8 @@ public class TerrainDescription {
   public int numRooms;
   public int minRoomSize;
   public int maxRoomSize;
+  public int numCoins;
+  public int numGems;
+  public int numGrassPatches;
+  public int grassPatchSize;
 }

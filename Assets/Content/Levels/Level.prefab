@@ -80,7 +80,12 @@ MonoBehaviour:
   itemOnGround: {fileID: 5595256692020570212, guid: 85960381ab0f8f442ab5da5ceb196e31, type: 3}
   wall: {fileID: 11400000, guid: da6837105231e4c448092148fbdfea22, type: 2}
   door: {fileID: 11400000, guid: 67129952324e8614489cfaa422b63dc6, type: 2}
+  grass: {fileID: 11400000, guid: 91b0325bad127fd4d88dcdadcbf504f8, type: 2}
+  brick: {fileID: 11400000, guid: 1219588800a4bc64f89d3246e0f8556c, type: 2}
+  flower: {fileID: 11400000, guid: 9a137f4ae5ba9d74ab202e45fad86388, type: 2}
   downstairsPrefab: {fileID: 7160485995774019824, guid: 064ba3990577a3640be009a2efd91366, type: 3}
+  coin: {fileID: 4605832972634580365, guid: 5d11799892d2f654aa46c4e115749f13, type: 3}
+  gem: {fileID: 8107563923327168501, guid: f20a36fb63ecea7408c5a6194c1af217, type: 3}
   tilemapObject: {fileID: 7741996223745063818}
   root:
     generator: {fileID: 0}
@@ -88,6 +93,9 @@ MonoBehaviour:
     size: {x: 0, y: 0}
     children: []
     objects: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &4147246395680530079
 PrefabInstance:
   m_ObjectHideFlags: 0

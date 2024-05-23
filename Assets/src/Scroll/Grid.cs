@@ -7,13 +7,13 @@ using T = Entity;
 
 [System.Serializable]
 public class Grid {
-  private static readonly Vector2Int[] FOUR_CONNECTED = new Vector2Int[] {
+  public static readonly Vector2Int[] FOUR_CONNECTED = new Vector2Int[] {
     Vector2Int.up,
     Vector2Int.left,
     Vector2Int.right,
     Vector2Int.down,
   };
-  private static readonly Vector2Int[] FOUR_CONNECTED_WITH_SELF = new Vector2Int[] {
+  public static readonly Vector2Int[] FOUR_CONNECTED_WITH_SELF = new Vector2Int[] {
     Vector2Int.up,
     Vector2Int.left,
     Vector2Int.zero,

@@ -44,4 +44,15 @@ public static class Utils {
     yield return elements[0];
   }
 
+  public static IEnumerable<IEnumerable<T>> Permutations<T>(this IEnumerable<T> list) {
+    return list.Permutations(list.Count());
+  }
+
+  public static IEnumerable<IEnumerable<T>> Permutations<T>(this IEnumerable<T> list, int length) {
+    if (length == 1) return list.Select(t => new T[] { t });
+
+    return list.Permutations(length - 1)
+        .SelectMany(t => list.Where(e => !t.Contains(e)),
+            (t1, t2) => t1.Concat(new T[] { t2 }));
+  }
 }

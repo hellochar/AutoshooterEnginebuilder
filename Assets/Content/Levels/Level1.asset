@@ -120,3 +120,7 @@ MonoBehaviour:
         numRooms: 10
         minRoomSize: 8
         maxRoomSize: 15
+        numCoins: 100
+        numGems: 5
+        numGrassPatches: 7
+        grassPatchSize: 45

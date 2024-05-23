@@ -13,22 +13,26 @@ public class LevelGenerator : MonoBehaviour {
   public GameObject itemOnGround;
   public TileBase wall;
   public TileBase door;
+  public TileBase grass;
+  public TileBase brick;
+  public TileBase flower;
   public GameObject downstairsPrefab;
+  public GameObject coin, gem;
   public GameObject tilemapObject;
   public Tilemap tilemap => tilemapObject.GetComponent<Tilemap>();
   [NaughtyAttributes.ReadOnly]
   public Room root;
   [NaughtyAttributes.ReadOnly]
-  List<GameObject> spawnedObjects = new ();
+  List<GameObject> spawnedObjects = new();
 
   void Start() {
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     if (root == null) {
       Generate();
     }
-    #else
+#else
     Generate();
-    #endif
+#endif
     // put player at start position
     var startPos = new Vector3(2, 2, 0);
     PlayerController.instance.transform.position = startPos;
@@ -72,6 +76,40 @@ public class LevelGenerator : MonoBehaviour {
       ProcgenSubroom(room);
     }
 
+    for (int i = 0; i < terrain.numGrassPatches; i++) {
+      var start = root.RandomPositionInt();
+      var patch = root.BreadthFirstSearch(start, pos => tiles[pos.x, pos.y] == null).Take(terrain.grassPatchSize);
+      Draw(patch, grass);
+    }
+
+    // draw a path between rooms
+    for (int i = 0; i < root.children.Count - 1; i++) {
+      var room1 = root.children[i];
+      var room2 = root.children[i + 1];
+      var pos1 = room1.GetDoorPos();
+      var pos2 = room2.GetDoorPos();
+      List<Vector2Int> path = Pathfinding.FindPath(tiles, pos1, pos2, CostFnBrickPathfinding);
+      // don't clobber doors
+      foreach (var pos in path.Skip(1).SkipLast(1).Where(pos => Random.value < 0.9f)) {
+        Draw(pos, brick);
+      }
+    }
+
+    // we want to generally fill the space with coins
+    // compute the poisson min distance based on the number of coins
+    float minDist = Mathf.Sqrt(terrain.width * terrain.height / (terrain.numCoins + 1));
+
+    root.AddObjects(
+      root.PoissonDiscSamples(minDist, terrain.numCoins).Select(pos => new RoomObject { position = pos, prefab = coin })
+      // root.RandomPositions(terrain.numCoins, 0.5f).Select(pos => new RoomObject { position = pos, prefab = coin })
+    );
+
+    root.AddObjects(
+      root.RandomPositions(terrain.numGems, 0.5f).Select(pos => new RoomObject { position = pos, prefab = gem })
+    );
+
+    Draw(root.RandomPositionsInt(25), flower);
+
     // add downstairs
     // root.AddObject(new RoomObject { position = root.Center, prefab = downstairsPrefab });
     root.AddObject(new RoomObject { position = root.Max - Vector2Int.one * 2, prefab = downstairsPrefab });
@@ -102,16 +140,14 @@ public class LevelGenerator : MonoBehaviour {
 
   public void SpawnObjects(Room room) {
     foreach (var obj in room.objects) {
-      var pos = new Vector3Int(obj.position.x + room.position.x, obj.position.y + room.position.y, 0);
+      var pos = new Vector3(obj.position.x + room.position.x, obj.position.y + room.position.y, 0);
       if (obj.prefab != null) {
         spawnedObjects.Add(
           Instantiate(obj.prefab, pos, Quaternion.identity, transform)
         );
-      }
-      else if (obj.entity != null || obj.Ink > 0) {
+      } else if (obj.entity != null) {
         var item = Instantiate(itemOnGround, pos, Quaternion.identity, transform);
         item.GetComponent<AvatarPickup>().entity = obj.entity;
-        item.GetComponent<AvatarPickup>().InkRange = new Vector2(obj.Ink, obj.Ink);
         spawnedObjects.Add(item);
       }
     }
@@ -120,16 +156,32 @@ public class LevelGenerator : MonoBehaviour {
     }
   }
 
+  private int CostFnBrickPathfinding(Vector2Int pos) {
+    var tile = tiles[pos.x, pos.y];
+    if (tile == null) {
+      return 1;
+    }
+    if (tile == brick) {
+      return 0;
+    }
+    if (tile == wall) {
+      return 1000;
+    }
+    // avoid trampling grass
+    if (tile == grass) {
+      return 5;
+    }
+    return 1;
+  }
 
 
   [Serializable]
   public class RoomObject {
-    public Vector2Int position;
+    public Vector2 position;
     public GameObject prefab;
 
     [SerializeReference]
     public Entity entity;
-    public int Ink;
   }
 
   [Serializable]
@@ -148,9 +200,9 @@ public class LevelGenerator : MonoBehaviour {
     public Vector2Int CenterLocal => size / 2;
     public RectInt bounds => new RectInt(position, size);
 
-    public List<Room> children = new ();
+    public List<Room> children = new();
 
-    public List<RoomObject> objects = new ();
+    public List<RoomObject> objects = new();
 
     public static Room CreateRoot(LevelGenerator levelGenerator) {
       return new Room {
@@ -185,10 +237,13 @@ public class LevelGenerator : MonoBehaviour {
       yield return position + size - Vector2Int.one;
     }
 
+    private Vector2Int? doorPos;
     public Vector2Int GetDoorPos() {
-      // random point in perimeter that's not a corner
-      var perimeter = GetPerimeter().Except(GetCorners()).ToArray();
-      return perimeter[Random.Range(0, perimeter.Length)];
+      if (doorPos == null) {
+        // random point in perimeter that's not a corner
+        doorPos = GetPerimeter().Except(GetCorners()).PickRandom();
+      }
+      return doorPos.Value;
     }
 
     public Room Inset(int amount) {
@@ -199,8 +254,24 @@ public class LevelGenerator : MonoBehaviour {
       };
     }
 
-    public Vector2Int RandomPosition() {
+    public Vector2Int RandomPositionInt() {
       return new Vector2Int(Random.Range(position.x, Max.x), Random.Range(position.y, Max.y));
+    }
+
+    public IEnumerable<Vector2Int> RandomPositionsInt(int v) {
+      return Enumerable.Range(0, v).Select(_ => RandomPositionInt());
+    }
+
+    public Vector2 RandomPosition(float inset = 0.0f) {
+      return new Vector2(Random.Range(position.x + inset, Max.x - inset), Random.Range(position.y + inset, Max.y - inset));
+    }
+
+    public IEnumerable<Vector2> RandomPositions(int num, float inset = 0.0f) {
+      return Enumerable.Range(0, num).Select(_ => RandomPosition(inset));
+    }
+
+    public IEnumerable<Vector2> PoissonDiscSamples(float minDist, int numSamples) {
+      return PoissonDiscSampling.Generate(minDist, new Vector2(position.x, position.y), new Vector2(size.x, size.y), numSamples);
     }
 
     public void PutEntitiesOnGround(List<Entity> entities, int num) {
@@ -212,7 +283,7 @@ public class LevelGenerator : MonoBehaviour {
         var entity = entities[Random.Range(0, entities.Count)];
         // modifierPool.Remove(modifier);
 
-        var pos = RandomPosition();
+        var pos = RandomPositionInt();
 
         objects.Add(new RoomObject { position = pos, entity = entity });
       }
@@ -222,31 +293,57 @@ public class LevelGenerator : MonoBehaviour {
       objects.Add(roomObject);
     }
 
+    internal void AddObjects(IEnumerable<RoomObject> roomObjects) {
+      objects.AddRange(roomObjects);
+    }
+
     public void PlaceRandomSubrooms(int numRooms) {
       int minSize = generator.terrain.minRoomSize;
       int maxSize = generator.terrain.maxRoomSize;
       for (int i = 0; i < numRooms; i++) {
-      bool overlap = false;
-      Vector2Int position;
-      Vector2Int size;
-      do {
-        overlap = false;
-        position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
-        size = new Vector2Int(Random.Range(minSize, maxSize), Random.Range(minSize, maxSize));
-        var newRoom = new Room { generator = generator, position = position, size = size }.Clamp();
-        foreach (var room in children) {
-        if (newRoom.Intersects(room)) {
-          overlap = true;
-          break;
-        }
-        }
-      } while (overlap);
-      children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
+        bool overlap = false;
+        Vector2Int position;
+        Vector2Int size;
+        do {
+          overlap = false;
+          position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
+          size = new Vector2Int(Random.Range(minSize, maxSize), Random.Range(minSize, maxSize));
+          var newRoom = new Room { generator = generator, position = position, size = size }.Clamp();
+          foreach (var room in children) {
+            if (newRoom.Intersects(room)) {
+              overlap = true;
+              break;
+            }
+          }
+        } while (overlap);
+        children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
       }
     }
 
     private bool Intersects(Room room) {
       return bounds.Overlaps(room.bounds);
+    }
+
+    public IEnumerable<Vector2Int> BreadthFirstSearch(Vector2Int start, Func<Vector2Int, bool> predicate) {
+      var visited = new HashSet<Vector2Int>();
+      var queue = new Queue<Vector2Int>();
+      queue.Enqueue(start);
+      while (queue.Count > 0) {
+        var pos = queue.Dequeue();
+        if (visited.Contains(pos)) {
+          continue;
+        }
+        visited.Add(pos);
+        if (predicate(pos)) {
+          yield return pos;
+          foreach (var direction in Directions.GetRandomFourConnected()) {
+            var newPos = pos + direction;
+            if (bounds.Contains(newPos)) {
+              queue.Enqueue(newPos);
+            }
+          }
+        }
+      }
     }
   }
 
