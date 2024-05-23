@@ -13,6 +13,23 @@ public class SpawnRule {
   public List<WeightedPrefab> spawnList;
 
   public IEnumerator SpawnCoroutine() {
+    while (true) {
+      yield return null;
+      var multiplier = GlobalModifiers.instance.spawnScheduleMultiplier;
+      bool shouldSpawn = Time.time > timeframe.x * multiplier && Time.time < timeframe.y * multiplier;
+      if (shouldSpawn) {
+        var selectedPrefab = WeightedPrefab.WeightedDraw(spawnList);
+
+        var position = FindSpawnPosition();
+        UnityEngine.Object.Instantiate(selectedPrefab.prefab, position, Quaternion.identity, Level.activeLevel.transform);
+
+        var multipliedTimeBetweenSpawns = timeBetweenSpawns / GlobalModifiers.instance.enemySpawnRateMultiplier;
+        yield return new WaitForSeconds(multipliedTimeBetweenSpawns);
+      }
+    }
+  }
+
+  public IEnumerator SpawnCoroutineNotAccountingForMultiplier() {
     yield return new WaitForSeconds(timeframe.x);
     var duration = timeframe.y - timeframe.x;
     var startTime = Time.time;
