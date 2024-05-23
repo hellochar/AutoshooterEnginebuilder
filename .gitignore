@@ -1,6 +1,9 @@
 # Ignore probuilder editor settings
 ProjectSettings/Packages/com.unity.probuilder/Settings.json
 
+# Ignore Nuget Packages
+Assets/Packages/
+
 # Generic place to store 3rd party textures, models, etc. that might be useful.
 # Any ones we actually use will get copied into /Assets and likely git tracked there.
 3rd Party/
