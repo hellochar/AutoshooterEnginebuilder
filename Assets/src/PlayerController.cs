@@ -5,6 +5,7 @@ using System.Linq;
 using IngameDebugConsole;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour {
   public static PlayerController instance;
@@ -154,13 +155,23 @@ public class PlayerController : MonoBehaviour {
     Mana = Mathf.Clamp(Mana + ManaRegen * Time.deltaTime, 0, MaxMana);
   }
 
+  public TileBase walkingTile => Level.activeLevel.generator.tilemap.GetTile(Level.activeLevel.generator.tilemap.WorldToCell(transform.position));
+
+  float GetSpeedMultiplier() {
+    var brick = Level.activeLevel.generator.brick;
+    if (walkingTile == brick) {
+      return 1.35f;
+    }
+    return 1;
+  }
+
   private void Move() {
     // move around
     // var horizontal = Input.GetAxis("Horizontal");
     // var vertical = Input.GetAxis("Vertical");
     // var input = moveAction.action.ReadValue<Vector2>();
     // Debug.Log($"Move: {input}");
-    var velocity = lastMoveInput * baseSpeed;
+    var velocity = lastMoveInput * baseSpeed * GetSpeedMultiplier();
 
     var offset = velocity * Time.deltaTime;
     transform.position += new Vector3(offset.x, offset.y, 0);
