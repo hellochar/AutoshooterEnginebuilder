@@ -25,6 +25,16 @@ public class LevelGenerator : MonoBehaviour {
   [NaughtyAttributes.ReadOnly]
   List<GameObject> spawnedObjects = new();
 
+#if UNITY_EDITOR
+  void OnDrawGizmos() {
+      // // Draw a small sphere at the position
+      // Gizmos.DrawSphere(position, 0.5f);
+
+      // // Draw the number as a label
+      // UnityEditor.Handles.Label(position, label);
+  }
+#endif
+
   void Start() {
 #if UNITY_EDITOR
     if (root == null) {
@@ -34,8 +44,7 @@ public class LevelGenerator : MonoBehaviour {
     Generate();
 #endif
     // put player at start position
-    var startPos = new Vector3(2, 2, 0);
-    PlayerController.instance.transform.position = startPos;
+    PlayerController.instance.transform.position = new Vector3(playerSpawn.x, playerSpawn.y, 0);
   }
 
   [NaughtyAttributes.Button]
@@ -56,6 +65,7 @@ public class LevelGenerator : MonoBehaviour {
   }
 
   TileBase[,] tiles;
+  public Vector2Int playerSpawn;
   void ProcgenTerrain() {
     tiles = new TileBase[terrain.width, terrain.height];
 
@@ -70,9 +80,22 @@ public class LevelGenerator : MonoBehaviour {
 
   private void ProcgenRootRoom(Room root) {
     Draw(root.GetPerimeter(), wall);
+    if (terrain.filled) {
+      Draw(root.GetInside(), wall);
+    }
 
     root.PlaceRandomSubrooms(terrain.numRooms);
-    foreach (var room in root.children) {
+    var roomCandidates = new List<Room>(root.children);
+    // randomly choose a room to be the spawn, and another to be the exit
+    var spawnRoom = roomCandidates.PickRandom();
+    roomCandidates.Remove(spawnRoom);
+    var exitRoom = roomCandidates.PickRandom();
+    roomCandidates.Remove(exitRoom);
+
+    ProcgenSpawnRoom(spawnRoom);
+    ProcgenExitRoom(exitRoom);
+
+    foreach (var room in roomCandidates) {
       ProcgenSubroom(room);
     }
 
@@ -101,7 +124,7 @@ public class LevelGenerator : MonoBehaviour {
 
     root.AddObjects(
       root.PoissonDiscSamples(minDist, terrain.numCoins).Select(pos => new RoomObject { position = pos, prefab = coin })
-      // root.RandomPositions(terrain.numCoins, 0.5f).Select(pos => new RoomObject { position = pos, prefab = coin })
+    // root.RandomPositions(terrain.numCoins, 0.5f).Select(pos => new RoomObject { position = pos, prefab = coin })
     );
 
     root.AddObjects(
@@ -115,9 +138,20 @@ public class LevelGenerator : MonoBehaviour {
     root.AddObject(new RoomObject { position = root.Max - Vector2Int.one * 2, prefab = downstairsPrefab });
   }
 
+  private void ProcgenSpawnRoom(Room room) {
+    CarveRoom(room);
+    // put player in the center
+    playerSpawn = room.Center;
+  }
+
+  private void ProcgenExitRoom(Room room) {
+    CarveRoom(room);
+    // put exit in the center
+    room.AddObject(new RoomObject { position = room.CenterLocal, prefab = downstairsPrefab });
+  }
+
   private void ProcgenSubroom(Room room) {
-    Draw(room.GetPerimeter(), wall);
-    Draw(room.GetDoorPos(), door);
+    CarveRoom(room);
     // put one entity in the center
     var entity = new Entity();
     if (Random.value < 0.5f) {
@@ -126,6 +160,12 @@ public class LevelGenerator : MonoBehaviour {
       entity.modifier = description.modifiers.PickRandom();
     }
     room.AddObject(new RoomObject { position = room.CenterLocal, entity = entity });
+  }
+
+  private void CarveRoom(Room room) {
+    Draw(room.GetPerimeter(), wall);
+    Draw(room.GetInside(), null);
+    Draw(room.GetDoorPos(), door);
   }
 
   private void Draw(IEnumerable<Vector2Int> enumerable, TileBase tile) {
@@ -237,6 +277,14 @@ public class LevelGenerator : MonoBehaviour {
       yield return position + size - Vector2Int.one;
     }
 
+    public IEnumerable<Vector2Int> GetInside() {
+      for (int x = position.x + 1; x < position.x + size.x - 1; x++) {
+        for (int y = position.y + 1; y < position.y + size.y - 1; y++) {
+          yield return new Vector2Int(x, y);
+        }
+      }
+    }
+
     private Vector2Int? doorPos;
     public Vector2Int GetDoorPos() {
       if (doorPos == null) {
@@ -304,6 +352,7 @@ public class LevelGenerator : MonoBehaviour {
         bool overlap = false;
         Vector2Int position;
         Vector2Int size;
+        int guard = 0;
         do {
           overlap = false;
           position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
@@ -315,7 +364,7 @@ public class LevelGenerator : MonoBehaviour {
               break;
             }
           }
-        } while (overlap);
+        } while (overlap && (guard++) < 20);
         children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
       }
     }

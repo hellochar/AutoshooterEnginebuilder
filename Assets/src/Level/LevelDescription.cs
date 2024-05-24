@@ -14,6 +14,7 @@ public class LevelDescription : ScriptableObject {
 public class TerrainDescription {
   public int width;
   public int height;
+  public bool filled;
   public int numRooms;
   public int minRoomSize;
   public int maxRoomSize;
