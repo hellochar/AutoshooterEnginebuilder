@@ -118,10 +118,10 @@ MonoBehaviour:
         width: 100
         height: 100
         filled: 1
-        numRooms: 10
-        minRoomSize: 8
-        maxRoomSize: 15
-        numCoins: 100
-        numGems: 5
-        numGrassPatches: 7
+        numRooms: 12
+        minRoomSize: 12
+        maxRoomSize: 20
+        numCoins: 0
+        numGems: 0
+        numGrassPatches: 10
         grassPatchSize: 45

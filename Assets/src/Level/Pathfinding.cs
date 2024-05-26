@@ -3,9 +3,10 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Priority_Queue;
 using System;
+using System.Linq;
 
 internal class Pathfinding {
-  internal static List<Vector2Int> FindPath(TileBase[,] tiles, Vector2Int pos1, Vector2Int pos2, Func<Vector2Int, int> CostFn) {
+  internal static List<Vector2Int> FindPath(TileBase[,] tiles, Vector2Int pos1, Vector2Int pos2, Func<Vector2Int, int> CostFn, Func<Vector2Int, bool> NeighborPredicate = null) {
     // A* pathfinding
     int width = tiles.GetLength(0);
     int height = tiles.GetLength(1);
@@ -50,6 +51,7 @@ internal class Pathfinding {
           path.Add(currentTile);
           currentTile = parent[currentTile.x, currentTile.y];
         }
+        path.Add(pos1);
         path.Reverse();
         return path;
       }
@@ -58,12 +60,11 @@ internal class Pathfinding {
       closedTiles.Add(currentTile);
 
       // Get the neighbors of the current tile
-      List<Vector2Int> neighbors = GetNeighbors(currentTile, width, height);
-
+      IEnumerable<Vector2Int> neighbors = GetNeighbors(currentTile, width, height);
       // Process each neighbor
       foreach (Vector2Int neighbor in neighbors) {
         // Check if the neighbor is a valid tile
-        if (IsValidTile(neighbor, width, height) && !closedTiles.Contains(neighbor)) {
+        if (IsValidTile(neighbor, width, height) && !closedTiles.Contains(neighbor) && (NeighborPredicate?.Invoke(neighbor) ?? true)) {
           // Calculate the cost to reach the neighbor tile
           int newCost = cost[currentTile.x, currentTile.y] + CostFn(neighbor);
 
@@ -90,30 +91,27 @@ internal class Pathfinding {
     return null;
   }
 
-  private static List<Vector2Int> GetNeighbors(Vector2Int tile, int width, int height) {
-    List<Vector2Int> neighbors = new List<Vector2Int>();
+  private static IEnumerable<Vector2Int> GetNeighbors(Vector2Int tile, int width, int height) {
 
     // Check the top neighbor
     if (tile.y < height - 1) {
-      neighbors.Add(new Vector2Int(tile.x, tile.y + 1));
+      yield return new Vector2Int(tile.x, tile.y + 1);
     }
 
     // Check the right neighbor
     if (tile.x < width - 1) {
-      neighbors.Add(new Vector2Int(tile.x + 1, tile.y));
+      yield return new Vector2Int(tile.x + 1, tile.y);
     }
 
     // Check the bottom neighbor
     if (tile.y > 0) {
-      neighbors.Add(new Vector2Int(tile.x, tile.y - 1));
+      yield return new Vector2Int(tile.x, tile.y - 1);
     }
 
     // Check the left neighbor
     if (tile.x > 0) {
-      neighbors.Add(new Vector2Int(tile.x - 1, tile.y));
+      yield return new Vector2Int(tile.x - 1, tile.y);
     }
-
-    return neighbors;
   }
 
   private static bool IsValidTile(Vector2Int tile, int width, int height) {

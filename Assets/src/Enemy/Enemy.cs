@@ -56,10 +56,12 @@ public class Enemy : MonoBehaviour {
     // player.GainXP(XPGain);
     player.Score += 1;
 
-    var entry = WeightedPrefab.WeightedDraw(dropTable);
-    if (entry.prefab != null) {
-      Instantiate(entry.prefab, transform.position, Quaternion.identity);
-    }
+    // experiment - don't drop coins
+    // var entry = WeightedPrefab.WeightedDraw(dropTable);
+    // if (entry.prefab != null) {
+    //   Instantiate(entry.prefab, transform.position, Quaternion.identity);
+    // }
+
     if (XPDrop != null) {
       var xpDrop = Instantiate(XPDrop, transform.position, Quaternion.identity);
       xpDrop.GetComponent<AvatarPickup>().XP = XPGain;

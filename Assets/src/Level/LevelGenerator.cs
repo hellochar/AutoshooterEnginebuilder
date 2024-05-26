@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Linq;
+using QuikGraph;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(Level))]
@@ -62,12 +63,16 @@ public class LevelGenerator : MonoBehaviour {
     }
     spawnedObjects.Clear();
     root = null;
+    tiles = null;
+    claims = null;
   }
 
   TileBase[,] tiles;
+  Room[,] claims;
   public Vector2Int playerSpawn;
   void ProcgenTerrain() {
     tiles = new TileBase[terrain.width, terrain.height];
+    claims = new Room[terrain.width, terrain.height];
 
     root = Room.CreateRoot(this);
 
@@ -105,18 +110,7 @@ public class LevelGenerator : MonoBehaviour {
       Draw(patch, grass);
     }
 
-    // draw a path between rooms
-    for (int i = 0; i < root.children.Count - 1; i++) {
-      var room1 = root.children[i];
-      var room2 = root.children[i + 1];
-      var pos1 = room1.GetDoorPos();
-      var pos2 = room2.GetDoorPos();
-      List<Vector2Int> path = Pathfinding.FindPath(tiles, pos1, pos2, CostFnBrickPathfinding);
-      // don't clobber doors
-      foreach (var pos in path.Skip(1).SkipLast(1).Where(pos => Random.value < 0.9f)) {
-        Draw(pos, brick);
-      }
-    }
+    root.ConnectChildren();
 
     // we want to generally fill the space with coins
     // compute the poisson min distance based on the number of coins
@@ -136,6 +130,18 @@ public class LevelGenerator : MonoBehaviour {
     // add downstairs
     // root.AddObject(new RoomObject { position = root.Center, prefab = downstairsPrefab });
     root.AddObject(new RoomObject { position = root.Max - Vector2Int.one * 2, prefab = downstairsPrefab });
+  }
+
+  public void ConnectRooms(Room room1, Room room2) {
+    var pos1 = room1.GetDoorPos(0);
+    var pos2 = room2.GetDoorPos(1);
+    var path = Pathfinding.FindPath(tiles, room1.GetEntrancePos(pos1), room2.GetEntrancePos(pos2), CostFnBrickPathfinding, (pos) => claims[pos.x, pos.y] == null);
+    if (path != null) {
+      Draw(path, brick);
+    }
+    Draw(pos1, door);
+    Draw(pos2, door);
+    // path.SelectMany(pos => Grid.FOUR_CONNECTED.Select(dir => pos + dir)).ToList().Where(pos => tiles[pos.x, pos.y] ForEach(pos => Draw(pos, null))
   }
 
   private void ProcgenSpawnRoom(Room room) {
@@ -165,7 +171,16 @@ public class LevelGenerator : MonoBehaviour {
   private void CarveRoom(Room room) {
     Draw(room.GetPerimeter(), wall);
     Draw(room.GetInside(), null);
-    Draw(room.GetDoorPos(), door);
+    Claim(room);
+  }
+
+  private void Claim(Room room) {
+    foreach (var pos in room.bounds.allPositionsWithin) {
+      if (claims[pos.x, pos.y] != null) {
+        Debug.LogError($"Overlapping claims at {pos}");
+      }
+      claims[pos.x, pos.y] = room;
+    }
   }
 
   private void Draw(IEnumerable<Vector2Int> enumerable, TileBase tile) {
@@ -285,13 +300,33 @@ public class LevelGenerator : MonoBehaviour {
       }
     }
 
-    private Vector2Int? doorPos;
-    public Vector2Int GetDoorPos() {
-      if (doorPos == null) {
+    public Vector2Int?[] doors = new Vector2Int?[4];
+    public Vector2Int GetDoorPos(int index) {
+      if (doors[index] == null) {
+        var otherDoors = doors.Where(d => d != null).ToList();
         // random point in perimeter that's not a corner
-        doorPos = GetPerimeter().Except(GetCorners()).PickRandom();
+        doors[index] = GetPerimeter()
+          .Except(GetCorners())
+          .Except(otherDoors.SelectMany(pos => GetAdjacent(pos.Value)))
+          .PickRandom();
+        Debug.Log($"Perimeter: {string.Join(", ", GetPerimeter())}, Corners: {string.Join(", ", GetCorners())}, Other doors: {string.Join(", ", otherDoors)}, Door: {doors[index]}");
       }
-      return doorPos.Value;
+      return doors[index].Value;
+    }
+
+    private IEnumerable<Vector2Int> GetAdjacent(Vector2Int pos) {
+      return Directions.FOUR_CONNECTED.Select(dir => pos + dir);
+    }
+
+    public Vector2Int GetEntrancePos(Vector2Int perimeter) {
+      // find the adjacent tile that's not in the room
+      foreach (var dir in Directions.FOUR_CONNECTED) {
+        var pos = perimeter + dir;
+        if (!bounds.Contains(pos)) {
+          return pos;
+        }
+      }
+      return perimeter;
     }
 
     public Room Inset(int amount) {
@@ -369,8 +404,12 @@ public class LevelGenerator : MonoBehaviour {
       }
     }
 
-    private bool Intersects(Room room) {
+    public bool Intersects(Room room) {
       return bounds.Overlaps(room.bounds);
+    }
+
+    public bool Contains(Vector2Int pos) {
+      return bounds.Contains(pos);
     }
 
     public IEnumerable<Vector2Int> BreadthFirstSearch(Vector2Int start, Func<Vector2Int, bool> predicate) {
@@ -393,6 +432,16 @@ public class LevelGenerator : MonoBehaviour {
           }
         }
       }
+    }
+
+    public void ConnectChildren() {
+      // draw a path between rooms
+      for (int i = 0; i < children.Count - 1; i++) {
+        var room1 = children[i];
+        var room2 = children[i + 1];
+        generator.ConnectRooms(room1, room2);
+      }
+      generator.ConnectRooms(children.Last(), children.First());
     }
   }
 

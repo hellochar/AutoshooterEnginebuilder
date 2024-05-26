@@ -45,6 +45,30 @@ public class SpawnRule {
   }
 
   Vector2 FindSpawnPosition() {
+    if (Level.activeLevel.description.terrain.filled) {
+      return FindSpawnPositionInTerrain();
+    } else {
+      return FindSpawnPositionAnywhere();
+    }
+  }
+
+  Vector2 FindSpawnPositionInTerrain() {
+    // Vector2 position = FindSpawnPositionAnywhere();
+    // Collider2D levelCollider = Level.activeLevel.generator.tilemapObject.GetComponent<CompositeCollider2D>();
+    // return levelCollider.ClosestPoint(position);
+    Vector2 position = FindSpawnPositionAnywhere();
+    for (int i = 0; i < 20; i++) {
+      var tile = Level.activeLevel.generator.tilemap.GetTile(Level.activeLevel.generator.tilemap.WorldToCell(position));
+      var wall = Level.activeLevel.generator.wall;
+      if (tile != wall) {
+        return position;
+      }
+      position = FindSpawnPositionAnywhere();
+    }
+    return position;
+  }
+
+  Vector2 FindSpawnPositionAnywhere() {
     Rect bounds = Level.activeLevel.GetBoundsInner();
     Vector2 playerPosition = PlayerController.instance.transform.position;
 
