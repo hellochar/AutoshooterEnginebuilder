@@ -28,6 +28,16 @@ public partial class LevelGenerator : MonoBehaviour {
 
 #if UNITY_EDITOR
   void OnDrawGizmos() {
+    // draw room connections in root
+    if (root != null) {
+      foreach (var edge in root.graph.Edges) {
+        Gizmos.color = Color.green;
+        Vector3 from = new Vector3(edge.Source.Center.x, edge.Source.Center.y, 0);
+        Vector3 to = new Vector3(edge.Target.Center.x, edge.Target.Center.y, 0);
+        Gizmos.DrawLine(from, to);
+      }
+      root.PopulateInspectorValues();
+    }
       // // Draw a small sphere at the position
       // Gizmos.DrawSphere(position, 0.5f);
 
@@ -84,12 +94,13 @@ public partial class LevelGenerator : MonoBehaviour {
   }
 
   private void ProcgenRootRoom(Room root) {
-    Draw(root.GetPerimeter(), wall);
-    if (terrain.filled) {
-      Draw(root.GetInside(), wall);
-    }
+    // Generate
+    root.PlaceRandomSubrooms(terrain.numRooms, terrain.minRoomSize, terrain.maxRoomSize);
+    root.ConnectChildren();
 
-    root.PlaceRandomSubrooms(terrain.numRooms);
+    // Draw
+    Draw(root.GetPerimeter(), wall);
+
     var roomCandidates = new List<Room>(root.children);
     // randomly choose a room to be the spawn, and another to be the exit
     var spawnRoom = roomCandidates.PickRandom();
@@ -106,13 +117,16 @@ public partial class LevelGenerator : MonoBehaviour {
 
     for (int i = 0; i < terrain.numGrassPatches; i++) {
       var start = root.RandomPositionInt();
-      var patch = root.BreadthFirstSearch(start, pos => tiles[pos.x, pos.y] == null).Take(terrain.grassPatchSize);
+      var patch = root.BreadthFirstSearch(start).Take(terrain.grassPatchSize);
       Draw(patch, grass);
     }
 
-    root.ConnectChildren();
+    // Draw paths
+    foreach (var edge in root.graph.Edges) {
+      FindAndDrawPath(edge.Source, edge.Target);
+    }
 
-    // we want to generally fill the space with coins
+    // Fill the space with coins
     // compute the poisson min distance based on the number of coins
     float minDist = Mathf.Sqrt(terrain.width * terrain.height / (terrain.numCoins + 1));
 
@@ -127,15 +141,43 @@ public partial class LevelGenerator : MonoBehaviour {
 
     Draw(root.RandomPositionsInt(25), flower);
 
+    if (terrain.filled) {
+      // fill null tiles with wall
+      for (int x = 0; x < terrain.width; x++) {
+        for (int y = 0; y < terrain.height; y++) {
+          if (tiles[x, y] == null && claims[x, y] == null) {
+            tiles[x, y] = wall;
+          }
+        }
+      }
+    }
+
     // add downstairs
     // root.AddObject(new RoomObject { position = root.Center, prefab = downstairsPrefab });
     root.AddObject(new RoomObject { position = root.Max - Vector2Int.one * 2, prefab = downstairsPrefab });
   }
 
-  public void ConnectRooms(Room room1, Room room2) {
-    var pos1 = room1.GetDoorPos(0);
-    var pos2 = room2.GetDoorPos(1);
-    var path = Pathfinding.FindPath(tiles, room1.GetEntrancePos(pos1), room2.GetEntrancePos(pos2), CostFnBrickPathfinding, (pos) => claims[pos.x, pos.y] == null);
+  public void FindAndDrawPath(Room room1, Room room2) {
+    // extremely reasonable; a little boring
+    var combinedCenter = (room1.Center + room2.Center) / 2;
+    var pos1 = room1.ClosestOnNoncornerPerimeter(combinedCenter);
+    var pos2 = room2.ClosestOnNoncornerPerimeter(combinedCenter);
+
+    // creates weird curlicues
+    // var pos1 = room1.ClosestWithin(room2.Center);
+    // var pos2 = room2.ClosestWithin(room1.Center);
+
+    // not too bad; can create these roundabout paths that hug the edge of the rooms and feels a bit convoluted
+    // var pos1 = room1.GetDoorPos(0);
+    // var pos2 = room2.GetDoorPos(1);
+
+    var path = Pathfinding.FindPath(
+      tiles,
+      room1.GetEntrancePos(pos1),
+      room2.GetEntrancePos(pos2),
+      CostFnBrickPathfinding,
+      (pos) => claims[pos.x, pos.y] == null
+    );
     if (path != null) {
       Draw(path, brick);
     }
@@ -214,17 +256,18 @@ public partial class LevelGenerator : MonoBehaviour {
   private int CostFnBrickPathfinding(Vector2Int pos) {
     var tile = tiles[pos.x, pos.y];
     if (tile == null) {
-      return 1;
+      return 100;
     }
     if (tile == brick) {
-      return 0;
+      // try to avoid doubling up the same path
+      return 1000;
     }
     if (tile == wall) {
-      return 1000;
+      return 100000;
     }
     // avoid trampling grass
     if (tile == grass) {
-      return 5;
+      return 500;
     }
     return 1;
   }

@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using Random = UnityEngine.Random;
+using QuikGraph;
+using NaughtyAttributes;
+using QuikGraph.Algorithms;
 
 [Serializable]
 public class RoomObject {
@@ -15,36 +18,48 @@ public class RoomObject {
 
 [Serializable]
 public class Room {
-  [SerializeReference]
-  public LevelGenerator generator;
-
-  public TerrainDescription terrain => generator.terrain;
-
   // bottom-left corner
   public Vector2Int position;
+  // exclusive
   public Vector2Int size;
 
   public Vector2Int Center => position + size / 2;
+  // exclusive
   public Vector2Int Max => position + size;
   public Vector2Int CenterLocal => size / 2;
   public RectInt bounds => new RectInt(position, size);
 
-  public List<Room> children = new();
-
   public List<RoomObject> objects = new();
+
+  [NonSerialized]
+  public UndirectedGraph<Room, Edge<Room>> graph = new();
+
+  public IEnumerable<Room> children => graph.Vertices;
+
+  [ReadOnly]
+  public List<Room> _inspectorChildren;
+
+  [ReadOnly]
+  public List<int> _inspectorConnections;
+
+  public void PopulateInspectorValues() {
+    _inspectorChildren = children.ToList();
+    foreach (var child in children) {
+      child._inspectorConnections = graph.AdjacentVertices(child).Select(otherRoom => _inspectorChildren.IndexOf(otherRoom)).ToList();
+    }
+  }
 
   public static Room CreateRoot(LevelGenerator levelGenerator) {
     return new Room {
-      generator = levelGenerator,
       position = Vector2Int.zero,
       size = new Vector2Int(levelGenerator.terrain.width, levelGenerator.terrain.height)
     };
   }
 
-  public Room Clamp() {
+  public Room Clamp(Vector2Int max) {
     // ensure size is within bounds
-    size.x = Mathf.Clamp(size.x, 1, generator.terrain.width - position.x - 1);
-    size.y = Mathf.Clamp(size.y, 1, generator.terrain.height - position.y - 1);
+    size.x = Mathf.Clamp(size.x, 1, max.x - position.x - 1);
+    size.y = Mathf.Clamp(size.y, 1, max.y - position.y - 1);
     return this;
   }
 
@@ -66,6 +81,10 @@ public class Room {
     yield return position + size - Vector2Int.one;
   }
 
+  public bool IsCorner(Vector2Int pos) {
+    return pos == position || pos == position + new Vector2Int(size.x - 1, 0) || pos == position + new Vector2Int(0, size.y - 1) || pos == position + size - Vector2Int.one;
+  }
+
   public IEnumerable<Vector2Int> GetInside() {
     for (int x = position.x + 1; x < position.x + size.x - 1; x++) {
       for (int y = position.y + 1; y < position.y + size.y - 1; y++) {
@@ -83,7 +102,6 @@ public class Room {
         .Except(GetCorners())
         .Except(otherDoors.SelectMany(pos => GetAdjacent(pos.Value)))
         .PickRandom();
-      Debug.Log($"Perimeter: {string.Join(", ", GetPerimeter())}, Corners: {string.Join(", ", GetCorners())}, Other doors: {string.Join(", ", otherDoors)}, Door: {doors[index]}");
     }
     return doors[index].Value;
   }
@@ -105,7 +123,6 @@ public class Room {
 
   public Room Inset(int amount) {
     return new Room {
-      generator = generator,
       position = position + new Vector2Int(amount, amount),
       size = size - new Vector2Int(amount * 2, amount * 2)
     };
@@ -154,19 +171,18 @@ public class Room {
     objects.AddRange(roomObjects);
   }
 
-  public void PlaceRandomSubrooms(int numRooms) {
-    int minSize = generator.terrain.minRoomSize;
-    int maxSize = generator.terrain.maxRoomSize;
+  public void PlaceRandomSubrooms(int numRooms, int minSize, int maxSize) {
     for (int i = 0; i < numRooms; i++) {
       bool overlap = false;
       Vector2Int position;
       Vector2Int size;
       int guard = 0;
+      Room newRoom;
       do {
         overlap = false;
-        position = new Vector2Int(Random.Range(1, terrain.width - 1 - minSize), Random.Range(1, terrain.height - 1 - minSize));
         size = new Vector2Int(Random.Range(minSize, maxSize), Random.Range(minSize, maxSize));
-        var newRoom = new Room { generator = generator, position = position, size = size }.Clamp();
+        position = new Vector2Int(Random.Range(1, Max.x - 1 - size.x), Random.Range(1, Max.y - 1 - size.y));
+        newRoom = new Room { position = position, size = size };
         foreach (var room in children) {
           if (newRoom.Intersects(room)) {
             overlap = true;
@@ -174,8 +190,13 @@ public class Room {
           }
         }
       } while (overlap && (guard++) < 20);
-      children.Add(new Room { generator = generator, position = position, size = size }.Clamp());
+      AddChild(newRoom);
     }
+  }
+
+  public void AddChild(Room room) {
+    // TODO validate room is within bounds, and other validation
+    graph.AddVertex(room);
   }
 
   public bool Intersects(Room room) {
@@ -186,7 +207,7 @@ public class Room {
     return bounds.Contains(pos);
   }
 
-  public IEnumerable<Vector2Int> BreadthFirstSearch(Vector2Int start, Func<Vector2Int, bool> predicate) {
+  public IEnumerable<Vector2Int> BreadthFirstSearch(Vector2Int start, Func<Vector2Int, bool> predicate = null) {
     var visited = new HashSet<Vector2Int>();
     var queue = new Queue<Vector2Int>();
     queue.Enqueue(start);
@@ -196,7 +217,7 @@ public class Room {
         continue;
       }
       visited.Add(pos);
-      if (predicate(pos)) {
+      if (predicate?.Invoke(pos) ?? true) {
         yield return pos;
         foreach (var direction in Directions.GetRandomFourConnected()) {
           var newPos = pos + direction;
@@ -209,12 +230,116 @@ public class Room {
   }
 
   public void ConnectChildren() {
-    // draw a path between rooms
-    for (int i = 0; i < children.Count - 1; i++) {
-      var room1 = children[i];
-      var room2 = children[i + 1];
-      generator.ConnectRooms(room1, room2);
+    // compute the complete graph of children
+
+    var completeGraph = ComputeCompleteGraph();
+    var minimumSpanningTree = completeGraph.MinimumSpanningTreePrim((edge) => edge.Source.CentroidDistance(edge.Target));
+    foreach (var edge in minimumSpanningTree) {
+      Connect(edge.Source, edge.Target);
     }
-    generator.ConnectRooms(children.Last(), children.First());
+
+    // ConnectChildrenClosest();
+    // ConnectChildrenBasicCircuit();
+  }
+
+  private UndirectedGraph<Room, Edge<Room>> ComputeCompleteGraph() {
+    var completeGraph = new UndirectedGraph<Room, Edge<Room>>();
+    completeGraph.AddVertexRange(children);
+    foreach (var room in children) {
+      foreach (var other in children) {
+        if (room == other) {
+          continue;
+        }
+        if (completeGraph.ContainsEdge(room, other)) {
+          continue;
+        }
+        completeGraph.AddEdge(new Edge<Room>(room, other));
+      }
+    }
+    return completeGraph;
+  }
+
+  public void ConnectChildrenClosest() {
+    // connect rooms based on their distance
+    foreach (var room in children) {
+      var closest = children
+        .Where(other => other != room && !graph.ContainsEdge(room, other))
+        .OrderBy(other => CentroidDistance(other))
+        .First();
+      Connect(room, closest);
+    }
+  }
+
+  public void Connect(Room child1, Room child2) {
+    graph.AddEdge(new Edge<Room>(child1, child2));
+  }
+
+  public void ConnectChildrenBasicCircuit() {
+    // draw a path between rooms
+    for (int i = 0; i < children.Count() - 1; i++) {
+      var room1 = children.ElementAt(i);
+      var room2 = children.ElementAt(i + 1);
+      Connect(room1, room2);
+    }
+    Connect(children.Last(), children.First());
+  }
+
+  public Vector2Int ClosestWithin(Vector2Int pos) {
+    return new Vector2Int(
+      Mathf.Clamp(pos.x, position.x, Max.x - 1),
+      Mathf.Clamp(pos.y, position.y, Max.y - 1)
+    );
+  }
+
+  public Vector2Int ClosestOnNoncornerPerimeter(Vector2Int pos) {
+    var closest = ClosestWithin(pos);
+    if (IsCorner(closest)) {
+      // get the adjacent tiles that are within this Room (which we assume aren't corners since we assume size >= 3)
+      // and pick a random one
+      closest = GetAdjacent(closest).Where(Contains).PickRandom();
+    }
+    return closest;
+  }
+
+  public float CentroidDistance(Room other) {
+    return Vector2.Distance(Center, other.Center);
+  }
+
+  public IEnumerable<Vector2Int> LinePath(Room other) {
+    // draw a straight line between the closest points of the two rooms
+    var myEndPoint = ClosestWithin(other.Center);
+    var otherEndPoint = other.ClosestWithin(Center);
+    return BresenhamLine(myEndPoint, otherEndPoint);
+  }
+
+  public static IEnumerable<Vector2Int> BresenhamLine(Vector2Int myEndPoint, Vector2Int otherEndPoint) {
+    int x0 = myEndPoint.x;
+    int y0 = myEndPoint.y;
+    int x1 = otherEndPoint.x;
+    int y1 = otherEndPoint.y;
+
+    int dx = Mathf.Abs(x1 - x0);
+    int dy = Mathf.Abs(y1 - y0);
+    int sx = x0 < x1 ? 1 : -1;
+    int sy = y0 < y1 ? 1 : -1;
+    int err = dx - dy;
+
+    while (true) {
+      yield return new Vector2Int(x0, y0);
+
+      if (x0 == x1 && y0 == y1) {
+        break;
+      }
+
+      int e2 = 2 * err;
+      if (e2 > -dy) {
+        err -= dy;
+        x0 += sx;
+      }
+      if (e2 < dx) {
+        err += dx;
+        y0 += sy;
+      }
+    }
   }
 }
