@@ -13,29 +13,33 @@ public class PlayerController : MonoBehaviour {
   public float baseSpeed = 1.0f;
   public float HP = 100;
   public int Score = 0;
-  private int m_XP = 0;
   public int Ink = 0;
   public bool isDead => HP <= 0;
 
+  private int m_XP = 0;
   public int XP => m_XP;
+
+  public int Level0 { get; private set; }
+  public int Level1 => Level0 + 1;
+  // the XP needed to complete the given level, starting at level 1.
+  public static int XPNeededFor(int level0) {
+    return 70 + 20 * level0 + 10 * level0 * level0;
+  }
   public void GainXP(int amount) {
-    var oldLevel = Level0;
     m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMultiplier);
-    var newLevel = Level0;
-    if (oldLevel != newLevel) {
+    // TODO handle gaining more than one level at a time.
+    if (m_XP > XPNeededFor(Level0)) {
+      m_XP -= XPNeededFor(Level0);
+      Level0 += 1;
       // ActiveReward = RewardChoice.CreateRandomMergeRewards(3, LevelUpRewards);
-      if (newLevel % 2 == 0) {
+      if (Level0 % 2 == 0) {
         ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
       } else {
-        ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewards.Select(s => new Entity { spell = s }).ToList());
+        ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewardPool.Select(s => new Entity { spell = s }).ToList());
       }
     }
   }
-  // TODO scale xp per level
-  public int Level0 => Mathf.FloorToInt(XP / 200);
-  public int Level1 => Level0 + 1;
-  public int XPInLevel => XP - Level0 * 200;
-  public float XPPercent => XPInLevel / 200.0f;
+  public float XPPercent => m_XP / XPNeededFor(Level0);
 
   public float Mana = 100, MaxMana = 100;
   public float ManaRegen = 10;
@@ -57,7 +61,7 @@ public class PlayerController : MonoBehaviour {
   }
 
   public List<SpellModifier> LevelUpRewards;
-  public List<Spell> GridRewards => Level.activeLevel.description.spells;
+  public List<Spell> GridRewardPool => Level.activeLevel.description.spells;
 
   private RewardChoice m_activeReward;
   public RewardChoice ActiveReward {
@@ -93,7 +97,7 @@ public class PlayerController : MonoBehaviour {
     DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
     DebugLogConsole.AddCommandInstance("LevelUp", "Level up", "DebugLevelUp", this);
 
-    ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewards.Select(s => new Entity { spell = s }).ToList());
+    ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewardPool.Select(s => new Entity { spell = s }).ToList());
   }
 
   void DebugLevelUp() {
