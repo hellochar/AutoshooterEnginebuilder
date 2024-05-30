@@ -26,7 +26,9 @@ public class Homing : SpellMonoBehaviour {
     while (true) {
       yield return new WaitForSeconds(recomputeTime);
       if (random) {
-        desiredRotation = Quaternion.Euler(0, 0, UnityEngine.Random.Range(0, 360));
+        // randomly vary the rotation by turnSpeed
+        desiredRotation = Quaternion.Euler(0, 0, transform.rotation.eulerAngles.z + UnityEngine.Random.Range(-turnSpeed / 2, turnSpeed / 2));
+        // desiredRotation = Quaternion.Euler(0, 0, UnityEngine.Random.Range(0, 360));
       } else {
         var nearestEnemy = SpellExtensions.NearestEnemies(transform.position).FirstOrDefault();
         if (nearestEnemy != null) {

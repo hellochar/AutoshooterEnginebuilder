@@ -18,20 +18,28 @@ MonoBehaviour:
     damage: 20
     cooldown: 3
     speed: 0
-    distancePerCast: 0
+    distancePerCast: 1
     damagePerSecond: 0
     size: 1
     duration: 12
     debuffDuration: 0
-    range: 3
+    range: 0.5
     amount: 1
     interval: 0.02
   effect:
-    rid: 8042654400821067776
+    rid: 1264165289112895489
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:
-    - rid: 8042654400821067776
+    - rid: 1264165289112895489
+      type: {class: CastPerDistance, ns: , asm: Assembly-CSharp}
+      data:
+        effect:
+          rid: 1264165289112895491
+    - rid: 1264165289112895491
       type: {class: SpawnCluster, ns: , asm: Assembly-CSharp}
       data:
+        targetSelector: 3
         prefab: {fileID: 3046483080398069894, guid: 06ddbeef01b02df44a13311448c365e5, type: 3}

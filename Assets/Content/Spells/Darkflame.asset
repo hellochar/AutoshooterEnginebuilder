@@ -19,15 +19,17 @@ MonoBehaviour:
     cooldown: 5
     speed: 0
     distancePerCast: 0
-    damagePerSecond: 11
-    size: 1
+    damagePerSecond: 15
+    size: 1.5
     duration: 0
     debuffDuration: 0
     range: 3.5
-    amount: 4
+    amount: 3
     interval: 1
   effect:
     rid: 1264164740908974082
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:

@@ -5831,7 +5831,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statsMultiplier:
-    manaCost: 0
+    manaCost: 0.01
     damage: 0
     cooldown: 0
     speed: 0
@@ -5843,11 +5843,11 @@ MonoBehaviour:
     range: 0
     amount: 0
     interval: 0
-  enemyHPMultiplier: 2
-  enemySpeedMultiplier: 0.75
+  enemyHPMultiplier: 1
+  enemySpeedMultiplier: 1
   enemySizeMultiplier: 2
   enemyDamageMultiplier: 1
-  enemySpawnRateMultiplier: 0.5
+  enemySpawnRateMultiplier: 1
   XPMultiplier: 0.5
   spawnScheduleMultiplier: 3
 --- !u!4 &1104795337
@@ -6776,7 +6776,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0

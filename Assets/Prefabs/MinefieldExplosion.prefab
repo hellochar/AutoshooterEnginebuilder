@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 4497833227481200401}
   - component: {fileID: 4747282220064667102}
   m_Layer: 0
-  m_Name: Explosion
+  m_Name: MinefieldExplosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -23,11 +23,13 @@ MonoBehaviour:
     size: 1
     duration: 1
     debuffDuration: 0
-    range: 1.5
-    amount: 5
-    interval: 0.15
+    range: 4
+    amount: 10
+    interval: 0.1
   effect:
     rid: 1264164737006436352
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:

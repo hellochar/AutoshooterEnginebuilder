@@ -4,13 +4,7 @@ using UnityEngine;
 
 public static class SpellExtensions {
   public static Enemy RandomEnemy(Vector3 position, float range = 11) {
-    var enemies = Enemy.all.Where(enemy => Vector3.Distance(enemy.transform.position, position) <= range).ToArray();
-    if (enemies.Length == 0) {
-      return null;
-    }
-    var randomEnemyIndex = Random.Range(0, enemies.Length);
-    var randomEnemy = enemies[randomEnemyIndex];
-    return randomEnemy;
+    return Enemy.all.Where(enemy => Vector3.Distance(position, enemy.transform.position) <= range).PickRandom();
   }
 
   public static IEnumerable<Enemy> NearestEnemies(Vector3 position, float range = 11) {

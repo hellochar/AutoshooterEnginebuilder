@@ -16,22 +16,25 @@ MonoBehaviour:
   stats:
     manaCost: 5
     damage: 25
-    cooldown: 2.7
+    cooldown: 1.6
     speed: 0
     distancePerCast: 0
     damagePerSecond: 0
-    size: 0
+    size: 1.5
     duration: 0
     debuffDuration: 0
-    range: 10
+    range: 5
     amount: 1
     interval: 0
   effect:
-    rid: 8042654329140412423
+    rid: 1264165289112895488
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:
-    - rid: 8042654329140412423
-      type: {class: LightningStrikeEffect, ns: , asm: Assembly-CSharp}
+    - rid: 1264165289112895488
+      type: {class: SpawnAt, ns: , asm: Assembly-CSharp}
       data:
-        sfx: {fileID: 6227853954265905059, guid: 87323dd4a8afd2d45ba8d7b09a5fed6d, type: 3}
+        targetSelector: 1
+        prefab: {fileID: 6227853954265905059, guid: 87323dd4a8afd2d45ba8d7b09a5fed6d, type: 3}

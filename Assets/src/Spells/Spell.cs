@@ -104,13 +104,14 @@ public class SpawnAt : SpellEffect {
 
 [Serializable]
 public class SpawnCluster : SpellEffect {
+  public ETargetSelector targetSelector;
   public GameObject prefab;
   public void Cast(SpellInstance instance) {
     instance.StartCoroutine(Routine(instance));
   }
 
   IEnumerator Routine(SpellInstance instance) {
-    var target = UnityEngine.Random.insideUnitCircle * instance.stats.range;
+    var target = instance.GetTargets(targetSelector, instance.transform.position, 1).First();
     var positions = new Vector3[(int)instance.stats.amount];
     positions[0] = target;
 
@@ -120,7 +121,7 @@ public class SpawnCluster : SpellEffect {
       // make vector of magnitude instance.stats.size and angle startAngle + 60 * i
       var degrees = startAngle + 60 * i;
       var offset = new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad)) * instance.stats.size;
-      positions[i] = target + offset;
+      positions[i] = target + offset.z(0);
     }
 
     foreach (var position in positions) {
@@ -146,6 +147,9 @@ public class CastPerDistance : SpellEffect {
     if ((pos - lastPos).magnitude > instance.stats.distancePerCast) {
       instance.variables["lastPos"] = pos;
       effect.Cast(instance);
+    } else {
+      // refund mana
+      PlayerController.instance.Mana += instance.stats.manaCost;
     }
   }
 }
@@ -169,24 +173,6 @@ public class SprayEffect : SpellEffect {
         var direction = UnityEngine.Random.Range(0, 360);
         instance.SpellInstantiate(projectile, instance.transform.position, Quaternion.Euler(0, 0, direction));
         yield return new WaitForSeconds(instance.stats.interval);
-      }
-    }
-  }
-}
-
-[Serializable]
-public class LightningStrikeEffect : SpellEffect {
-  public GameObject sfx;
-  public void Cast(SpellInstance instance) {
-    for (int i = 0; i < instance.stats.amount; i++) {
-      var randomEnemy = SpellExtensions.RandomEnemy(instance.transform.position);
-      if (randomEnemy != null) {
-        // create a lightning SFX at the enemy's position
-        // TODO make this a generic "spawn object at enemy position"
-        // and make the object have a circle trigger and a "deal damage on hit"
-        // and have a lifetime that's synced to an SFX animation
-        var lightning = instance.SpellInstantiate(sfx, randomEnemy.transform.position, Quaternion.identity);
-        randomEnemy.GetComponent<Enemy>().Damage(instance.stats.damage);
       }
     }
   }
@@ -267,9 +253,7 @@ public class ChainLightning : SpellEffect {
 
   IEnumerator Routine(SpellInstance instance) {
     var oldPos = instance.transform.position;
-    var target = NearestEnemies(oldPos)
-      .Where(enemy => (enemy.transform.position - oldPos).magnitude < instance.stats.range)
-      .FirstOrDefault();
+    var target = GetTarget(instance, oldPos);
 
     for (int i = 0; i < instance.stats.amount && target != null; i++) {
       var sfx = instance.SpellInstantiate(lightning, oldPos, Quaternion.identity);
@@ -286,9 +270,11 @@ public class ChainLightning : SpellEffect {
       }
 
       oldPos = targetPosition;
-      target = NearestEnemies(targetPosition)
-        .Where(enemy => (enemy.transform.position - targetPosition).magnitude < instance.stats.range)
-        .FirstOrDefault();
+      target = GetTarget(instance, oldPos);
     }
+  }
+
+  private static Enemy GetTarget(SpellInstance instance, Vector3 oldPos) {
+    return RandomEnemy(oldPos, instance.stats.range);
   }
 }

@@ -15,7 +15,7 @@ MonoBehaviour:
   icon: {fileID: -1423531594, guid: 2982828558a5b414a9055b52a29415c8, type: 3}
   stats:
     manaCost: 5
-    damage: 5
+    damage: 6
     cooldown: 3
     speed: 15
     distancePerCast: 0
@@ -24,10 +24,12 @@ MonoBehaviour:
     duration: 0.3
     debuffDuration: 0
     range: 2
-    amount: 3
+    amount: 2
     interval: 0.2
   effect:
     rid: 1264164737006436354
+  progressString: 
+  levelStats: []
   references:
     version: 2
     RefIds:

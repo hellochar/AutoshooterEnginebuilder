@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 219181639905942700}
   - component: {fileID: 1691724440066147134}
   - component: {fileID: 1637557905988253083}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,6 +99,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scalar:
+    manaCost: 0
     damage: 0
     cooldown: 0
     speed: 0

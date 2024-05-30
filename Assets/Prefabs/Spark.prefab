@@ -76,7 +76,8 @@ PrefabInstance:
       propertyPath: m_Offset.x
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 887391504857127402, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -85,7 +86,10 @@ PrefabInstance:
       addedObject: {fileID: 1239230054797558151}
     - targetCorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3694305144985938281}
+      addedObject: {fileID: 7541713246599376561}
+    - targetCorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3670641364129121558}
   m_SourcePrefab: {fileID: 100100000, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
 --- !u!1 &7028472873536953762 stripped
 GameObject:
@@ -105,6 +109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scalar:
+    manaCost: 0
     damage: 0
     cooldown: 0
     speed: 0
@@ -120,9 +125,9 @@ MonoBehaviour:
   instance: {fileID: 0}
   recomputeTime: 0.2
   desiredRotation: {x: 0, y: 0, z: 0, w: 0}
-  turnSpeed: 80
+  turnSpeed: 180
   random: 1
---- !u!114 &3694305144985938281
+--- !u!114 &7541713246599376561
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,10 +136,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 7028472873536953762}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2feb68cd3a0daf340b7f20c6b3092125, type: 3}
+  m_Script: {fileID: 11500000, guid: 26e2ef2281c6d414599a8fd52aa5331e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   scalar:
+    manaCost: 0
+    damage: 0
+    cooldown: 0
+    speed: 0
+    distancePerCast: 0
+    damagePerSecond: 0
+    size: 0
+    duration: 0
+    debuffDuration: 0
+    range: 0
+    amount: 0
+    interval: 0
+  timeCreated: 0
+  instance: {fileID: 0}
+--- !u!114 &3670641364129121558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7028472873536953762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bac996b12c7cda48914ca86e7701258, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  scalar:
+    manaCost: 0
     damage: 0
     cooldown: 0
     speed: 0
