@@ -21,7 +21,7 @@ public partial class LevelGenerator : MonoBehaviour {
   public GameObject coin, gem;
   public GameObject tilemapObject;
   public Tilemap tilemap => tilemapObject.GetComponent<Tilemap>();
-  [NaughtyAttributes.ReadOnly]
+  [NaughtyAttributes.ReadOnly, SerializeReference, SubclassSelector]
   public Room root;
   [NaughtyAttributes.ReadOnly]
   List<GameObject> spawnedObjects = new();
