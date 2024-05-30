@@ -171,7 +171,7 @@ public class PlayerController : MonoBehaviour {
     // var vertical = Input.GetAxis("Vertical");
     // var input = moveAction.action.ReadValue<Vector2>();
     // Debug.Log($"Move: {input}");
-    var velocity = lastMoveInput * baseSpeed * GetSpeedMultiplier();
+    var velocity = lastMoveInput.normalized * baseSpeed * GetSpeedMultiplier();
 
     var offset = velocity * Time.deltaTime;
     transform.position += new Vector3(offset.x, offset.y, 0);
