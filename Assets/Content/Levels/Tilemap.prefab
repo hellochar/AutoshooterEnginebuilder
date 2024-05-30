@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3975700842136211961}
   - component: {fileID: 8285002916303085925}
   - component: {fileID: 9123017701254029744}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
