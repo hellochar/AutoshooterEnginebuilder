@@ -17,7 +17,9 @@ public class VisionMesh : MonoBehaviour {
 
 #if UNITY_EDITOR
   void OnValidate() {
-    UnityEditor.EditorApplication.delayCall += Setup;
+    if (enabled && gameObject.activeInHierarchy) {
+      UnityEditor.EditorApplication.delayCall += Setup;
+    }
   }
 
 #endif
