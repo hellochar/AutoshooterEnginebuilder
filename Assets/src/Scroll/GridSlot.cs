@@ -27,6 +27,9 @@ public class GridSlot : MonoBehaviour, IDropHandler, IPointerEnterHandler {
   }
 
   public void OnDrop(PointerEventData eventData) {
+    Debug.Log("OnDrop: " + eventData);
+    // so for some reason it thinks we're dropping back onto the same transform
+    // OH is this because the raycast targets aren't disabled so we're dropping onto the object itself?
     var alreadyHasIcon = transform.childCount > 0;
     if (alreadyHasIcon) return;
 

@@ -35,7 +35,9 @@ public class EntityController : MonoBehaviour, IBeginDragHandler, IDragHandler, 
 
   Vector2 initialAnchoredPosition;
   public void OnBeginDrag(PointerEventData eventData) {
-    GetComponent<Image>().raycastTarget = false;
+    Debug.Log("OnBeginDrag: " + eventData);
+    image.raycastTarget = false;
+    text.raycastTarget = false;
     initialAnchoredPosition = rt.anchoredPosition;
   }
 
@@ -45,7 +47,9 @@ public class EntityController : MonoBehaviour, IBeginDragHandler, IDragHandler, 
   }
 
   public void OnEndDrag(PointerEventData eventData) {
-    GetComponent<Image>().raycastTarget = true;
+    Debug.Log("OnEndDrag: " + eventData);
+    image.raycastTarget = true;
+    text.raycastTarget = true;
 
     // in case of a failed drop, return to initial position
     if (entity.InGrid) {
