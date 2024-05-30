@@ -115,13 +115,14 @@ MonoBehaviour:
     - rid: 1264164959297732608
       type: {class: TerrainDescription, ns: , asm: Assembly-CSharp}
       data:
-        width: 100
-        height: 100
+        width: 60
+        height: 60
         filled: 1
-        numRooms: 12
-        minRoomSize: 12
-        maxRoomSize: 20
-        numCoins: 0
-        numGems: 0
-        numGrassPatches: 10
+        numRooms: 10
+        minRoomSize: 8
+        maxRoomSize: 15
+        numRewards: 2
+        numCoins: 25
+        numGems: 1
+        numGrassPatches: 6
         grassPatchSize: 45

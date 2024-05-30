@@ -230,23 +230,52 @@ public class Room {
   }
 
   public void ConnectChildren() {
-    // compute the complete graph of children
-
-    var completeGraph = ComputeCompleteGraph();
+    var completeGraph = MakeCompleteGraph(children);
     var minimumSpanningTree = completeGraph.MinimumSpanningTreePrim((edge) => edge.Source.CentroidDistance(edge.Target));
     foreach (var edge in minimumSpanningTree) {
       Connect(edge.Source, edge.Target);
     }
 
+    // An MST path is kind of fun but ultimately has lots of dead ends.
+    // Experiment: detect leaf rooms and connect them to other terminal nodes (with a SECOND mst?!)
+
+    // hmm, this can create "nonplanar" graphs (where the gizmo drawing shows the lines intersecting hard)
+    // in general, routing a path is not guaranteed, if we're a dead-end and the other one is on the opposite end.
+    var leaves = children.Where(room => graph.AdjacentDegree(room) == 1).ToList();
+    var leavesGraph = MakeCompleteGraph(leaves);
+    var leavesMST = leavesGraph.MinimumSpanningTreePrim((edge) => edge.Source.CentroidDistance(edge.Target));
+    foreach (var edge in leavesMST) {
+      Connect(edge.Source, edge.Target);
+    }
+
+    // Experiment - detect leaf rooms and connect them to the nearest other node that they're not already connected
+    // to
+    // Room leaf;
+    // do {
+    //   leaf = children.Where(room => graph.AdjacentDegree(room) == 1).PickRandom();
+    //   if (leaf == null) {
+    //     break;
+    //   }
+    //   var closest = children
+    //     .Where(other => other != leaf && !graph.ContainsEdge(leaf, other))
+    //     .OrderBy(other => CentroidDistance(other))
+    //     .First();
+    //   Connect(leaf, closest);
+    // } while (leaf != null);
+
+    // // But every room always having two paths is also a little boring, so disconnect *one* random edge
+    // var randomEdge = graph.Edges.PickRandom();
+    // graph.RemoveEdge(randomEdge);
+
     // ConnectChildrenClosest();
     // ConnectChildrenBasicCircuit();
   }
 
-  private UndirectedGraph<Room, Edge<Room>> ComputeCompleteGraph() {
+  private UndirectedGraph<Room, Edge<Room>> MakeCompleteGraph(IEnumerable<Room> rooms) {
     var completeGraph = new UndirectedGraph<Room, Edge<Room>>();
-    completeGraph.AddVertexRange(children);
-    foreach (var room in children) {
-      foreach (var other in children) {
+    completeGraph.AddVertexRange(rooms);
+    foreach (var room in rooms) {
+      foreach (var other in rooms) {
         if (room == other) {
           continue;
         }

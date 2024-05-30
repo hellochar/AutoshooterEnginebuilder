@@ -114,6 +114,19 @@ public partial class LevelGenerator : MonoBehaviour {
     foreach (var room in roomCandidates) {
       ProcgenSubroom(room);
     }
+    int numRewards = Mathf.Min(terrain.numRewards, roomCandidates.Count);
+    for (int i = 0; i < numRewards; i++) {
+      var room = roomCandidates.PickRandom();
+      roomCandidates.Remove(room);
+      // put one entity in the center
+      var entity = new Entity();
+      if (Random.value < 0.5f) {
+        entity.spell = description.spells.PickRandom();
+      } else {
+        entity.modifier = description.modifiers.PickRandom();
+      }
+      room.AddObject(new RoomObject { position = room.CenterLocal, entity = entity });
+    }
 
     for (int i = 0; i < terrain.numGrassPatches; i++) {
       var start = root.RandomPositionInt();
@@ -130,15 +143,6 @@ public partial class LevelGenerator : MonoBehaviour {
     // compute the poisson min distance based on the number of coins
     float minDist = Mathf.Sqrt(terrain.width * terrain.height / (terrain.numCoins + 1));
 
-    root.AddObjects(
-      root.PoissonDiscSamples(minDist, terrain.numCoins).Select(pos => new RoomObject { position = pos, prefab = coin })
-    // root.RandomPositions(terrain.numCoins, 0.5f).Select(pos => new RoomObject { position = pos, prefab = coin })
-    );
-
-    root.AddObjects(
-      root.RandomPositions(terrain.numGems, 0.5f).Select(pos => new RoomObject { position = pos, prefab = gem })
-    );
-
     Draw(root.RandomPositionsInt(25), flower);
 
     if (terrain.filled) {
@@ -152,24 +156,41 @@ public partial class LevelGenerator : MonoBehaviour {
       }
     }
 
-    // add downstairs
-    // root.AddObject(new RoomObject { position = root.Center, prefab = downstairsPrefab });
-    root.AddObject(new RoomObject { position = root.Max - Vector2Int.one * 2, prefab = downstairsPrefab });
+    List<Vector2Int> freeTiles = root.GetInside().Where(pos => tiles[pos.x, pos.y] != wall).Shuffle().ToList();
+    Vector2 half = new Vector2(0.5f, 0.5f);
+    root.AddObjects(
+      freeTiles.Take(terrain.numCoins).Select(pos => new RoomObject { position = pos + half, prefab = coin })
+    );
+    root.AddObjects(
+      freeTiles.Skip(terrain.numCoins).Take(terrain.numGems).Select(pos => new RoomObject { position = pos + half, prefab = gem })
+    );
+
+    // root.AddObjects(
+    //   root.PoissonDiscSamples(minDist, terrain.numCoins).Select(pos => new RoomObject { position = pos, prefab = coin })
+    // // root.RandomPositions(terrain.numCoins, 0.5f).Select(pos => new RoomObject { position = pos, prefab = coin })
+    // );
+
+    // root.AddObjects(
+    //   root.RandomPositions(terrain.numGems, 0.5f).Select(pos => new RoomObject { position = pos, prefab = gem })
+    // );
   }
 
   public void FindAndDrawPath(Room room1, Room room2) {
     // extremely reasonable; a little boring
     var combinedCenter = (room1.Center + room2.Center) / 2;
-    var pos1 = room1.ClosestOnNoncornerPerimeter(combinedCenter);
-    var pos2 = room2.ClosestOnNoncornerPerimeter(combinedCenter);
+    var pos1Safe = room1.ClosestOnNoncornerPerimeter(combinedCenter);
+    var pos2Safe = room2.ClosestOnNoncornerPerimeter(combinedCenter);
 
     // creates weird curlicues
     // var pos1 = room1.ClosestWithin(room2.Center);
     // var pos2 = room2.ClosestWithin(room1.Center);
 
     // not too bad; can create these roundabout paths that hug the edge of the rooms and feels a bit convoluted
-    // var pos1 = room1.GetDoorPos(0);
-    // var pos2 = room2.GetDoorPos(1);
+    var pos1RandomPerimeter = room1.GetDoorPos(0);
+    var pos2RandomPerimeter = room2.GetDoorPos(1);
+
+    var pos1 = Random.value < 0.5f ? pos1Safe : pos1RandomPerimeter;
+    var pos2 = Random.value < 0.5f ? pos2Safe : pos2RandomPerimeter;
 
     var path = Pathfinding.FindPath(
       tiles,
@@ -195,19 +216,11 @@ public partial class LevelGenerator : MonoBehaviour {
   private void ProcgenExitRoom(Room room) {
     CarveRoom(room);
     // put exit in the center
-    room.AddObject(new RoomObject { position = room.CenterLocal, prefab = downstairsPrefab });
+    room.AddObject(new RoomObject { position = room.CenterLocal + Vector2.one / 2, prefab = downstairsPrefab });
   }
 
   private void ProcgenSubroom(Room room) {
     CarveRoom(room);
-    // put one entity in the center
-    var entity = new Entity();
-    if (Random.value < 0.5f) {
-      entity.spell = description.spells.PickRandom();
-    } else {
-      entity.modifier = description.modifiers.PickRandom();
-    }
-    room.AddObject(new RoomObject { position = room.CenterLocal, entity = entity });
   }
 
   private void CarveRoom(Room room) {
