@@ -22,8 +22,6 @@ public class VisionMesh : MonoBehaviour {
     }
   }
 
-#endif
-
   void OnDrawGizmos() {
     Setup();
 
@@ -61,6 +59,8 @@ public class VisionMesh : MonoBehaviour {
       UnityEditor.Handles.Label(vertex, i.ToString());
     }
   }
+#endif
+
 
   [ContextMenu("Reset")]
   void Reset() {
