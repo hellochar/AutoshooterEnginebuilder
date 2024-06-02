@@ -3,14 +3,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using IngameDebugConsole;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour {
   public static PlayerController instance;
-  // per second
-  public float baseSpeed = 1.0f;
+  public float baseSpeed {
+    get => GlobalModifiers.instance.PlayerSpeed;
+    set => GlobalModifiers.instance.PlayerSpeed = value;
+  }
+  public float size {
+    get => GlobalModifiers.instance.PlayerSize;
+    set => GlobalModifiers.instance.PlayerSize = value;
+  }
+
   public float HP = 100;
   public int Score = 0;
   public int Ink = 0;
@@ -26,19 +34,20 @@ public class PlayerController : MonoBehaviour {
     return 70 + 20 * level0 + 10 * level0 * level0;
   }
   public void GainXP(int amount) {
-    m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMultiplier);
+    m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMult);
     // TODO handle gaining more than one level at a time.
     if (m_XP > XPNeededFor(Level0)) {
       m_XP -= XPNeededFor(Level0);
       Level0 += 1;
       // ActiveReward = RewardChoice.CreateRandomMergeRewards(3, LevelUpRewards);
-      if (Level0 % 2 == 0) {
-        ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
-      } else {
-        ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewardPool.Select(s => new Entity { spell = s }).ToList());
-      }
+      // if (Level0 % 2 == 0) {
+      //   ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
+      // } else {
+        ShowSpellRewards();
+      // }
     }
   }
+
   public float XPPercent => m_XP / XPNeededFor(Level0);
 
   public float Mana = 100, MaxMana = 100;
@@ -73,6 +82,20 @@ public class PlayerController : MonoBehaviour {
   }
   public event Action<RewardChoice> OnRewardChoice;
 
+  public void ShowSpellRewards() {
+    var existingSpells = GetComponent<Scroll>().grid.Entities.Select(e => e.spell).NotNull().Distinct();
+    var reward1 = existingSpells.Any() ? existingSpells.PickRandom(1) : GridRewardPool.PickRandom(1);
+    // pick something not already in the grid
+    var otherRewards = GridRewardPool.Except(existingSpells).PickRandom(2);
+
+    // ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewardPool.Select(s => new Entity { spell = s }).ToList());
+    ActiveReward = new RewardChoice { gridRewards = reward1.Concat(otherRewards).Select(s => new Entity { spell = s }).ToList() };
+  }
+
+  public void ShowModifierRewards() {
+    ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
+  }
+
   public void ApplyMergeReward(Entity entity, SpellModifier reward) {
     entity.ApplyMergeReward(reward);
     ActiveReward = null;
@@ -86,6 +109,10 @@ public class PlayerController : MonoBehaviour {
     }
   }
 
+  void OnValidate() {
+    transform.localScale = new Vector3(size, size, 1);
+  }
+
   void Awake() {
     instance = this;
   }
@@ -97,7 +124,7 @@ public class PlayerController : MonoBehaviour {
     DebugLogConsole.AddCommandInstance("ZoomCamera", "Zoom the camera", "ZoomCamera", this);
     DebugLogConsole.AddCommandInstance("LevelUp", "Level up", "DebugLevelUp", this);
 
-    ActiveReward = RewardChoice.CreateRandomGridRewards(3, GridRewardPool.Select(s => new Entity { spell = s }).ToList());
+    ShowSpellRewards();
   }
 
   void DebugLevelUp() {
@@ -113,11 +140,11 @@ public class PlayerController : MonoBehaviour {
   }
 
   private void SetSize(float size) {
-    transform.localScale = new Vector3(size, size, 1);
+    this.size = size;
   }
 
-  private void ZoomCamera(float size) {
-    CameraController.instance.GetComponent<Camera>().orthographicSize = size;
+  public void ZoomCamera(float size) {
+    CameraController.instance.camera.orthographicSize = size;
     CameraController.instance.initialOffset = new Vector3(0, -size / 3, -10);
   }
 
@@ -146,6 +173,9 @@ public class PlayerController : MonoBehaviour {
 
   // Update is called once per frame
   void Update() {
+    if (transform.localScale.x != size) {
+      transform.localScale = new Vector3(size, size, 1);
+    }
     TickPauseGame();
     if (isDead) {
       GetComponentInChildren<SpriteRenderer>().color = new Color(1, 0, 0, 1.0f);

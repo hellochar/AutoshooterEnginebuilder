@@ -18,10 +18,10 @@ public class Enemy : MonoBehaviour {
 
   void Start() {
     var globalModifiers = GlobalModifiers.instance;
-    speed *= globalModifiers.enemySpeedMultiplier;
-    HP *= globalModifiers.enemyHPMultiplier;
-    damage *= globalModifiers.enemyDamageMultiplier;
-    transform.localScale *= globalModifiers.enemySizeMultiplier;
+    speed *= globalModifiers.EnemySpeed;
+    HP *= globalModifiers.EnemyHP;
+    damage *= globalModifiers.EnemyDamage;
+    transform.localScale *= globalModifiers.EnemySize;
     all.Add(this);
   }
 

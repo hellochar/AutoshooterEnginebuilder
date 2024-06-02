@@ -197,12 +197,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scalar:
+    manaCost: 0
     damage: 0
     cooldown: 0
     speed: 0
     distancePerCast: 0
     damagePerSecond: 0
-    size: 3
+    size: 1
     duration: 0
     debuffDuration: 0
     range: 0

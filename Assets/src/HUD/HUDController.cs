@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using IngameDebugConsole;
 using UnityEngine;
 
 public class HUDController : MonoBehaviour {
@@ -8,6 +9,7 @@ public class HUDController : MonoBehaviour {
   public TMPro.TMP_Text HUDText;
   public Level level;
   public ErrorMessageController errorMessageController;
+  public CheatGUIController cheatGUIController;
 
   void Awake() {
     instance = this;
@@ -20,6 +22,7 @@ public class HUDController : MonoBehaviour {
     var avatar = PlayerController.instance;
 
     HUDText.text = $"{format}\nHP: {avatar.HP}/100\nXP: {avatar.XP}\t\tInk: {avatar.Ink}\t\tScore: {avatar.Score}";
+    cheatGUIController.gameObject.SetActive(DebugLogManager.Instance.IsLogWindowVisible);
   }
 
   internal void ShowMessage(string message) {

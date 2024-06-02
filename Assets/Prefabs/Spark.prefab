@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: damage
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 2826862951671301775, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+      propertyPath: scalar.speed
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
       propertyPath: m_Name
       value: Spark
@@ -90,6 +94,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3670641364129121558}
+    - targetCorrespondingSourceObject: {fileID: 3046483080398069894, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7003342741029308282}
   m_SourcePrefab: {fileID: 100100000, guid: a3bbf8bbf3f19044e86cf49e30b76b7a, type: 3}
 --- !u!1 &7028472873536953762 stripped
 GameObject:
@@ -182,3 +189,18 @@ MonoBehaviour:
   timeCreated: 0
   instance: {fileID: 0}
   prefab: {fileID: 7028472873536953762, guid: a2b84fa703fd40f469565d3c2d6b2015, type: 3}
+--- !u!114 &7003342741029308282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7028472873536953762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32098ff908259554595a58b29fcc345d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  period: 0.5
+  timeToZero: 0.8
+  scalar: 5
