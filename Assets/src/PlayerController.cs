@@ -10,14 +10,7 @@ using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour {
   public static PlayerController instance;
-  public float baseSpeed {
-    get => GlobalModifiers.instance.PlayerSpeed;
-    set => GlobalModifiers.instance.PlayerSpeed = value;
-  }
-  public float size {
-    get => GlobalModifiers.instance.PlayerSize;
-    set => GlobalModifiers.instance.PlayerSize = value;
-  }
+  public float baseSpeed = 2.7f;
 
   public float HP = 100;
   public int Score = 0;
@@ -31,10 +24,10 @@ public class PlayerController : MonoBehaviour {
   public int Level1 => Level0 + 1;
   // the XP needed to complete the given level, starting at level 1.
   public static int XPNeededFor(int level0) {
-    return 70 + 20 * level0 + 10 * level0 * level0;
+    return 100 + 20 * level0 + 10 * level0 * level0;
   }
   public void GainXP(int amount) {
-    m_XP += Mathf.RoundToInt(amount * GlobalModifiers.instance.XPMult);
+    m_XP += amount;
     // TODO handle gaining more than one level at a time.
     if (m_XP > XPNeededFor(Level0)) {
       m_XP -= XPNeededFor(Level0);
@@ -43,12 +36,12 @@ public class PlayerController : MonoBehaviour {
       // if (Level0 % 2 == 0) {
       //   ActiveReward = RewardChoice.CreateRandomGridRewards(3, LevelUpRewards.Select(m => new Entity { modifier = m }).ToList());
       // } else {
-        ShowSpellRewards();
+      ShowSpellRewards();
       // }
     }
   }
 
-  public float XPPercent => m_XP / XPNeededFor(Level0);
+  public float XPPercent => (float) m_XP / XPNeededFor(Level0);
 
   public float Mana = 100, MaxMana = 100;
   public float ManaRegen = 10;
@@ -109,10 +102,6 @@ public class PlayerController : MonoBehaviour {
     }
   }
 
-  void OnValidate() {
-    transform.localScale = new Vector3(size, size, 1);
-  }
-
   void Awake() {
     instance = this;
   }
@@ -128,7 +117,7 @@ public class PlayerController : MonoBehaviour {
   }
 
   void DebugLevelUp() {
-    GainXP(200);
+    GainXP(XPNeededFor(Level0) - XP);
   }
 
   private void SetHP(float HP) {
@@ -139,8 +128,8 @@ public class PlayerController : MonoBehaviour {
     baseSpeed = speed;
   }
 
-  private void SetSize(float size) {
-    this.size = size;
+  public void SetSize(float size) {
+    transform.localScale = new Vector3(size, size, 1);
   }
 
   public void ZoomCamera(float size) {
@@ -173,9 +162,6 @@ public class PlayerController : MonoBehaviour {
 
   // Update is called once per frame
   void Update() {
-    if (transform.localScale.x != size) {
-      transform.localScale = new Vector3(size, size, 1);
-    }
     TickPauseGame();
     if (isDead) {
       GetComponentInChildren<SpriteRenderer>().color = new Color(1, 0, 0, 1.0f);

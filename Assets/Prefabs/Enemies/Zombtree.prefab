@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 1519739018, guid: 8839040a9b9dbdc4e81cba8ea9ee7f2a, type: 3}
     - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 769734313971534078, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: HP
-      value: 100
+      value: 400
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: speed

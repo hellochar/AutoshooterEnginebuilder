@@ -25,10 +25,6 @@ public class GlobalModifiers : MonoBehaviour {
   [CheatGUIProperty]
   public float SpawnScheduleMult = 1;
 
-  // player
-  public float PlayerSpeed = 3.0f;
-  public float PlayerSize = 1.0f;
-
 
   [ConsoleMethod("MS", "Modify stats")]
   public static void ModifyStats(string name, float multiplier) {
@@ -72,52 +68,5 @@ public class GlobalModifiers : MonoBehaviour {
 
   void Awake() {
     instance = this;
-
-    string initial = JsonUtility.ToJson(ToDict());
-    string savedInitial = PlayerPrefs.GetString("gm-initial", "{}");
-    Debug.Log("initial: " + initial + ", savedInitial: " + savedInitial);
-
-    if (initial == savedInitial) {
-      // we're still using the same initial values as was last saved
-      string modified = PlayerPrefs.GetString("gm-modified", "{}");
-      var dict = JsonUtility.FromJson<Dictionary<string, float>>(modified);
-      LoadFromDict(dict);
-    } else {
-      PlayerPrefs.SetString("gm-initial", initial);
-      Save();
-    }
-  }
-
-  public Dictionary<string, float> ToDict() {
-    return new Dictionary<string, float> {
-      { "EnemyHP", EnemyHP },
-      { "EnemySpeed", EnemySpeed },
-      { "EnemySize", EnemySize },
-      { "EnemyDamage", EnemyDamage },
-      { "EnemySpawnRate", EnemySpawnRate },
-      { "XPMult", XPMult },
-      { "SpawnScheduleMult", SpawnScheduleMult },
-      { "PlayerSpeed", PlayerSpeed },
-      { "PlayerSize", PlayerSize },
-    };
-  }
-
-  public void LoadFromDict(Dictionary<string, float> dict) {
-    EnemyHP = dict["EnemyHP"];
-    EnemySpeed = dict["EnemySpeed"];
-    EnemySize = dict["EnemySize"];
-    EnemyDamage = dict["EnemyDamage"];
-    EnemySpawnRate = dict["EnemySpawnRate"];
-    XPMult = dict["XPMult"];
-    SpawnScheduleMult = dict["SpawnScheduleMult"];
-    PlayerSpeed = dict["PlayerSpeed"];
-    PlayerSize = dict["PlayerSize"];
-  }
-
-  public void Save() {
-    string json = JsonUtility.ToJson(ToDict());
-    Debug.Log("saving: " + json);
-    PlayerPrefs.SetString("gm-modified", json);
-    PlayerPrefs.Save();
   }
 }

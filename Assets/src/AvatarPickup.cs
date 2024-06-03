@@ -62,7 +62,7 @@ public class AvatarPickup : MonoBehaviour {
         avatar.GetComponent<Scroll>().AddEntity(entity);
       }
 
-      avatar.GainXP(XP);
+      avatar.GainXP(Mathf.RoundToInt(XP * GlobalModifiers.instance.XPMult));
       avatar.Ink += Mathf.RoundToInt(Random.Range(InkRange.x, InkRange.y));
 
       Destroy(gameObject);

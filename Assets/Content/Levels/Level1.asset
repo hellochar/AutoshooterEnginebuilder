@@ -90,17 +90,17 @@ MonoBehaviour:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: 1b8b0016885c1c847bdb2bd27a303c69, type: 3}
   - timeframe: {x: 240, y: 600}
-    timeBetweenSpawns: 0.5
+    timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: a7924de99b0c3ca4e85b9bec5a291608, type: 3}
   - timeframe: {x: 240, y: 600}
     timeBetweenSpawns: 5
     spawnList:
-    - weight: 1
+    - weight: 5
       prefab: {fileID: 7111167177150880802, guid: 326b6a82ff942e64fb1cdb3d60bd9dc5, type: 3}
   - timeframe: {x: 300, y: 600}
-    timeBetweenSpawns: 0.5
+    timeBetweenSpawns: 1
     spawnList:
     - weight: 1
       prefab: {fileID: 7111167177150880802, guid: d698d30622d95bd44bd5afee40884f9a, type: 3}
@@ -110,14 +110,14 @@ MonoBehaviour:
     - rid: 1264164959297732608
       type: {class: TerrainDescription, ns: , asm: Assembly-CSharp}
       data:
-        width: 60
-        height: 60
+        width: 32
+        height: 32
         filled: 1
-        numRooms: 10
-        minRoomSize: 8
-        maxRoomSize: 15
-        numRewards: 2
+        numRooms: 4
+        minRoomSize: 6
+        maxRoomSize: 11
+        numRewards: 1
         numCoins: 25
         numGems: 1
-        numGrassPatches: 6
-        grassPatchSize: 45
+        numGrassPatches: 4
+        grassPatchSize: 25

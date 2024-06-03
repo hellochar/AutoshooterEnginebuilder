@@ -6,6 +6,7 @@ using UnityEngine;
 public class DownstairsController : MonoBehaviour {
   void OnTriggerEnter2D(Collider2D other) {
     if (other.gameObject == PlayerController.instance.gameObject) {
+      PlayerController.instance.ShowModifierRewards();
       Level.activeLevel.NextLevel();
     }
   }

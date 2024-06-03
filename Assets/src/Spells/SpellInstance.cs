@@ -6,16 +6,6 @@ using UnityEngine;
 
 using static SpellExtensions;
 
-public interface ISpellContext {
-  SpellModifierList Modifiers { get; }
-}
-
-public class EmptyContext : ISpellContext {
-  public static EmptyContext Instance = new EmptyContext();
-  public SpellModifierList Modifiers => new SpellModifierList();
-  private EmptyContext() { }
-}
-
 // Holds runtime state for a Spell
 public class SpellInstance : MonoBehaviour {
   public Spell spell;

@@ -12,11 +12,11 @@ public class CheatPropertyController : MonoBehaviour {
   public GUIProperty property;
   internal void ConfiguredWith(GUIProperty property) {
     this.property = property;
-    minus.onClick.AddListener(() => property.setter(property.getter() * 0.95f));
-    plus.onClick.AddListener(() => property.setter(property.getter() / 0.95f));
+    minus.onClick.AddListener(() => property.SetAndSave(property.getter() * 0.95f));
+    plus.onClick.AddListener(() => property.SetAndSave(property.getter() / 0.95f));
   }
 
   void Update() {
-    label.text = $"{property.name}: {property.getter()}";
+    label.text = $"{property.name}: {property.getter():0.###}";
   }
 }

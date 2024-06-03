@@ -37,8 +37,9 @@ public class Enemy : MonoBehaviour {
     }
 
     if (!boss && !IsRelevant()) {
-      Debug.Log("Destroying enemy from irrelevance " + this, this);
-      destroy = true;
+      transform.position = Level.activeLevel.FindSpawnPosition();
+      // Debug.Log("Destroying enemy from irrelevance " + this, this);
+      // destroy = true;
     }
 
     if (destroy) {
@@ -50,7 +51,7 @@ public class Enemy : MonoBehaviour {
     // add to player score
     var player = PlayerController.instance;
     if (blood != null) {
-      Instantiate(blood, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)));
+      Instantiate(blood, transform.position, Quaternion.Euler(0, 0, Random.Range(0, 360)), transform.parent);
     }
 
     // player.GainXP(XPGain);
@@ -63,7 +64,7 @@ public class Enemy : MonoBehaviour {
     // }
 
     if (XPDrop != null) {
-      var xpDrop = Instantiate(XPDrop, transform.position, Quaternion.identity);
+      var xpDrop = Instantiate(XPDrop, transform.position, Quaternion.identity, transform.parent);
       xpDrop.GetComponent<AvatarPickup>().XP = XPGain;
     }
   }

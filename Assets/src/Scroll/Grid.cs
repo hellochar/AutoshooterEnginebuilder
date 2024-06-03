@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -119,6 +120,7 @@ public class Grid {
       entity.grid = this;
       this[entity.position] = entity;
       entities.Add(entity);
+      clusterCache = null;
       OnAdded?.Invoke(entity);
       return true;
     }
@@ -141,10 +143,20 @@ public class Grid {
       entity.grid = null;
       this[entity.position] = default;
       entities.Remove(entity);
+      clusterCache = null;
       OnRemoved?.Invoke(entity);
       return true;
     }
     return false;
+  }
+
+  public IEnumerable<Vector2Int> Adjacent(Vector2Int pos) {
+    foreach (var direction in FOUR_CONNECTED_WITH_SELF) {
+      var newPos = pos + direction;
+      if (InBounds(newPos)) {
+        yield return newPos;
+      }
+    }
   }
 
   public IEnumerable<T> AdjacentEntities(Vector2Int pos) {
@@ -179,29 +191,55 @@ public class Grid {
     }
   }
 
-  class GridAdjacentEntitySpellContext : ISpellContext {
-    Grid grid;
-    Vector2Int position;
+  private List<Cluster> clusterCache;
 
-    public GridAdjacentEntitySpellContext(Grid grid, Vector2Int position) {
-      this.grid = grid;
-      this.position = position;
+  public List<Cluster> GetClusters() {
+    if (clusterCache == null) {
+      clusterCache = ComputeClusters();
     }
-
-    public SpellModifierList Modifiers {
-      get {
-        var modifiers = new SpellModifierList();
-        foreach (var entity in grid.AdjacentEntities(position)) {
-          if (entity.modifier != null) {
-            modifiers.Add(entity.modifier);
-          }
-        }
-        return modifiers;
-      }
-    }
+    return clusterCache;
   }
 
-  internal ISpellContext MakeAdjacentEntitySpellContext(Vector2Int position) {
-    return new GridAdjacentEntitySpellContext(this, position);
+  private List<Cluster> ComputeClusters() {
+    List<Cluster> clusters = new ();
+    var spellEntities = entities.Where(e => e.spell != null).ToList();
+    while (spellEntities.Count > 0) {
+      var startEntity = spellEntities.First();
+      var positions = BreadthFirstSearch(startEntity.position, (pos) => {
+        var entity = this[pos];
+        return entity != null && startEntity.spell == entity.spell;
+      });
+      Cluster cluster = new Cluster {
+        grid = this,
+        shape = positions.ToList(),
+        spell = startEntity.spell,
+        modifier = startEntity.modifier,
+      };
+      // remove cluster from spellEntities
+      foreach (var pos in cluster.shape) {
+        var entity = this[pos];
+        spellEntities.Remove(entity);
+      }
+      clusters.Add(cluster);
+    }
+    return clusters;
+  }
+
+  public Cluster FindCluster(Vector2Int pos) {
+    return GetClusters().FirstOrDefault(c => c.shape.Contains(pos));
+  }
+}
+
+public class Cluster : GridPositionsSpellContext {
+  public List<Vector2Int> shape;
+  public Spell spell;
+  public SpellModifier modifier;
+
+  public IEnumerable<Vector2Int> GetAdjacent() {
+    return shape.SelectMany(pos => grid.Adjacent(pos)).Distinct().Except(shape);
+  }
+
+  public override IEnumerable<Vector2Int> GetPositions() {
+    return GetAdjacent();
   }
 }

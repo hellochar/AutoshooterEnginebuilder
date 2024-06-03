@@ -40,9 +40,9 @@ Library: C:\Users\xiaohan\dev\AutoshooterEnginebuilder\Temp\BurstOutput\tempburs
 --assembly-defines=IngameDebugConsole.Runtime;
 --assembly-defines=Unity.Collections.LowLevel.ILSupport;
 --assembly-defines=PriorityQueue;
+--assembly-defines=QuikGraph;
 --assembly-defines=Unity.VisualScripting.Antlr3.Runtime;
 --assembly-defines=Unity.Burst.Unsafe;
---assembly-defines=QuikGraph;
 --assembly-defines=QuikGraph.Graphviz;
 --assembly-defines=System.Collections;
 --assembly-defines=System.Diagnostics.Debug;
@@ -120,9 +120,9 @@ Library: C:\Users\xiaohan\dev\AutoshooterEnginebuilder\Temp\BurstOutput\tempburs
 --assembly-defines=IngameDebugConsole.Runtime;
 --assembly-defines=Unity.Collections.LowLevel.ILSupport;
 --assembly-defines=PriorityQueue;
+--assembly-defines=QuikGraph;
 --assembly-defines=Unity.VisualScripting.Antlr3.Runtime;
 --assembly-defines=Unity.Burst.Unsafe;
---assembly-defines=QuikGraph;
 --assembly-defines=QuikGraph.Graphviz;
 --assembly-defines=System.Collections;
 --assembly-defines=System.Diagnostics.Debug;

@@ -34,8 +34,21 @@ public class Spell : ScriptableObject {
 
   void OnValidate() {
     // convert each line into an array of numbers
-    // var progressString.Split('\n').Select(ParseProgressString)
-    // levelStats = progressString.Split('\n').Select(line => SpellModifier.FromString(line)).ToArray();
+    // an array of (stat name, float[] values)
+    // var progressStrings = progressString.Split('\n').Select(ParseProgressString);
+    // // we want to transpose the progress strings into an array of Stats
+    // int maxLevel = progressStrings.Max(pair => pair.Item2.Length);
+    // levelStats = new SpellModifier[maxLevel];
+    // for (int level = 0; level < maxLevel; level++) {
+    //   var newStats = stats.Clone();
+    //   foreach (var (statName, values) in progressStrings) {
+    //     var clampedIndex = Mathf.Clamp(level, 0, values.Length - 1);
+    //     float value = values[clampedIndex];
+    //     newStats = newStats.With(statName, value);
+    //   }
+    //   levelStats[level] = ScriptableObject.CreateInstance<SpellModifier>();
+    //   levelStats[level].statAdd = stats;
+    // }
   }
 
   private void OnEnable() {

@@ -16,14 +16,14 @@ MonoBehaviour:
   stats:
     manaCost: 5
     damage: 20
-    cooldown: 1
+    cooldown: 2
     speed: 5
     distancePerCast: 0
     damagePerSecond: 0
     size: 1
     duration: 5
     debuffDuration: 0
-    range: 10
+    range: 5
     amount: 1
     interval: 0
   effect:

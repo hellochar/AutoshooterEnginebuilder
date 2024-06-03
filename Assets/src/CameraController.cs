@@ -25,9 +25,6 @@ public class CameraController : MonoBehaviour {
 
   void Awake() {
     instance = this;
-  }
-
-  void Start() {
     // todo replace with cinemachine
     camera = GetComponent<Camera>();
   }

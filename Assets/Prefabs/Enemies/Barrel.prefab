@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: HP
-      value: 7
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: speed
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: XPGain
-      value: 0
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 4799088830416416809, guid: 64862c25cd3be0249b52f2aab827942e, type: 3}
       propertyPath: damage

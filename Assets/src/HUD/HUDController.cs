@@ -21,7 +21,7 @@ public class HUDController : MonoBehaviour {
     var format = TimeSpan.FromSeconds(elapsed).ToString(@"mm\:ss");
     var avatar = PlayerController.instance;
 
-    HUDText.text = $"{format}\nHP: {avatar.HP}/100\nXP: {avatar.XP}\t\tInk: {avatar.Ink}\t\tScore: {avatar.Score}";
+    HUDText.text = $"{format}\nHP: {avatar.HP}/100\tXP: {avatar.XP}\tInk: {avatar.Ink}\nDepth: {Level.activeLevel.Depth}\tScore: {avatar.Score}";
     cheatGUIController.gameObject.SetActive(DebugLogManager.Instance.IsLogWindowVisible);
   }
 
