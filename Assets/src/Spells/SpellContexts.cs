@@ -40,6 +40,6 @@ public class EntityAdjacentSpellContext : GridPositionsSpellContext {
 public class ClusterAdjacentSpellContext : GridPositionsSpellContext {
   public Cluster cluster;
   public override IEnumerable<Vector2Int> GetPositions() {
-    return cluster.GetAdjacent();
+    return cluster.GetNeighbors();
   }
 }

@@ -21,13 +21,13 @@ public class Spellbook : MonoBehaviour, ISpellContext {
   void Start() {
     // Modifiers.AddModifier(new SpellModifier { statAdd = new Stats { cooldown = -1 } });
     foreach (var spell in Spells) {
-      this.AddComponent<SpellInstance>().Configure(this, spell);
+      // this.AddComponent<SpellInstance>().Configure(this, spell);
     }
   }
 
   public void Add(Spell spell) {
     Spells.Add(spell);
-    this.AddComponent<SpellInstance>().Configure(this, spell);
+    // this.AddComponent<SpellInstance>().Configure(this, spell);
     OnSpellAdded?.Invoke(spell);
   }
 

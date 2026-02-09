@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 using static SpellExtensions;
@@ -65,6 +66,16 @@ public interface SpellEffect {
   public void Begin(SpellInstance instance) { }
   public void Cast(SpellInstance instance);
   public void End(SpellInstance instance) { }
+
+  public virtual IEnumerator Routine(SpellInstance instance) {
+    Begin(instance);
+    if (instance.stats.cooldown > 0) {
+      while (true) {
+        yield return new WaitForSeconds(instance.stats.cooldown);
+        instance.Cast();
+      }
+    }
+  }
 }
 
 [Serializable]
@@ -75,6 +86,20 @@ public enum ETargetSelector {
   RandomInRange,
   EvenAngles,
 }
+
+[Serializable]
+public class CastOther : SpellEffect {
+  public Vector2Int offset;
+  public void Cast(SpellInstance instance) {
+    var grid = PlayerController.instance.grid;
+    Vector2Int targetPos = instance.entity.position + offset;
+    if (grid.InBounds(targetPos)) {
+      var otherSpell = grid[targetPos]?.spell;
+      otherSpell?.effect.Cast(instance);
+    }
+  }
+}
+
 
 [Serializable]
 [MovedFrom(false, null, null, "ShootAtNearestEnemy")]
@@ -214,10 +239,13 @@ public class TotemEffect : SpellEffect {
   public GameObject totem;
 
   public void Cast(SpellInstance instance) {
+    // var randomAdjacentSpell = instance.entity.grid.FindCluster(instance.entity).GetNeighborsEntities().Select(e => e.spell).NotNull().PickRandom();
+    var randomAdjacentSpell = instance.entity.grid.Entities.Where(e => e.spell != null && !(e.spell.effect is TotemEffect)).PickRandom();
+
     for (int i = 0; i < instance.stats.amount; i++) {
       var nearbyPosition = UnityEngine.Random.insideUnitCircle * instance.stats.range;
       var go = instance.SpellInstantiate(totem, instance.transform.position + new Vector3(nearbyPosition.x, nearbyPosition.y, 0), Quaternion.identity);
-      go.AddComponent<SpellInstance>().Configure(instance.context, spell);
+      go.AddComponent<SpellInstance>().Configure(instance.context, randomAdjacentSpell);
     }
   }
 }

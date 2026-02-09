@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour {
   public event Action<RewardChoice> OnRewardChoice;
 
   public void ShowSpellRewards() {
-    var existingSpells = GetComponent<Scroll>().grid.Entities.Select(e => e.spell).NotNull().Distinct();
+    var existingSpells = grid.Entities.Select(e => e.spell).NotNull().Distinct();
     var reward1 = existingSpells.Any() ? existingSpells.PickRandom(1) : GridRewardPool.PickRandom(1);
     // pick something not already in the grid
     var otherRewards = GridRewardPool.Except(existingSpells).PickRandom(2);
@@ -95,15 +95,18 @@ public class PlayerController : MonoBehaviour {
   }
 
   internal void ApplyGridReward(GridSlot slot, Entity gridReward) {
-    var scroll = GetComponent<Scroll>();
     gridReward.position = slot.pos;
-    if (scroll.grid.Add(gridReward)) {
+    if (grid.Add(gridReward)) {
       ActiveReward = null;
     }
   }
 
+  public Scroll scroll;
+  public Grid grid => scroll.grid;
+
   void Awake() {
     instance = this;
+    scroll = GetComponent<Scroll>();
   }
 
   void Start() {

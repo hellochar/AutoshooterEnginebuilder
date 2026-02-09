@@ -10,6 +10,7 @@ public class Entity {
   public bool InGrid => grid != null;
   public Spell spell;
   public SpellModifier modifier;
+  public Cluster cluster => grid?.FindCluster(position);
 
   public Sprite Icon => spell?.icon ?? modifier?.icon;
   public string Name => spell?.name ?? modifier?.name;

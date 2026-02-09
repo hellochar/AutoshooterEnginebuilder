@@ -10,6 +10,6 @@ public class AddSpellToSpawn : SpellModifier {
 
     // how to detect when the game object was spawned through this modifier?
     // for now - remove the context
-    go.AddComponent<SpellInstance>().Configure(EmptyContext.Instance, spell);
+    go.AddComponent<SpellInstance>().Configure(EmptyContext.Instance, instance.entity);
   }
 }

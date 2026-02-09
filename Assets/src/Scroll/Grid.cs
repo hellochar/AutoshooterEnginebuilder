@@ -225,6 +225,10 @@ public class Grid {
     return clusters;
   }
 
+  public Cluster FindCluster(T entity) {
+    return FindCluster(entity.position);
+  }
+
   public Cluster FindCluster(Vector2Int pos) {
     return GetClusters().FirstOrDefault(c => c.shape.Contains(pos));
   }
@@ -235,11 +239,15 @@ public class Cluster : GridPositionsSpellContext {
   public Spell spell;
   public SpellModifier modifier;
 
-  public IEnumerable<Vector2Int> GetAdjacent() {
+  public IEnumerable<Vector2Int> GetNeighbors() {
     return shape.SelectMany(pos => grid.Adjacent(pos)).Distinct().Except(shape);
   }
 
+  public IEnumerable<Entity> GetNeighborsEntities() {
+    return GetNeighbors().Select(pos => grid[pos]).Where(e => e != null);
+  }
+
   public override IEnumerable<Vector2Int> GetPositions() {
-    return GetAdjacent();
+    return GetNeighbors();
   }
 }

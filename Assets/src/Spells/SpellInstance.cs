@@ -8,7 +8,8 @@ using static SpellExtensions;
 
 // Holds runtime state for a Spell
 public class SpellInstance : MonoBehaviour {
-  public Spell spell;
+  public Spell spell => entity.spell;
+  public Entity entity;
   public ISpellContext context;
   // private StatsCache baseStatsCache = new StatsCache((Stats spellStats, Stats globalModifier) => {
   //   return spellStats.ScaleIgnoreZeros(globalModifier);
@@ -19,33 +20,20 @@ public class SpellInstance : MonoBehaviour {
 
   public Dictionary<string, object> variables = new Dictionary<string, object>();
 
-  internal SpellInstance Configure(ISpellContext context, Spell spell) {
+  internal SpellInstance Configure(ISpellContext context, Entity entity) {
     this.context = context;
-    this.spell = spell;
+    this.entity = entity;
     return this;
   }
 
   void Start() {
-    StartCoroutine(Routine());
+    StartCoroutine(spell.effect.Routine(this));
   }
 
-  public IEnumerator Routine() {
-    spell.effect.Begin(this);
-    while (true) {
-      if (stats.cooldown > 0) {
-        yield return new WaitForSeconds(stats.cooldown);
-      } else {
-        yield return new WaitForEndOfFrame();
-      }
-
-      // for (int i = 0; i < stats.amount + 1; i++) {
-        var player = PlayerController.instance;
-        if (player.TryCast(this)) {
-          SpellCast Cast = context.Modifiers.ModifyCast(spell.effect.Cast);
-          Cast.Invoke(this);
-        }
-      //   yield return new WaitForSeconds(0.1f);
-      // }
+  public void Cast() {
+    if (PlayerController.instance.TryCast(this)) {
+      SpellCast ModifiedCast = context.Modifiers.ModifyCast(spell.effect.Cast);
+      ModifiedCast.Invoke(this);
     }
   }
 

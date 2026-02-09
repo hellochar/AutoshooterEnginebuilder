@@ -52,7 +52,7 @@ public class Scroll : MonoBehaviour {
       // var context = new EntityAdjacentSpellContext { grid = grid, entity = entity };
       var cluster = grid.FindCluster(entity.position);
       Debug.Log($"Cluster - shape: {cluster.shape}, spell: {cluster.spell}");
-      spellInstances.Add(entity, this.AddComponent<SpellInstance>().Configure(cluster, entity.spell));
+      spellInstances.Add(entity, this.AddComponent<SpellInstance>().Configure(cluster, entity));
     }
   }
 
